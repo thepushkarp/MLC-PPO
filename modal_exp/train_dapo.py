@@ -1,9 +1,9 @@
 """Self-contained Modal B200 RLVR Trainer + Evaluator for DAPO-Math-17K (MLC-PPO / Mean MCPO).
 
-Supports both:
-  1. Tanmay's exact DAPO-Math-17K Base-model setup (`Qwen/Qwen3-4B-Base`, thinking OFF, 16k cap)
-     — specifically designed to diagnose & fix Tanmay's `Mean MLC` collapse (`38.0%@1M -> 30.5%@5M -> 21.5%@10M`).
-  2. Optional thinking-mode setup (`Qwen/Qwen3-4B`, thinking ON + EAGLE-3, 16k cap) for direct parity with GURU runs.
+Primary protocol (default: `--thinking`):
+  - `Qwen/Qwen3-4B` (rev `1cfa9a720891`, thinking ON, `B200 + EAGLE-3`, `16k` cap, `bs=32 / mb=8`, `seed=42`)
+  - Exact apples-to-apples parity with our GURU `Qwen3-4B` study (only swapping dataset -> `DAPO-Math-17k`)
+  - Also retains `--no-thinking` (`Qwen/Qwen3-4B-Base`) support if ever needed later.
 
 Supports all critic/baseline arms through ONE clean code path:
   --critic {mean_mcpo, prompt_v0, final_head, l19_mlp, l19_v0, batch_loo, dr_grpo}
@@ -11,12 +11,12 @@ Supports all critic/baseline arms through ONE clean code path:
 Features:
   - Pinned `BytedTsinghua-SIA/DAPO-Math-17k@65877096c24f`, exact dedup vs MATH-500/AIME'24/'25, split_seed=42
   - Exact `trl_math` verifier (`math-verify==0.9.0`, `latex2sympy2-extended==1.11.0`, `antlr4-python3-runtime==4.13.2`)
-    running inside network-blocked gVisor CPU workers
-  - Warm in-process vLLM 0.17.1 + sleep mode + LoRA hot-swap + exact weight-sync ratio guard
+    running inside network-blocked gVisor CPU workers (strips `<think>...</think>` in thinking mode)
+  - Warm in-process vLLM 0.17.1 + EAGLE-3 + LoRA hot-swap + exact weight-sync ratio guard
   - Checkpoint milestones at `1M` (`tok_1M`), `5M` (`tok_5M`), `10M` (`final`) + preemption auto-resume (`latest`)
   - Matched-denominator reward vs baseline diagnostics (`seq_mean` and `tok_mean`) + EV thirds + pre-clip grad norm
-  - Fast merged-LoRA B200 evaluator (`max_num_seqs=256`, `2 CPU / 32 GB RAM`) running all 4 benchmarks in 1 container
-  - Detached cloud orchestrators (`--mode stage0`, `--mode stage1`, `--mode stage2_base`, `--mode single`)
+  - Fast merged-LoRA B200 evaluator (`max_num_seqs=256`, `2 CPU / 32 GB RAM`) running all benchmarks in 1 container
+  - Detached cloud orchestrators (`--mode stage0`, `--mode stage1`, `--mode stage2`, `--mode single`)
 """
 
 from __future__ import annotations
@@ -513,10 +513,10 @@ def score_dapo_math_chunk(items: list[dict[str, Any]], strip_think: bool = False
 def train_dapo_arm(
     run_name: str,
     critic: str = "mean_mcpo",
-    thinking: bool = False,
+    thinking: bool = True,
     token_budget: int = 10_000_000,
     batch_size: int = 32,
-    mini_batch_size: int = 32,
+    mini_batch_size: int = 8,
     group_size: int = 4,
     ppo_epochs: int = 2,
     critic_epochs: int = 1,
@@ -532,7 +532,7 @@ def train_dapo_arm(
     max_steps: int = 0,
     ratio_tolerance: float = 0.01,
     max_sync_median_dev: float = 0.05,
-    wandb_group: str = "dapo-4b-base",
+    wandb_group: str = "dapo-4b-thinking",
 ) -> dict[str, Any]:
     """Train one DAPO-Math-17k arm on B200 with warm in-process vLLM 0.17.1 + milestone saves (1M/5M/10M)."""
     import torch
@@ -1355,55 +1355,58 @@ def eval_dapo_checkpoint(
 # ---------------------------------------------------------------------------
 
 @app.function(image=prep_image, cpu=2, memory=4096, timeout=60 * 60 * 8, volumes={"/vol": vol})
-def run_stage0_remote(thinking: bool = False) -> dict[str, Any]:
-    """Stage 0: Prep DAPO-Math-17k, cache model, run Base parity check (Gate G1)."""
+def run_stage0_remote(thinking: bool = True) -> dict[str, Any]:
+    """Stage 0: Prep DAPO-Math-17k, cache model (+ EAGLE-3), run Base parity check (Gate G1)."""
     manifest = prepare_dapo_assets.remote(include_thinking_model=thinking)
-    lbl = "dapo_base_thinking" if thinking else "dapo_base_qwen3_4b_base"
-    greedy = eval_dapo_checkpoint.remote(label=lbl, adapter_rel_path=None, thinking=thinking, suite="greedy4")
-    sampled = eval_dapo_checkpoint.remote(label=lbl, adapter_rel_path=None, thinking=thinking, suite="sampled_aime")
-    return {"manifest": manifest["counts"], "greedy4": greedy["benchmarks"], "sampled_aime": sampled["benchmarks"]}
+    lbl = "dapo_base_qwen3_4b_thinking" if thinking else "dapo_base_qwen3_4b_base"
+    ev_suite = "fast_math" if thinking else "sampled_aime"
+    greedy = eval_dapo_checkpoint.remote(
+        label=lbl, adapter_rel_path=None, thinking=thinking, suite="greedy4", wandb_group="dapo-4b-thinking-eval" if thinking else "dapo-4b-base-eval"
+    )
+    sampled = eval_dapo_checkpoint.remote(
+        label=lbl, adapter_rel_path=None, thinking=thinking, suite=ev_suite, wandb_group="dapo-4b-thinking-eval" if thinking else "dapo-4b-base-eval"
+    )
+    return {"thinking": thinking, "manifest": manifest["counts"], "greedy4": greedy["benchmarks"], ev_suite: sampled["benchmarks"]}
 
 
 @app.function(image=prep_image, cpu=2, memory=4096, timeout=60 * 60 * 10, volumes={"/vol": vol})
-def run_stage1_mlc_remote(seed: int = 42, token_budget: int = 10_000_000) -> dict[str, Any]:
-    """Stage 1 Core Tanmay Diagnostic: Mean MLC-PPO on Qwen3-4B-Base at BOTH bs=32/mb=32 and bs=32/mb=8."""
-    prepare_dapo_assets.remote(include_thinking_model=False)
-    arms = [
-        (f"dapo_base_mean_mcpo_10m_bs32_mb32_s{seed}", 32, 32),
-        (f"dapo_base_mean_mcpo_10m_bs32_mb8_s{seed}", 32, 8),
-    ]
-    train_handles = {
-        name: train_dapo_arm.spawn(
-            run_name=name,
-            critic="mean_mcpo",
-            thinking=False,
-            token_budget=token_budget,
-            batch_size=bs,
-            mini_batch_size=mb,
-            seed=seed,
-            wandb_group="dapo-4b-base-stage1",
+def run_stage1_mlc_remote(
+    thinking: bool = True,
+    batch_size: int = 32,
+    mini_batch_size: int = 8,
+    seed: int = 42,
+    token_budget: int = 10_000_000,
+    loss_norm: float = 0.0,
+) -> dict[str, Any]:
+    """Stage 1: Mean MLC-PPO on DAPO-Math-17K (default: Qwen3-4B thinking ON + EAGLE-3, bs=32/mb=8)."""
+    prepare_dapo_assets.remote(include_thinking_model=thinking)
+    prefix = "dapo_think" if thinking else "dapo_base"
+    w_grp = "dapo-4b-thinking-stage1" if thinking else "dapo-4b-base-stage1"
+    e_grp = "dapo-4b-thinking-eval" if thinking else "dapo-4b-base-eval"
+    name = f"{prefix}_mean_mcpo_{token_budget//1_000_000}m_bs{batch_size}_mb{mini_batch_size}_s{seed}"
+    tr = train_dapo_arm.remote(
+        run_name=name,
+        critic="mean_mcpo",
+        thinking=thinking,
+        token_budget=token_budget,
+        batch_size=batch_size,
+        mini_batch_size=mini_batch_size,
+        loss_norm=loss_norm,
+        seed=seed,
+        wandb_group=w_grp,
+    )
+    ev_suite = "fast_math" if thinking else "sampled_aime"
+    eval_handles: dict[str, Any] = {}
+    for tag in ("tok_1M", "tok_5M", "final"):
+        eval_handles[f"{name}__{tag}__greedy4"] = eval_dapo_checkpoint.spawn(
+            label=f"{name}_{tag}", adapter_rel_path=f"runs/{name}/{tag}", thinking=thinking, suite="greedy4", wandb_group=e_grp
         )
-        for name, bs, mb in arms
-    }
-    train_res = {name: h.get() for name, h in train_handles.items()}
-
-    # Evaluate Base + tok_1M + tok_5M + final on greedy4, and final on sampled_aime (all parallel!)
-    eval_handles: dict[str, Any] = {
-        "base__greedy4": eval_dapo_checkpoint.spawn(label="dapo_base_qwen3_4b_base", adapter_rel_path=None, thinking=False, suite="greedy4"),
-        "base__sampled_aime": eval_dapo_checkpoint.spawn(label="dapo_base_qwen3_4b_base", adapter_rel_path=None, thinking=False, suite="sampled_aime"),
-    }
-    for name, _, _ in arms:
-        for tag in ("tok_1M", "tok_5M", "final"):
-            eval_handles[f"{name}__{tag}__greedy4"] = eval_dapo_checkpoint.spawn(
-                label=f"{name}_{tag}", adapter_rel_path=f"runs/{name}/{tag}", thinking=False, suite="greedy4"
-            )
-        eval_handles[f"{name}__final__sampled_aime"] = eval_dapo_checkpoint.spawn(
-            label=f"{name}_final", adapter_rel_path=f"runs/{name}/final", thinking=False, suite="sampled_aime"
-        )
-
+    eval_handles[f"{name}__final__{ev_suite}"] = eval_dapo_checkpoint.spawn(
+        label=f"{name}_final", adapter_rel_path=f"runs/{name}/final", thinking=thinking, suite=ev_suite, wandb_group=e_grp
+    )
     eval_res = {k: h.get()["benchmarks"] for k, h in eval_handles.items()}
-    out = {"train": train_res, "eval": eval_res}
-    out_path = Path("/vol/evals/dapo_17k/stage1_summary.json")
+    out = {"thinking": thinking, "train": {name: tr}, "eval": eval_res}
+    out_path = Path(f"/vol/evals/dapo_17k/{prefix}_stage1_summary.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(out, indent=2))
     vol.commit()
@@ -1411,38 +1414,50 @@ def run_stage1_mlc_remote(seed: int = 42, token_budget: int = 10_000_000) -> dic
 
 
 @app.function(image=prep_image, cpu=2, memory=4096, timeout=60 * 60 * 10, volumes={"/vol": vol})
-def run_stage2_base_remote(mini_batch_size: int = 32, seed: int = 42, token_budget: int = 10_000_000) -> dict[str, Any]:
-    """Stage 2A (Optional, after Stage 1): Add prompt_v0, batch_loo, and dr_grpo (G=4) on Qwen3-4B-Base."""
-    prepare_dapo_assets.remote(include_thinking_model=False)
-    critics = ["prompt_v0", "batch_loo", "dr_grpo"]
+def run_stage2_remote(
+    thinking: bool = True,
+    batch_size: int = 32,
+    mini_batch_size: int = 8,
+    seed: int = 42,
+    token_budget: int = 10_000_000,
+    loss_norm: float = 0.0,
+) -> dict[str, Any]:
+    """Stage 2 (Required): Run prompt_v0, batch_loo, dr_grpo (G=4), and final_head in parallel + full 16k evals."""
+    prepare_dapo_assets.remote(include_thinking_model=thinking)
+    prefix = "dapo_think" if thinking else "dapo_base"
+    w_grp = "dapo-4b-thinking-stage2" if thinking else "dapo-4b-base-stage2"
+    e_grp = "dapo-4b-thinking-eval" if thinking else "dapo-4b-base-eval"
+    critics = ["prompt_v0", "batch_loo", "dr_grpo", "final_head"]
     train_handles = {}
     for c in critics:
-        name = f"dapo_base_{c}_10m_bs32_mb{mini_batch_size}_s{seed}"
+        name = f"{prefix}_{c}_{token_budget//1_000_000}m_bs{batch_size}_mb{mini_batch_size}_s{seed}"
         train_handles[name] = train_dapo_arm.spawn(
             run_name=name,
             critic=c,
-            thinking=False,
+            thinking=thinking,
             token_budget=token_budget,
-            batch_size=32,
+            batch_size=batch_size,
             mini_batch_size=mini_batch_size,
             group_size=4,
+            loss_norm=loss_norm,
             seed=seed,
-            wandb_group="dapo-4b-base-stage2",
+            wandb_group=w_grp,
         )
     train_res = {name: h.get() for name, h in train_handles.items()}
 
+    ev_suite = "fast_math" if thinking else "sampled_aime"
     eval_handles: dict[str, Any] = {}
     for name in train_handles:
-        for tag in ("tok_1M", "tok_5M", "final"):
+        for tag in ("tok_5M", "final"):
             eval_handles[f"{name}__{tag}__greedy4"] = eval_dapo_checkpoint.spawn(
-                label=f"{name}_{tag}", adapter_rel_path=f"runs/{name}/{tag}", thinking=False, suite="greedy4"
+                label=f"{name}_{tag}", adapter_rel_path=f"runs/{name}/{tag}", thinking=thinking, suite="greedy4", wandb_group=e_grp
             )
-        eval_handles[f"{name}__final__sampled_aime"] = eval_dapo_checkpoint.spawn(
-            label=f"{name}_final", adapter_rel_path=f"runs/{name}/final", thinking=False, suite="sampled_aime"
+        eval_handles[f"{name}__final__{ev_suite}"] = eval_dapo_checkpoint.spawn(
+            label=f"{name}_final", adapter_rel_path=f"runs/{name}/final", thinking=thinking, suite=ev_suite, wandb_group=e_grp
         )
     eval_res = {k: h.get()["benchmarks"] for k, h in eval_handles.items()}
-    out = {"train": train_res, "eval": eval_res}
-    out_path = Path("/vol/evals/dapo_17k/stage2_base_summary.json")
+    out = {"thinking": thinking, "train": train_res, "eval": eval_res}
+    out_path = Path(f"/vol/evals/dapo_17k/{prefix}_stage2_summary.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(out, indent=2))
     vol.commit()
@@ -1453,10 +1468,10 @@ def run_stage2_base_remote(mini_batch_size: int = 32, seed: int = 42, token_budg
 def main(
     mode: str = "stage0",
     critic: str = "mean_mcpo",
-    thinking: bool = False,
+    thinking: bool = True,
     token_budget: int = 10_000_000,
     batch_size: int = 32,
-    mini_batch_size: int = 32,
+    mini_batch_size: int = 8,
     loss_norm: float = 0.0,
     seed: int = 42,
     run_name: str = "",
@@ -1466,12 +1481,16 @@ def main(
         print("\n=== DAPO STAGE 0 (PREP + BASE PARITY) ===\n", json.dumps(res, indent=2), flush=True)
         return
     if mode == "stage1":
-        res = run_stage1_mlc_remote.remote(seed=seed, token_budget=token_budget)
-        print("\n=== DAPO STAGE 1 (MEAN MLC bs32/mb32 vs bs32/mb8) ===\n", json.dumps(res, indent=2), flush=True)
+        res = run_stage1_mlc_remote.remote(
+            thinking=thinking, batch_size=batch_size, mini_batch_size=mini_batch_size, seed=seed, token_budget=token_budget, loss_norm=loss_norm
+        )
+        print("\n=== DAPO STAGE 1 (MEAN MLC-PPO) ===\n", json.dumps(res, indent=2), flush=True)
         return
-    if mode == "stage2_base":
-        res = run_stage2_base_remote.remote(mini_batch_size=mini_batch_size, seed=seed, token_budget=token_budget)
-        print("\n=== DAPO STAGE 2A (prompt_v0 / batch_loo / dr_grpo) ===\n", json.dumps(res, indent=2), flush=True)
+    if mode == "stage2":
+        res = run_stage2_remote.remote(
+            thinking=thinking, batch_size=batch_size, mini_batch_size=mini_batch_size, seed=seed, token_budget=token_budget, loss_norm=loss_norm
+        )
+        print("\n=== DAPO STAGE 2 (prompt_v0 / batch_loo / dr_grpo / final_head) ===\n", json.dumps(res, indent=2), flush=True)
         return
     if mode == "single":
         prepare_dapo_assets.remote(include_thinking_model=thinking)
@@ -1487,13 +1506,15 @@ def main(
             seed=seed,
             wandb_group="dapo-4b-thinking" if thinking else "dapo-4b-base",
         )
-        ev_g = eval_dapo_checkpoint.remote(label=f"{rname}_final", adapter_rel_path=f"runs/{rname}/final", thinking=thinking, suite="greedy4")
+        e_grp = "dapo-4b-thinking-eval" if thinking else "dapo-4b-base-eval"
+        ev_g = eval_dapo_checkpoint.remote(label=f"{rname}_final", adapter_rel_path=f"runs/{rname}/final", thinking=thinking, suite="greedy4", wandb_group=e_grp)
         ev_s = eval_dapo_checkpoint.remote(
             label=f"{rname}_final",
             adapter_rel_path=f"runs/{rname}/final",
             thinking=thinking,
             suite="fast_math" if thinking else "sampled_aime",
+            wandb_group=e_grp,
         )
         print("\n=== DAPO SINGLE RUN COMPLETE ===\n", json.dumps({"train": tr, "greedy4": ev_g["benchmarks"], "sampled": ev_s["benchmarks"]}, indent=2), flush=True)
         return
-    raise ValueError(f"Unknown mode={mode}; choose stage0 | stage1 | stage2_base | single")
+    raise ValueError(f"Unknown mode={mode}; choose stage0 | stage1 | stage2 | single")
