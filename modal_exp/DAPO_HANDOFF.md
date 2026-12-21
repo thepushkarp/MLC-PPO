@@ -2,6 +2,15 @@
 
 This document is a **complete, self-contained execution handoff** for running our mature **`16k` thinking-ON** benchmark suite on a separate machine (`branch: exp/dapo-mlc-ppo`).
 
+## Quick-Start Prompt for the Executing Agent
+
+```text
+Checkout branch `exp/dapo-mlc-ppo` (`git fetch origin && git checkout exp/dapo-mlc-ppo`) and execute the full runbook in `modal_exp/DAPO_HANDOFF.md`:
+- Part A (GURU 16k add-on): Train `step5_dr_grpo_10m_bs32_s42` (`dr_grpo`, G=4, seed=42) and run all 7 Unified 16k benchmarks (no 8k evals).
+- Part B (DAPO-Math-17K mature 6-arm 16k suite): Run Stage 0 (verify Gate G1), Stage 1 (`mean_mcpo`), and Stage 2 (`prompt_v0`, `batch_loo`, `dr_grpo`, `final_head`, `poise_l19`) — all required, strictly seed=42, thinking ON, symmetric clip=0.20, 16k evals only, unbiased pass@k.
+- Always use `modal run --detach`, verify Gate G1 after Stage 0 and Stage 1 health before launching Stage 2, confirm 0 verifier errors and 0 active Modal jobs at completion, and report the final pass@k tables + 1M/5M/10M trajectories + cross-dataset findings.
+```
+
 ---
 
 ## 1. Scientific Goal & Locked-In Protocol
