@@ -25,6 +25,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import math
 import os
 import pickle
 import re
@@ -78,6 +79,8 @@ ALL11_CHECKPOINTS: list[tuple[str, str | None, int]] = CORE8_CHECKPOINTS + [
     ("step3_l19_mlp_bs32", "runs/step3_l19_mlp_10m_bs32_s42/final", 42),
     ("step4_mean_mcpo_tokensum_bs32_s42", "runs/step4_mean_mcpo_tokensum_10m_bs32_s42/final", 42),
     ("step4_mean_mcpo_vosb_bs32_s42", "runs/step4_mean_mcpo_vosb_10m_bs32_s42/final", 42),
+    ("step5_dr_grpo_bs32_s42", "runs/step5_dr_grpo_10m_bs32_s42/final", 42),
+    ("step5_l19_v0_bs32_s42", "runs/step5_l19_v0_10m_bs32_s42/final", 42),
 ]
 
 app = modal.App("mlc-ppo-eval-unified-16k")
@@ -1015,6 +1018,24 @@ def score_and_summarize_benchmark(
         for pp in per_problem:
             f.write(json.dumps(pp, ensure_ascii=False) + "\n")
 
+    def _pass_at_k_unbiased(n: int, c: int, k: int) -> float:
+        if n - c < k:
+            return 1.0
+        return 1.0 - (math.comb(n - c, k) / math.comb(n, k))
+
+    ks = [k for k in (1, 2, 4, 8, 16) if k <= spec["n_samples"]]
+    pass_at_k = {}
+    for k in ks:
+        vals = [
+            _pass_at_k_unbiased(
+                len(pp["samples_meta"]),
+                sum(1 for s in pp["samples_meta"] if s["exact"] >= 1.0 - 1e-6),
+                k,
+            )
+            for pp in per_problem
+        ]
+        pass_at_k[f"pass@{k}"] = round(100.0 * sum(vals) / max(1, len(vals)), 2)
+
     summary = {
         "method": method,
         "benchmark": benchmark,
@@ -1023,6 +1044,7 @@ def score_and_summarize_benchmark(
         "avg_at_k_exact": round(100.0 * (sum(all_exact) / max(1, len(all_exact))), 2),
         "avg_at_k_reward": round(100.0 * (sum(all_rewards) / max(1, len(all_rewards))), 2),
         "pass_at_k_any": round(100.0 * (sum(p["any_exact"] for p in per_problem) / max(1, len(per_problem))), 2),
+        "pass_at_k": pass_at_k,
         "non_trunc_exact": round(100.0 * (sum(fin_exact) / max(1, len(fin_exact))), 2),
         "truncation_rate": round(100.0 * (sum(all_trunc) / max(1, len(all_trunc))), 2),
         "loop_rate": round(100.0 * (sum(all_loops) / max(1, len(all_loops))), 2),
@@ -1041,9 +1063,10 @@ def score_and_summarize_benchmark(
     }
     summ_file.write_text(json.dumps(summary, indent=2))
     vol.commit()
+    pk_str = "/".join(f"@{k}={v:.1f}%" for k, v in ((int(kk.split("@")[1]), vv) for kk, vv in pass_at_k.items()))
     print(
         f"[SCORED {method}/{benchmark}] avg@{spec['n_samples']}={summary['avg_at_k_exact']:.2f}% "
-        f"(pass@k={summary['pass_at_k_any']:.1f}%, fin={summary['non_trunc_exact']:.1f}%, "
+        f"(pass[{pk_str}], fin={summary['non_trunc_exact']:.1f}%, "
         f"trunc={summary['truncation_rate']:.1f}%, len={summary['mean_tokens']:.0f}, err={err_count})",
         flush=True,
     )
@@ -1170,6 +1193,8 @@ def run_unified_16k_remote(
         for bname, s in m_res.items():
             log_dict[f"u16k/{bname}_avg_exact"] = s["avg_at_k_exact"]
             log_dict[f"u16k/{bname}_pass_any"] = s["pass_at_k_any"]
+            for pk_k, pk_v in (s.get("pass_at_k") or {}).items():
+                log_dict[f"u16k/{bname}_{pk_k.replace('@', '_at_')}"] = pk_v
             log_dict[f"u16k/{bname}_non_trunc_exact"] = s["non_trunc_exact"]
             log_dict[f"u16k/{bname}_trunc_rate"] = s["truncation_rate"]
             log_dict[f"u16k/{bname}_loop_rate"] = s["loop_rate"]
@@ -1270,6 +1295,8 @@ def score_cached_unified_16k_remote(git_sha: str = "") -> dict[str, Any]:
         for bname, s in m_res.items():
             log_dict[f"u16k/{bname}_avg_exact"] = s["avg_at_k_exact"]
             log_dict[f"u16k/{bname}_pass_any"] = s["pass_at_k_any"]
+            for pk_k, pk_v in (s.get("pass_at_k") or {}).items():
+                log_dict[f"u16k/{bname}_{pk_k.replace('@', '_at_')}"] = pk_v
             log_dict[f"u16k/{bname}_non_trunc_exact"] = s["non_trunc_exact"]
             log_dict[f"u16k/{bname}_trunc_rate"] = s["truncation_rate"]
             log_dict[f"u16k/{bname}_loop_rate"] = s["loop_rate"]

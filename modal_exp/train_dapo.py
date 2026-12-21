@@ -39,6 +39,8 @@ from typing import Any
 import modal
 
 from modal_exp.common import (
+    POISE_REPO_REV,
+    POISE_REPO_URL,
     QWEN3_4B_MODEL,
     QWEN3_4B_REV,
     VOLUME_NAME,
@@ -63,19 +65,20 @@ vol = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
 wandb_secret = modal.Secret.from_name("wandb-secret")
 hf_secret = modal.Secret.from_name("huggingface-secret")
 
-# 1. Unified B200 training & fast merged-LoRA eval image (CUDA 12.8 devel for Blackwell FlashInfer)
+# 1. Unified B200 training & fast merged-LoRA eval image (CUDA 12.8 devel + vLLM 0.17.1 + official holi-lab/POISE)
 gpu_image = (
     modal.Image.from_registry("nvidia/cuda:12.8.1-devel-ubuntu22.04", add_python="3.11")
     .apt_install("git", "build-essential")
     .run_commands(
+        f"git clone {POISE_REPO_URL} /opt/poise && git -C /opt/poise checkout {POISE_REPO_REV}",
         "pip install --no-cache-dir vllm==0.17.1",
-        "pip install --no-cache-dir peft>=0.14.0 accelerate>=1.2.0 wandb>=0.19.0 huggingface-hub>=0.29.0",
+        "pip install --no-cache-dir peft>=0.14.0 accelerate>=1.2.0 wandb>=0.19.0 scikit-learn>=1.5.0 joblib>=1.4.0 huggingface-hub>=0.29.0",
     )
     .add_local_dir(str(REPO_ROOT / "modal_exp"), remote_path="/opt/repo/modal_exp", copy=True)
     .add_local_file(str(REPO_ROOT / "mlcppo.py"), remote_path="/opt/repo/mlcppo.py", copy=True)
     .env({
         "CUDA_HOME": "/usr/local/cuda",
-        "PYTHONPATH": "/opt/repo",
+        "PYTHONPATH": "/opt/repo:/opt/poise/src",
         "TOKENIZERS_PARALLELISM": "false",
         "VLLM_NO_USAGE_STATS": "1",
         "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
@@ -264,7 +267,243 @@ def compute_segment_ev(rollouts: list[dict[str, Any]]) -> tuple[float, float, fl
     return evs[0], evs[1], evs[2]
 
 
-def sequence_log_probs(logits, tokens, temperature: float = 1.0):
+def pass_at_k_unbiased(n: int, c: int, k: int) -> float:
+    """Unbiased combinatorial pass@k estimator (Chen et al., 2021)."""
+    if n - c < k:
+        return 1.0
+    return 1.0 - (math.comb(n - c, k) / math.comb(n, k))
+
+
+def compute_pass_at_k_dict(per_problem: list[dict[str, Any]], n_samples: int) -> dict[str, float]:
+    ks = [k for k in (1, 2, 4, 8, 16) if k <= n_samples]
+    out: dict[str, float] = {}
+    for k in ks:
+        vals = [
+            pass_at_k_unbiased(
+                len(pp["samples_meta"]),
+                sum(1 for s in pp["samples_meta"] if s["exact"] >= 1.0 - 1e-6),
+                k,
+            )
+            for pp in per_problem
+        ]
+        out[f"pass@{k}"] = round(100.0 * sum(vals) / max(1, len(vals)), 2)
+    return out
+
+
+def _extract_last_boxed_dapo(text: str) -> str | None:
+    idx = text.rfind("\\boxed{")
+    if idx < 0:
+        return None
+    i = idx + len("\\boxed{")
+    depth = 1
+    out = []
+    while i < len(text) and depth > 0:
+        ch = text[i]
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                break
+        out.append(ch)
+        i += 1
+    return "".join(out).strip() if depth == 0 else None
+
+
+def grade_gpqa_single(completion: str, gold_answer: str) -> tuple[float, str | None]:
+    """Deterministic GPQA Diamond A-D grader (zero random guessing)."""
+    gold = str(gold_answer).strip().upper()
+    if not gold:
+        return 0.0, None
+    if "</think>" in completion:
+        tail = completion.split("</think>")[-1]
+    elif "<think>" in completion:
+        return 0.0, None
+    else:
+        tail = completion
+
+    def _clean(raw: str | None) -> str | None:
+        if not raw:
+            return None
+        s = raw.strip()
+        for _ in range(3):
+            s = re.sub(r"^\\(?:text|mathrm|mathbf|textbf|boldsymbol|rm|bf)\s*\{(.*)\}$", r"\1", s.strip())
+            s = s.strip().strip("$").strip()
+        m = re.fullmatch(r"\(?([A-D])\)?\.?", s, flags=re.IGNORECASE)
+        if m:
+            return m.group(1).upper()
+        m2 = re.match(r"^(?:option\s+)?\(?([A-D])(?:\)|\.|\s|$)", s, flags=re.IGNORECASE)
+        return m2.group(1).upper() if m2 else None
+
+    pred = _clean(_extract_last_boxed_dapo(tail))
+    if pred is None:
+        matches = re.findall(
+            r"(?i)(?:final\s+answer|the\s+correct\s+answer\s+is|the\s+answer\s+is|answer)\s*(?::|is)?\s*\*?\*?\s*\$?(?:\\(?:text|mathrm|mathbf)\{)?\(?([A-D])\)?(?:\})?\$?\*?\*?(?:\b|\)|\.|$)",
+            tail,
+        )
+        if matches:
+            pred = matches[-1].upper()
+    return (1.0 if pred == gold else 0.0), None
+
+
+def split_entropy_by_think(ent_1d, token_ids: list[int], think_end_id: int | None) -> tuple[float, float, float]:
+    """Mean output, reasoning, and answer token entropies matching official POISE."""
+    vals = [float(x) for x in ent_1d.detach().float().cpu().tolist()]
+    if not vals:
+        return 0.0, 0.0, 0.0
+    out_mean = sum(vals) / len(vals)
+    if think_end_id is None or think_end_id not in token_ids:
+        return out_mean, out_mean, 0.0
+    split_idx = len(token_ids) - 1 - token_ids[::-1].index(think_end_id)
+    reas = vals[: split_idx + 1]
+    ans = vals[split_idx + 1 :]
+    return out_mean, (sum(reas) / len(reas) if reas else 0.0), (sum(ans) / len(ans) if ans else 0.0)
+
+
+def pool_last_n(hidden_2d, n: int = 10):
+    import numpy as np
+
+    if hidden_2d.shape[0] == 0:
+        return np.zeros((hidden_2d.shape[-1],), dtype=np.float32)
+    k = max(1, min(int(n), int(hidden_2d.shape[0])))
+    return hidden_2d[-k:].float().mean(dim=0).cpu().numpy().astype(np.float32)
+
+
+class OnlineOfficialPOISE:
+    """Official holi-lab/POISE L19 + entropy ridge estimator wrapper (exact match to train_guru.py)."""
+
+    def __init__(self, bootstrap_steps: int = 16, refit_every: int = 1, min_fit_rows: int = 16, seed: int = 42):
+        from poise.estimator import EstimatorFitConfig, FeatureBuilderConfig
+
+        poise_cfg_dir = Path("/opt/poise/src/poise/config")
+        self.feature_config = FeatureBuilderConfig.from_dict(
+            json.loads((poise_cfg_dir / "feature_builder_config_qwen3_4b.json").read_text())
+        )
+        self.fit_config = EstimatorFitConfig.from_dict(
+            json.loads((poise_cfg_dir / "estimator_fit_config_qwen3_4b.json").read_text())
+        )
+        self.bootstrap_steps = bootstrap_steps
+        self.refit_every = refit_every
+        self.min_fit_rows = min_fit_rows
+        self.seed = seed
+        self.buffer_limit = 4096
+        self.buffer: list[list[dict[str, Any]]] = []
+        self.row_count = 0
+        self.estimator: Any = None
+        self.observed_steps = 0
+        self.retrain_count = 0
+
+    def compute_baselines_and_update(
+        self,
+        step: int,
+        rewards: list[float],
+        prompt_vecs: list[Any],
+        response_vecs: list[Any],
+        scalar_dicts: list[dict[str, float]],
+    ) -> tuple[list[float], dict[str, float]]:
+        import torch
+        from poise.core import compute_group_targets_and_cross_baselines
+        from poise.estimator import fit_estimator
+
+        n = len(rewards)
+        assert n % 2 == 0, f"Official POISE requires group_size=2, got {n}"
+        feat_rows = []
+        uid_to_indices: dict[str, list[int]] = {}
+        for i in range(n):
+            uid = f"step{step}_g{i // 2}"
+            uid_to_indices.setdefault(uid, []).append(i)
+            feat_rows.append({
+                "uid": uid,
+                "domain": "math",
+                "prompt_hidden": prompt_vecs[i],
+                "response_hidden": response_vecs[i],
+                "response_features": scalar_dicts[i],
+            })
+
+        preds = [0.0] * n
+        used_est = [False] * n
+        if step > self.bootstrap_steps and self.estimator is not None:
+            for i in range(n):
+                preds[i] = float(
+                    self.estimator.predict_value(
+                        prompt_hidden=feat_rows[i]["prompt_hidden"],
+                        response_hidden=feat_rows[i]["response_hidden"],
+                        response_features=feat_rows[i]["response_features"],
+                    )
+                )
+                used_est[i] = True
+
+        targets_t, cross_b_t = compute_group_targets_and_cross_baselines(
+            reward_sums=torch.tensor(rewards, dtype=torch.float32),
+            value_predictions=torch.tensor(preds, dtype=torch.float32),
+            uid_to_indices=uid_to_indices,
+            group_size=2,
+            target_mode=self.fit_config.target_mode,
+        )
+
+        baselines = [0.0] * n
+        used_cnt = 0
+        for uid, idxs in uid_to_indices.items():
+            i0, i1 = idxs
+            if used_est[i0] and used_est[i1]:
+                baselines[i0] = float(cross_b_t[i0].item())
+                baselines[i1] = float(cross_b_t[i1].item())
+                used_cnt += 2
+            else:
+                baselines[i0] = float(rewards[i1])
+                baselines[i1] = float(rewards[i0])
+
+        self.observed_steps += 1
+        for uid, idxs in uid_to_indices.items():
+            grp = []
+            for idx in idxs:
+                rc = dict(feat_rows[idx])
+                rc["target"] = float(targets_t[idx].item())
+                rc["reward"] = float(rewards[idx])
+                grp.append(rc)
+            self.buffer.append(grp)
+            self.row_count += len(grp)
+        while self.buffer and self.row_count > self.buffer_limit:
+            self.row_count -= len(self.buffer.pop(0))
+
+        should_fit = self.row_count >= self.min_fit_rows and (
+            (self.estimator is None and step >= self.bootstrap_steps)
+            or (self.estimator is not None and self.observed_steps % self.refit_every == 0)
+        )
+        if should_fit:
+            flat_rows = [r for grp in self.buffer for r in grp]
+            if len({r["target"] for r in flat_rows}) >= 2:
+                est, _ = fit_estimator(rows=flat_rows, feature_config=self.feature_config, fit_config=self.fit_config)
+                self.estimator = est
+                self.retrain_count += 1
+
+        zero_adv = sum(1 for r, b in zip(rewards, baselines) if abs(r - b) < 1e-8)
+        return baselines, {
+            "poise/used_estimator_frac": used_cnt / max(1, n),
+            "poise/zero_adv_frac": zero_adv / max(1, n),
+            "poise/ready_math": float(self.estimator is not None),
+            "poise/buf_math": float(self.row_count),
+            "poise/retrains_total": float(self.retrain_count),
+        }
+
+    def state_dict(self) -> dict[str, Any]:
+        return {
+            "buffer": self.buffer,
+            "row_count": self.row_count,
+            "estimator": self.estimator,
+            "observed_steps": self.observed_steps,
+            "retrain_count": self.retrain_count,
+        }
+
+    def load_state_dict(self, st: dict[str, Any]) -> None:
+        self.buffer = st["buffer"]
+        self.row_count = int(st["row_count"])
+        self.estimator = st["estimator"]
+        self.observed_steps = int(st["observed_steps"])
+        self.retrain_count = int(st["retrain_count"])
+
+
+def sequence_log_probs(logits, tokens, temperature: float = 1.0, need_entropy: bool = False):
     import torch
     from torch.utils.checkpoint import checkpoint
 
@@ -273,14 +512,23 @@ def sequence_log_probs(logits, tokens, temperature: float = 1.0):
         return lp.gather(-1, chunk_tokens.unsqueeze(-1)).squeeze(-1)
 
     lps = []
+    ents = [] if need_entropy else None
     for start in range(0, logits.shape[1], 256):
         x = logits[:, start : start + 256]
         y = tokens[:, start : start + 256]
         if torch.is_grad_enabled() and x.requires_grad:
+            assert not need_entropy
             lps.append(checkpoint(_chunk_lp, x, y, use_reentrant=False))
         else:
-            lps.append(_chunk_lp(x, y))
-    return torch.cat(lps, dim=1)
+            log_p = torch.log_softmax(x.float() / temperature, dim=-1)
+            lps.append(log_p.gather(-1, y.unsqueeze(-1)).squeeze(-1))
+            if need_entropy:
+                p = log_p.exp()
+                ents.append(-(p * log_p).sum(dim=-1))
+    lp_all = torch.cat(lps, dim=1)
+    if need_entropy:
+        return lp_all, torch.cat(ents, dim=1)
+    return lp_all
 
 
 def position_ids_from_mask(attention_mask):
@@ -492,7 +740,19 @@ def score_dapo_math_chunk(items: list[dict[str, Any]], strip_think: bool = False
 
     out = []
     for it in items:
-        sc, err = grade_trl_math_single(it["completion"], it["gold"], strip_think=strip_think)
+        kind = it.get("kind", "math")
+        if kind == "gpqa":
+            sc, err = grade_gpqa_single(it["completion"], it["gold"])
+        else:
+            golds = it.get("gold_answers") or [it["gold"]]
+            sc, err = 0.0, None
+            for g in golds:
+                sc_i, err_i = grade_trl_math_single(it["completion"], g, strip_think=strip_think)
+                if err_i is not None and err is None:
+                    err = err_i
+                if sc_i >= 1.0 - 1e-6:
+                    sc, err = 1.0, None
+                    break
         out.append({"index": it["index"], "sample_idx": it.get("sample_idx", 0), "score": sc, "error": err})
     return out
 
@@ -545,13 +805,15 @@ def train_dapo_arm(
 
     from mlcppo import MultiLayerCritic
 
-    valid_critics = {"mean_mcpo", "prompt_v0", "final_head", "l19_mlp", "l19_v0", "batch_loo", "dr_grpo"}
+    valid_critics = {"mean_mcpo", "prompt_v0", "final_head", "l19_mlp", "l19_v0", "poise_l19", "batch_loo", "dr_grpo"}
     assert critic in valid_critics, f"Unknown critic={critic}; expected one of {valid_critics}"
     if mini_batch_size <= 0:
         mini_batch_size = batch_size
     assert batch_size % mini_batch_size == 0, f"batch_size={batch_size} not divisible by mini_batch_size={mini_batch_size}"
     if critic == "dr_grpo":
         assert batch_size % group_size == 0, f"batch_size={batch_size} must be divisible by group_size={group_size}"
+    if critic == "poise_l19":
+        assert batch_size % 2 == 0, "poise_l19 requires even batch_size (group_size=2)"
 
     vol.reload()
     os.environ["HF_HOME"] = "/tmp/hf_cache"
@@ -600,6 +862,8 @@ def train_dapo_arm(
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "left"
     stop_token_ids = [QWEN3_EOS_ID] if thinking else [tokenizer.eos_token_id]
+    think_end_ids = tokenizer.encode("</think>", add_special_tokens=False)
+    think_end_id = think_end_ids[-1] if think_end_ids else None
 
     # 1. Load PyTorch policy (LoRA r=32, alpha=64, exact Tanmay target_modules)
     base_model = AutoModelForCausalLM.from_pretrained(
@@ -639,6 +903,7 @@ def train_dapo_arm(
     # 2. Build selected critic module
     critic_net = None
     critic_layers: list[int] = []
+    poise_bank = None
     if critic in {"mean_mcpo", "prompt_v0"}:
         critic_layers = list(range(1, num_layers + 1))
         critic_net = MultiLayerCritic(hidden_size, critic_layers, head_size=256, aggregation="mean").to(device=device, dtype=torch.float32)
@@ -648,6 +913,9 @@ def train_dapo_arm(
     elif critic in {"l19_mlp", "l19_v0"}:
         critic_layers = [20]  # hidden_states[20] == output of 0-indexed model.layers[19]
         critic_net = MultiLayerCritic(hidden_size, critic_layers, head_size=256, aggregation="mean").to(device=device, dtype=torch.float32)
+    elif critic == "poise_l19":
+        critic_layers = [20]
+        poise_bank = OnlineOfficialPOISE(bootstrap_steps=16, refit_every=1, min_fit_rows=16, seed=seed)
 
     policy_optimizer = torch.optim.AdamW(trainable, lr=learning_rate)
     critic_optimizer = torch.optim.AdamW(critic_net.parameters(), lr=critic_learning_rate) if critic_net is not None else None
@@ -676,6 +944,8 @@ def train_dapo_arm(
         if critic_net is not None and st.get("critic_state") is not None:
             critic_net.load_state_dict(st["critic_state"])
             critic_optimizer.load_state_dict(st["critic_opt"])
+        if poise_bank is not None and st.get("poise_state") is not None:
+            poise_bank.load_state_dict(st["poise_state"])
         print(f"[dapo-train {run_name}] Resumed at step={step}, tokens={token_count:,}", flush=True)
 
     # 3. Boot warm in-process vLLM 0.17.1 on the same B200 (180 GB fits vLLM + PyTorch side-by-side without sleep!)
@@ -720,6 +990,7 @@ def train_dapo_arm(
             "policy_opt": policy_optimizer.state_dict(),
             "critic_state": critic_net.state_dict() if critic_net is not None else None,
             "critic_opt": critic_optimizer.state_dict() if critic_optimizer is not None else None,
+            "poise_state": poise_bank.state_dict() if poise_bank is not None else None,
         }
         torch.save(state, dst / "train_state.pt")
         vol.commit()
@@ -791,6 +1062,10 @@ def train_dapo_arm(
                 n_prompts = batch_size // group_size
                 batch_prompts = _next_prompts(n_prompts)
                 n_per_prompt = group_size
+            elif critic == "poise_l19":
+                n_prompts = batch_size // 2
+                batch_prompts = _next_prompts(n_prompts)
+                n_per_prompt = 2
             else:
                 batch_prompts = _next_prompts(batch_size)
                 n_per_prompt = 1
@@ -879,8 +1154,11 @@ def train_dapo_arm(
             sync_devs: list[float] = []
             tis_gt2_count = 0
             tis_total_count = 0
-            need_hs = critic_net is not None
+            need_hs = (critic_net is not None) or (poise_bank is not None)
             is_prompt_only = critic in {"prompt_v0", "l19_v0"}
+            poise_p_vecs: list[Any] = []
+            poise_r_vecs: list[Any] = []
+            poise_scalars: list[dict[str, float]] = []
 
             with torch.no_grad():
                 for idx_f, item in enumerate(flat_items):
@@ -894,7 +1172,19 @@ def train_dapo_arm(
                     start = len(p_ids) - 1
                     logits = out.logits[:, start : start + len(c_ids)]
                     comp_t = torch.tensor([c_ids], dtype=torch.long, device=device)
-                    old_lp = sequence_log_probs(logits, comp_t, temperature=1.0)
+                    if poise_bank is not None:
+                        old_lp, ent_t = sequence_log_probs(logits, comp_t, temperature=1.0, need_entropy=True)
+                        h19 = out.hidden_states[20][0]
+                        poise_p_vecs.append(pool_last_n(h19[: len(p_ids)], n=10))
+                        poise_r_vecs.append(pool_last_n(h19[len(p_ids) : len(p_ids) + len(c_ids)], n=10))
+                        out_e, reas_e, ans_e = split_entropy_by_think(ent_t[0], c_ids, think_end_id)
+                        poise_scalars.append({
+                            "output_mean_token_entropy": out_e,
+                            "reasoning_mean_token_entropy": reas_e,
+                            "answer_mean_token_entropy": ans_e,
+                        })
+                    else:
+                        old_lp = sequence_log_probs(logits, comp_t, temperature=1.0)
                     v_lp = torch.tensor([item["vllm_lps"]], dtype=torch.float32, device=device)
                     diff = (old_lp - v_lp).abs()
                     sync_devs.append(float(diff.median().item()))
@@ -903,7 +1193,7 @@ def train_dapo_arm(
                     tis_total_count += len(c_ids)
 
                     c_feats: list[Any] = []
-                    if need_hs:
+                    if critic_net is not None:
                         if is_prompt_only:
                             # Single token prefix s_0 (last prompt token index = len(p_ids) - 1)
                             c_feats = [out.hidden_states[li][:, start : start + 1, :].detach().to("cpu", dtype=torch.bfloat16) for li in critic_layers]
@@ -931,6 +1221,7 @@ def train_dapo_arm(
 
             # D. Compute baselines & advantages BEFORE critic update (strictly pre-update unbiased baseline!)
             zero_group_frac = 0.0
+            poise_diag: dict[str, float] = {}
             if critic == "batch_loo":
                 b_vals = compute_batch_loo_baselines(rewards_list)
                 for ro, bv in zip(rollouts, b_vals):
@@ -941,6 +1232,17 @@ def train_dapo_arm(
                 for ro, bv in zip(rollouts, b_vals):
                     ro["baseline"] = torch.full((1, ro["length"]), bv, dtype=torch.float32)
                     ro["advantages"] = torch.full((1, ro["length"]), ro["reward"] - bv, dtype=torch.float32)
+            elif critic == "poise_l19":
+                b_vals, poise_diag = poise_bank.compute_baselines_and_update(
+                    step=step,
+                    rewards=rewards_list,
+                    prompt_vecs=poise_p_vecs,
+                    response_vecs=poise_r_vecs,
+                    scalar_dicts=poise_scalars,
+                )
+                for ro, bv in zip(rollouts, b_vals):
+                    ro["baseline"] = torch.full((1, ro["length"]), float(bv), dtype=torch.float32)
+                    ro["advantages"] = torch.full((1, ro["length"]), float(ro["reward"] - bv), dtype=torch.float32)
             else:
                 critic_net.eval()
                 with torch.no_grad():
@@ -1070,6 +1372,7 @@ def train_dapo_arm(
                 "actor/pre_clip_grad_norm": pre_gnorm,
                 "actor/grad_clip_hit_frac": gclip_hit,
                 "dr_grpo/zero_group_frac": zero_group_frac,
+                **poise_diag,
                 "verify/error_rate": verify_errors / max(1, len(rollouts)),
                 "sync/vllm_median_abs_dev": sync_med,
                 "sync/tis_frac_gt2": tis_gt2_count / max(1, tis_total_count),
@@ -1144,8 +1447,10 @@ def eval_dapo_checkpoint(
 
     Suites:
       - `greedy4`: Tanmay exact parity (`dapo_val` 200, `math500` 500, `aime24` 30, `aime25` 30; greedy, n=1, 16k cap)
-      - `sampled_aime`: Low-noise AIME check (`aime24` 30, `aime25` 30, `aime26` 30; T=0.6, top_p=0.95, avg@16, 16k cap)
+      - `dapo_val_s4`: In-domain sampled check (`dapo_val` 200; T=0.6, top_p=0.95, top_k=20, avg@4 + pass@k, 16k cap)
+      - `sampled_aime`: Low-noise AIME check (`aime24` 30, `aime25` 30, `aime26` 30; T=0.6, top_p=0.95, avg@16 + pass@k, 16k cap)
       - `fast_math`: `dapo_val` (avg@4) + `aime24/25/26` (avg@16) at T=0.6, top_p=0.95, 16k cap
+      - `mature_eval`: Full 6-benchmark `16k` thinking suite (`dapo_val@4`, `olympiad_math@4`, `aime24/25/26@16`, `gpqa_diamond@4`) w/ unbiased `pass@k`
     """
     import torch
     import vllm
@@ -1197,6 +1502,19 @@ def eval_dapo_checkpoint(
             ("aime25", 16, 0.6, 0.95, tk),
             ("aime26", 16, 0.6, 0.95, tk),
         ]
+    elif suite == "dapo_val_s4":
+        tk = 20 if thinking else -1
+        plan = [("dapo_val", 4, 0.6, 0.95, tk)]
+    elif suite == "mature_eval":
+        tk = 20 if thinking else -1
+        plan = [
+            ("dapo_val", 4, 0.6, 0.95, tk),
+            ("olympiad_math", 4, 0.6, 0.95, tk),
+            ("aime24", 16, 0.6, 0.95, tk),
+            ("aime25", 16, 0.6, 0.95, tk),
+            ("aime26", 16, 0.6, 0.95, tk),
+            ("gpqa_diamond", 4, 0.6, 0.95, tk),
+        ]
     else:
         raise ValueError(f"Unknown eval suite: {suite}")
 
@@ -1234,10 +1552,22 @@ def eval_dapo_checkpoint(
             disable_log_stats=True,
         )
         for bname, n_samples, temp, top_p, top_k in plan:
-            b_rows = [json.loads(l) for l in (DAPO_DATA_DIR / f"{bname}.jsonl").read_text().splitlines() if l.strip()]
+            u16k_path = Path(f"/vol/unified_16k_data/{bname}.jsonl")
+            dapo_path = DAPO_DATA_DIR / f"{bname}.jsonl"
+            src_path = u16k_path if (bname in {"olympiad_math", "gpqa_diamond"} and u16k_path.is_file()) else dapo_path
+            assert src_path.is_file(), f"Missing benchmark file for {bname} (checked {src_path})"
+            b_rows = [json.loads(l) for l in src_path.read_text().splitlines() if l.strip()]
+            b_kind = "gpqa" if bname == "gpqa_diamond" else "math"
             p_ids_list = []
             for r in b_rows:
-                if thinking:
+                if "messages" in r and thinking:
+                    p_txt = tokenizer.apply_chat_template(
+                        r["messages"],
+                        tokenize=False,
+                        add_generation_prompt=True,
+                        enable_thinking=True,
+                    )
+                elif thinking:
                     p_txt = tokenizer.apply_chat_template(
                         format_thinking_math_messages(r["problem"]),
                         tokenize=False,
@@ -1277,12 +1607,21 @@ def eval_dapo_checkpoint(
                         "finish_reason": o.finish_reason,
                         "is_loop": detect_repetition_loop(t_ids, finish_reason=o.finish_reason),
                     })
-                    payloads.append({"index": row["index"], "sample_idx": s_idx, "completion": comp, "gold": row["gold"]})
+                    item_p: dict[str, Any] = {
+                        "index": row["index"],
+                        "sample_idx": s_idx,
+                        "completion": comp,
+                        "kind": b_kind,
+                        "gold": row.get("gold") or row.get("gold_answer") or (row.get("gold_answers") or [""])[0],
+                    }
+                    if row.get("gold_answers"):
+                        item_p["gold_answers"] = row["gold_answers"]
+                    payloads.append(item_p)
                 gen_meta.append({"index": row["index"], "id": row["id"], "samples": samples})
             gen_elapsed = time.monotonic() - t_b
 
             # Grade on isolated gVisor CPU workers
-            n_ch = min(len(payloads), 8)
+            n_ch = min(len(payloads), 16)
             chunks = [payloads[i::n_ch] for i in range(n_ch)]
             scored_chunks = list(score_dapo_math_chunk.map(chunks, kwargs={"strip_think": thinking}))
             s_map = {(r["index"], r["sample_idx"]): (float(r["score"]), r["error"]) for ch in scored_chunks for r in ch}
@@ -1312,10 +1651,12 @@ def eval_dapo_checkpoint(
                 for pp in per_prob:
                     sf.write(json.dumps(pp) + "\n")
 
+            pk_dict = compute_pass_at_k_dict(per_prob, n_samples)
             b_summ = {
                 "n_problems": len(b_rows),
                 "n_samples": n_samples,
                 "acc": round(100.0 * sum(all_ex) / max(1, len(all_ex)), 2),
+                "pass_at_k": pk_dict,
                 "fin_acc": round(100.0 * sum(fin_ex) / max(1, len(fin_ex)), 2),
                 "mean_tokens": round(statistics.mean(all_len), 1) if all_len else 0.0,
                 "trunc_rate": round(100.0 * sum(all_tr) / max(1, len(all_tr)), 2),
@@ -1324,8 +1665,9 @@ def eval_dapo_checkpoint(
                 "tok_per_s": round(tot_tok / max(0.1, gen_elapsed), 0),
             }
             results["benchmarks"][bname] = b_summ
+            pk_str = "/".join(f"@{k}={v:.1f}%" for k, v in ((int(kk.split("@")[1]), vv) for kk, vv in pk_dict.items()))
             print(
-                f"[dapo-eval {label}/{suite}/{bname}] acc={b_summ['acc']:.2f}% (fin={b_summ['fin_acc']:.1f}%, "
+                f"[dapo-eval {label}/{suite}/{bname}] acc={b_summ['acc']:.2f}% (pass[{pk_str}], fin={b_summ['fin_acc']:.1f}%, "
                 f"len={b_summ['mean_tokens']:.0f}, trunc={b_summ['trunc_rate']:.1f}%, loop={b_summ['loop_rate']:.1f}%, "
                 f"err={errs}, {b_summ['tok_per_s']:.0f} tok/s)",
                 flush=True,
@@ -1342,6 +1684,8 @@ def eval_dapo_checkpoint(
     log_d = {}
     for bname, bs in results["benchmarks"].items():
         log_d[f"eval/{suite}/{bname}_acc"] = bs["acc"]
+        for pk_k, pk_v in (bs.get("pass_at_k") or {}).items():
+            log_d[f"eval/{suite}/{bname}_{pk_k.replace('@', '_at_')}"] = pk_v
         log_d[f"eval/{suite}/{bname}_len"] = bs["mean_tokens"]
         log_d[f"eval/{suite}/{bname}_trunc"] = bs["trunc_rate"]
         log_d[f"eval/{suite}/{bname}_errors"] = bs["errors"]
@@ -1356,17 +1700,28 @@ def eval_dapo_checkpoint(
 
 @app.function(image=prep_image, cpu=2, memory=4096, timeout=60 * 60 * 8, volumes={"/vol": vol})
 def run_stage0_remote(thinking: bool = True) -> dict[str, Any]:
-    """Stage 0: Prep DAPO-Math-17k, cache model (+ EAGLE-3), run Base parity check (Gate G1)."""
+    """Stage 0: Prep DAPO-Math-17k, cache model (+ EAGLE-3), run Base parity check (reusing cached Base OOD!)."""
     manifest = prepare_dapo_assets.remote(include_thinking_model=thinking)
     lbl = "dapo_base_qwen3_4b_thinking" if thinking else "dapo_base_qwen3_4b_base"
-    ev_suite = "fast_math" if thinking else "sampled_aime"
-    greedy = eval_dapo_checkpoint.remote(
-        label=lbl, adapter_rel_path=None, thinking=thinking, suite="greedy4", wandb_group="dapo-4b-thinking-eval" if thinking else "dapo-4b-base-eval"
-    )
-    sampled = eval_dapo_checkpoint.remote(
-        label=lbl, adapter_rel_path=None, thinking=thinking, suite=ev_suite, wandb_group="dapo-4b-thinking-eval" if thinking else "dapo-4b-base-eval"
-    )
-    return {"thinking": thinking, "manifest": manifest["counts"], "greedy4": greedy["benchmarks"], ev_suite: sampled["benchmarks"]}
+    e_grp = "dapo-4b-thinking-eval" if thinking else "dapo-4b-base-eval"
+    # Base Olympiad/AIME'24-'26/GPQA are ALREADY cached at /vol/evals/unified_16k/base/ — reuse for $0!
+    ev_suite = "dapo_val_s4" if thinking else "sampled_aime"
+    greedy = eval_dapo_checkpoint.remote(label=lbl, adapter_rel_path=None, thinking=thinking, suite="greedy4", wandb_group=e_grp)
+    sampled = eval_dapo_checkpoint.remote(label=lbl, adapter_rel_path=None, thinking=thinking, suite=ev_suite, wandb_group=e_grp)
+    cached_base_u16k: dict[str, Any] = {}
+    if thinking:
+        vol.reload()
+        for ub in ("olympiad_math", "aime_24", "aime_25", "aime_26", "gpqa_diamond"):
+            sf = Path(f"/vol/evals/unified_16k/base/{ub}/summary.json")
+            if sf.is_file():
+                cached_base_u16k[ub] = json.loads(sf.read_text())["avg_at_k_exact"]
+    return {
+        "thinking": thinking,
+        "manifest": manifest["counts"],
+        "greedy4": greedy["benchmarks"],
+        ev_suite: sampled["benchmarks"],
+        "cached_base_u16k_reused_free": cached_base_u16k,
+    }
 
 
 @app.function(image=prep_image, cpu=2, memory=4096, timeout=60 * 60 * 10, volumes={"/vol": vol})
@@ -1378,7 +1733,7 @@ def run_stage1_mlc_remote(
     token_budget: int = 10_000_000,
     loss_norm: float = 0.0,
 ) -> dict[str, Any]:
-    """Stage 1: Mean MLC-PPO on DAPO-Math-17K (default: Qwen3-4B thinking ON + EAGLE-3, bs=32/mb=8)."""
+    """Stage 1: Mean MLC-PPO on DAPO-Math-17K (Qwen3-4B thinking ON + EAGLE-3, bs=32/mb=8, seed=42)."""
     prepare_dapo_assets.remote(include_thinking_model=thinking)
     prefix = "dapo_think" if thinking else "dapo_base"
     w_grp = "dapo-4b-thinking-stage1" if thinking else "dapo-4b-base-stage1"
@@ -1395,7 +1750,7 @@ def run_stage1_mlc_remote(
         seed=seed,
         wandb_group=w_grp,
     )
-    ev_suite = "fast_math" if thinking else "sampled_aime"
+    ev_suite = "mature_eval" if thinking else "sampled_aime"
     eval_handles: dict[str, Any] = {}
     for tag in ("tok_1M", "tok_5M", "final"):
         eval_handles[f"{name}__{tag}__greedy4"] = eval_dapo_checkpoint.spawn(
@@ -1422,12 +1777,12 @@ def run_stage2_remote(
     token_budget: int = 10_000_000,
     loss_norm: float = 0.0,
 ) -> dict[str, Any]:
-    """Stage 2 (Required): Run prompt_v0, batch_loo, dr_grpo (G=4), and final_head in parallel + full 16k evals."""
+    """Stage 2 (Required): Run prompt_v0, batch_loo, dr_grpo (G=4), final_head, and poise_l19 in parallel + mature 16k evals."""
     prepare_dapo_assets.remote(include_thinking_model=thinking)
     prefix = "dapo_think" if thinking else "dapo_base"
     w_grp = "dapo-4b-thinking-stage2" if thinking else "dapo-4b-base-stage2"
     e_grp = "dapo-4b-thinking-eval" if thinking else "dapo-4b-base-eval"
-    critics = ["prompt_v0", "batch_loo", "dr_grpo", "final_head"]
+    critics = ["prompt_v0", "batch_loo", "dr_grpo", "final_head", "poise_l19"]
     train_handles = {}
     for c in critics:
         name = f"{prefix}_{c}_{token_budget//1_000_000}m_bs{batch_size}_mb{mini_batch_size}_s{seed}"
@@ -1445,7 +1800,7 @@ def run_stage2_remote(
         )
     train_res = {name: h.get() for name, h in train_handles.items()}
 
-    ev_suite = "fast_math" if thinking else "sampled_aime"
+    ev_suite = "mature_eval" if thinking else "sampled_aime"
     eval_handles: dict[str, Any] = {}
     for name in train_handles:
         for tag in ("tok_5M", "final"):
@@ -1490,7 +1845,7 @@ def main(
         res = run_stage2_remote.remote(
             thinking=thinking, batch_size=batch_size, mini_batch_size=mini_batch_size, seed=seed, token_budget=token_budget, loss_norm=loss_norm
         )
-        print("\n=== DAPO STAGE 2 (prompt_v0 / batch_loo / dr_grpo / final_head) ===\n", json.dumps(res, indent=2), flush=True)
+        print("\n=== DAPO STAGE 2 (prompt_v0 / batch_loo / dr_grpo / final_head / poise_l19) ===\n", json.dumps(res, indent=2), flush=True)
         return
     if mode == "single":
         prepare_dapo_assets.remote(include_thinking_model=thinking)
@@ -1512,7 +1867,7 @@ def main(
             label=f"{rname}_final",
             adapter_rel_path=f"runs/{rname}/final",
             thinking=thinking,
-            suite="fast_math" if thinking else "sampled_aime",
+            suite="mature_eval" if thinking else "sampled_aime",
             wandb_group=e_grp,
         )
         print("\n=== DAPO SINGLE RUN COMPLETE ===\n", json.dumps({"train": tr, "greedy4": ev_g["benchmarks"], "sampled": ev_s["benchmarks"]}, indent=2), flush=True)
