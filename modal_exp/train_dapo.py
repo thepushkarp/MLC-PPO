@@ -917,7 +917,7 @@ def train_dapo_arm(
         critic_layers = [20]
         poise_bank = OnlineOfficialPOISE(bootstrap_steps=16, refit_every=1, min_fit_rows=16, seed=seed)
 
-    policy_optimizer = torch.optim.AdamW(trainable, lr=learning_rate)
+    policy_optimizer = torch.optim.AdamW(trainable, lr=learning_rate, weight_decay=0.0)
     critic_optimizer = torch.optim.AdamW(critic_net.parameters(), lr=critic_learning_rate) if critic_net is not None else None
 
     step = 0
