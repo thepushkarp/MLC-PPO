@@ -8,7 +8,7 @@ This document is a **complete, self-contained execution handoff** for running ou
 Checkout branch `exp/dapo-mlc-ppo` (`git fetch origin && git checkout exp/dapo-mlc-ppo`) and execute the full runbook in `modal_exp/DAPO_HANDOFF.md`:
 - Part A (GURU 16k add-on): Train `step5_dr_grpo_10m_bs32_s42` (`dr_grpo`, G=4, seed=42) and run all 7 Unified 16k benchmarks (no 8k evals).
 - Part B (DAPO-Math-17K mature 6-arm 16k suite): Run Stage 0 (verify Gate G1), Stage 1 (`mean_mcpo`), and Stage 2 (`prompt_v0`, `batch_loo`, `dr_grpo`, `final_head`, `poise_l19`) — all required, strictly seed=42, thinking ON, symmetric clip=0.20, 16k evals only, unbiased pass@k.
-- Always use `modal run --detach`, verify Gate G1 after Stage 0 and Stage 1 health before launching Stage 2, confirm 0 verifier errors and 0 active Modal jobs at completion, and report the final pass@k tables + 1M/5M/10M trajectories + cross-dataset findings.
+- Always use `modal run --detach` (or local B200s if running bare-metal), verify Gate G1 after Stage 0 and Stage 1 health before launching Stage 2, confirm 0 verifier errors and 0 active Modal jobs at completion, upload trained LoRA adapters + eval summaries/scored.jsonl to private HF repo `thepushkarp/MLC-PPO-DAPO-GURU-checkpoints` (`https://huggingface.co/thepushkarp/MLC-PPO-DAPO-GURU-checkpoints`), and report the final pass@k tables + 1M/5M/10M trajectories + cross-dataset findings.
 ```
 
 ---
@@ -145,9 +145,23 @@ Auto-evaluates `tok_5M` & `final` on `greedy4`, and `final` on `mature_eval` (`d
    modal volume get mlc-ppo-guru evals/dapo_17k/dapo_think_stage2_summary.json ./
    ```
 3. Confirm **`errors == 0`** across EVERY `(checkpoint, benchmark)` pair.
-4. Report three clean tables to the user (updating PR #2 / `exp/dapo-mlc-ppo` accordingly):
+4. **Upload trained LoRA adapters + eval artifacts to our private Hugging Face Hub repo** (**do NOT commit weights to GitHub**):
+   - **Private HF Repo:** [`thepushkarp/MLC-PPO-DAPO-GURU-checkpoints`](https://huggingface.co/thepushkarp/MLC-PPO-DAPO-GURU-checkpoints) (`type: model`, `private: true`)
+   - Requires `HF_TOKEN` with write access to `thepushkarp`:
+     ```bash
+     # Upload each trained adapter (final / tok_5M / tok_1M)
+     hf upload thepushkarp/MLC-PPO-DAPO-GURU-checkpoints \
+       ./runs/<run_name>/final adapters/<run_name>/final \
+       --type model --commit-message "Add <run_name> final adapter"
+
+     # Upload scored.jsonl + summary.json eval outputs
+     hf upload thepushkarp/MLC-PPO-DAPO-GURU-checkpoints \
+       ./evals evals \
+       --type model --commit-message "Add 16k eval summaries and scored.jsonl"
+     ```
+5. Report three clean tables to the user (updating PR #2 / `exp/dapo-mlc-ppo` accordingly):
    - **Table A (GURU Table 2 + Table 2B update):** Append `dr_grpo (G=4, s42)` (and `l19_v0` if run) across all 7 `16k` benchmarks (`avg@k` = `pass@1`, plus `pass@2/4` and `AIME 3-Yr pass@1/2/4/8/16`, plus `Ext. Avg (6-bench)`).
    - **Table B (DAPO Mature `16k` Primary — `avg@k` & unbiased `pass@k`):** `Base`, `final_head`, `poise_l19`, `batch_loo`, `dr_grpo (G=4)`, `mean_mcpo`, `prompt_v0` across `DAPO Val (n=4: pass@1/2/4 + len/trunc/loop)`, `Olympiad-674 (n=4: pass@1/2/4)`, `GPQA-198 (n=4: pass@1/2/4)`, `AIME '24/'25/'26 & 3-Yr (n=16: pass@1/2/4/8/16)`, and `Ext. Avg (5-bench OOD)`.
    - **Table C (DAPO `greedy4` `16k` Trajectory + Training Diagnostics):** `Base / 1M / 5M / 10M` on `DAPO Val`, `MATH-500`, `AIME '24`, `AIME '25`, plus `EV early/mid/late`, matched-denominator `reward − baseline`, `pre_clip_grad_norm`, `dr_grpo/zero_group_frac`, and `poise/used_est_frac`.
-5. Explicitly answer the core cross-dataset hypothesis:
+6. Explicitly answer the core cross-dataset hypothesis:
    - Does our GURU finding (`prompt_v0 ≈ mean_mcpo ≈ batch_loo`, zero entropy collapse across `pass@k`, and outperforming `final_head` & `poise_l19`) replicate on pure hard math (`DAPO-Math-17K`), and how do all 1-rollout methods compare against fair `dr_grpo (G=4)` on **both** `GURU` and `DAPO-Math-17K`?
