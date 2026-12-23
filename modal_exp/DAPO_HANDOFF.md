@@ -8,7 +8,7 @@ This document is a **complete, self-contained execution handoff** for running ou
 Checkout branch `exp/dapo-mlc-ppo` (`git fetch origin && git checkout exp/dapo-mlc-ppo`) and execute the full runbook in `modal_exp/DAPO_HANDOFF.md`:
 - Part A (GURU 16k add-on): Train `step5_dr_grpo_10m_bs32_s42` (`dr_grpo`, G=4, seed=42) and run all 7 Unified 16k benchmarks (no 8k evals).
 - Part B (DAPO-Math-17K mature 6-arm 16k suite): Run Stage 0 (verify Gate G1), Stage 1 (`mean_mcpo`), and Stage 2 (`prompt_v0`, `batch_loo`, `dr_grpo`, `final_head`, `poise_l19`) — all required, strictly seed=42, thinking ON, symmetric clip=0.20, 16k evals only, unbiased pass@k.
-- Always use `modal run --detach` (or local B200s if running bare-metal), verify Gate G1 after Stage 0 and Stage 1 health before launching Stage 2, confirm 0 verifier errors and 0 active Modal jobs at completion, upload trained LoRA adapters + eval summaries/scored.jsonl to private HF repo `thepushkarp/MLC-PPO-DAPO-GURU-checkpoints` (`https://huggingface.co/thepushkarp/MLC-PPO-DAPO-GURU-checkpoints`), and report the final pass@k tables + 1M/5M/10M trajectories + cross-dataset findings.
+- Always use `modal run --detach` (or local B200s if running bare-metal), verify Gate G1 after Stage 0 and Stage 1 health before launching Stage 2, confirm 0 verifier errors and 0 active Modal jobs at completion, upload trained LoRA adapters + eval summaries/scored.jsonl to private HF repo `thepushkarp/MLC-PPO-DAPO-GURU-checkpoints` (`https://huggingface.co/thepushkarp/MLC-PPO-DAPO-GURU-checkpoints`), push code/tables to `thepushkarp/MLC-PPO` (`exp/dapo-mlc-ppo`) using git/HF identity `thepushkarp` (`thepushkarp@gmail.com`), and report the final pass@k tables + 1M/5M/10M trajectories + cross-dataset findings.
 ```
 
 ---
@@ -38,7 +38,11 @@ Checkout branch `exp/dapo-mlc-ppo` (`git fetch origin && git checkout exp/dapo-m
 git fetch origin
 git checkout exp/dapo-mlc-ppo
 
-# Verify Modal CLI, secrets, and existing persistent volume `mlc-ppo-guru`
+# Set commit/push identity (GitHub & Hugging Face: thepushkarp / thepushkarp@gmail.com)
+git config user.name "thepushkarp"
+git config user.email "thepushkarp@gmail.com"
+
+# Verify Modal CLI, secrets, and existing persistent volume `mlc-ppo-guru` (if running on Modal)
 modal profile current
 modal secret list      # must contain `huggingface-secret` (HF_TOKEN) and `wandb-secret` (WANDB_API_KEY)
 modal volume list      # must contain `mlc-ppo-guru` (already caches Qwen3-4B, EAGLE-3, and /vol/unified_16k_data!)

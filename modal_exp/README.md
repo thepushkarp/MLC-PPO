@@ -2,6 +2,19 @@
 
 Self-contained RLVR training and full-horizon `16k` evaluation suite (zero changes to upstream repository files).
 
+## GitHub & Hugging Face Identity (Commits & Uploads)
+
+Use this identity for all Git commits/pushes and Hugging Face uploads on this branch:
+- **GitHub & Hugging Face username:** `thepushkarp`
+- **Email:** `thepushkarp@gmail.com`
+- **GitHub push target:** `https://github.com/thepushkarp/MLC-PPO` (branch `exp/dapo-mlc-ppo`)
+- **Hugging Face upload target:** [`thepushkarp/MLC-PPO-DAPO-GURU-checkpoints`](https://huggingface.co/thepushkarp/MLC-PPO-DAPO-GURU-checkpoints) *(private model repo)*
+
+```bash
+git config user.name "thepushkarp"
+git config user.email "thepushkarp@gmail.com"
+```
+
 ## Where to Upload Trained Checkpoints & Eval Artifacts
 
 **Do not commit model weights to GitHub.** Upload all trained LoRA adapters (`final`, `tok_5M`, `tok_1M`) and `16k` eval artifacts (`summary.json`, `*_scored.jsonl`) to our **private Hugging Face Hub repository**:
