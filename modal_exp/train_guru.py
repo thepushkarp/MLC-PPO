@@ -181,6 +181,21 @@ def compute_batch_loo_baselines(rewards: list[float]) -> list[float]:
     return [(total - r) / (n - 1) for r in rewards]
 
 
+def compute_dr_grpo_baselines(rewards: list[float], group_size: int = 4) -> tuple[list[float], float]:
+    """Group-relative mean baseline with NO / std division (exact Dr. GRPO)."""
+    assert len(rewards) % group_size == 0
+    baselines: list[float] = []
+    zero_groups = 0
+    n_groups = len(rewards) // group_size
+    for g in range(n_groups):
+        chunk = rewards[g * group_size : (g + 1) * group_size]
+        mu = sum(chunk) / group_size
+        if max(chunk) - min(chunk) < 1e-8:
+            zero_groups += 1
+        baselines.extend([mu] * group_size)
+    return baselines, zero_groups / max(1, n_groups)
+
+
 def compute_segment_explained_variance(rollouts: list[dict[str, Any]]) -> tuple[float, float, float]:
     """Explained variance R^2 of V_t across early/mid/late thirds of each rollout in the batch."""
     if len(rollouts) < 2:
@@ -805,10 +820,12 @@ def train_guru_arm(
 
     from mlcppo import MultiLayerCritic
 
-    assert critic in {"mean_mcpo", "final_head", "l19_mlp", "prompt_v0", "poise_l19", "batch_loo"}
+    assert critic in {"mean_mcpo", "final_head", "l19_mlp", "l19_v0", "prompt_v0", "poise_l19", "batch_loo", "dr_grpo"}
     assert critic_reduction in {"seq_mean", "token_sum", "vosb_sum"}
     if critic == "poise_l19":
         assert batch_size % 2 == 0, "poise_l19 requires even batch_size (group_size=2)"
+    if critic == "dr_grpo":
+        assert batch_size % 4 == 0, "dr_grpo requires batch_size divisible by group_size=4"
     if mini_batch_size <= 0:
         mini_batch_size = batch_size
     assert batch_size % mini_batch_size == 0, f"batch_size={batch_size} must be divisible by mini_batch_size={mini_batch_size}"
@@ -922,6 +939,9 @@ def train_guru_arm(
     elif critic == "l19_mlp":
         critic_layers = [20]  # hidden_states[20] == model.layers[19] (exact POISE layer!)
         critic_net = MultiLayerCritic(hidden_size, critic_layers, head_size=256, aggregation="mean").to(device=device, dtype=torch.float32)
+    elif critic == "l19_v0":
+        critic_layers = [20]  # hidden_states[20] == model.layers[19], evaluated ONLY at last prompt token
+        critic_net = MultiLayerCritic(hidden_size, critic_layers, head_size=256, aggregation="mean").to(device=device, dtype=torch.float32)
     elif critic == "prompt_v0":
         critic_layers = list(range(1, num_layers + 1))  # 1..36, evaluated ONLY at last prompt token
         critic_net = MultiLayerCritic(hidden_size, critic_layers, head_size=256, aggregation="mean").to(device=device, dtype=torch.float32)
@@ -933,7 +953,7 @@ def train_guru_arm(
             min_fit_rows=poise_min_fit_rows,
             seed=seed,
         )
-    elif critic == "batch_loo":
+    elif critic in {"batch_loo", "dr_grpo"}:
         critic_layers = []
 
     policy_optimizer = torch.optim.AdamW(trainable, lr=learning_rate, weight_decay=0.0)
@@ -1079,10 +1099,13 @@ def train_guru_arm(
                 step += 1
                 t_step = time.monotonic()
 
-                # Sample prompts (POISE uses batch_size//2 prompts x 2 rollouts; all other arms use 1 rollout/prompt)
+                # Sample prompts (POISE uses batch_size//2 x 2; dr_grpo uses batch_size//4 x 4; all others 1 rollout/prompt)
                 if critic == "poise_l19":
                     prompts = random.sample(rows, k=batch_size // 2)
                     batch_rows = [r for r in prompts for _ in range(2)]
+                elif critic == "dr_grpo":
+                    prompts = random.sample(rows, k=batch_size // 4)
+                    batch_rows = [r for r in prompts for _ in range(4)]
                 else:
                     batch_rows = random.sample(rows, k=batch_size)
 
@@ -1199,7 +1222,7 @@ def train_guru_arm(
                 if critic_net is not None:
                     critic_net.eval()
 
-                need_hidden = critic in {"mean_mcpo", "final_head", "l19_mlp", "prompt_v0", "poise_l19"}
+                need_hidden = critic in {"mean_mcpo", "final_head", "l19_mlp", "l19_v0", "prompt_v0", "poise_l19"}
                 need_entropy = critic == "poise_l19"
                 need_vosb = critic_reduction == "vosb_sum"
 
@@ -1249,8 +1272,8 @@ def train_guru_arm(
                             baseline, head_vals, _ = critic_net(feats)
                             head_disagreement = float(head_vals.float().std(dim=-1, unbiased=False).mean().item())
                             features_cpu = [f.cpu() for f in feats]
-                        elif critic == "prompt_v0":
-                            # Evaluate exact same 36 heads ONLY at last prompt token (width - 1), broadcast to [1, length]
+                        elif critic in {"prompt_v0", "l19_v0"}:
+                            # Evaluate critic head(s) ONLY at last prompt token (width - 1), broadcast to [1, length]
                             feats_0 = [out.hidden_states[ly][:, width - 1 : width].detach() for ly in critic_layers]
                             b0, hv0, _ = critic_net(feats_0)
                             baseline = b0.expand(1, length).contiguous()
@@ -1321,6 +1344,11 @@ def train_guru_arm(
                     loo_b = compute_batch_loo_baselines(rewards_list)
                     for ro, bval in zip(rollouts, loo_b):
                         ro["baseline"] = torch.full((1, ro["length"]), float(bval), dtype=torch.float32, device=device)
+                elif critic == "dr_grpo":
+                    dr_b, dr_zero_grp = compute_dr_grpo_baselines(rewards_list, group_size=4)
+                    extra_diag["dr_grpo/zero_group_frac"] = float(dr_zero_grp)
+                    for ro, bval in zip(rollouts, dr_b):
+                        ro["baseline"] = torch.full((1, ro["length"]), float(bval), dtype=torch.float32, device=device)
 
                 tis_gt2_count = 0
                 tis_tok_count = 0
@@ -1380,7 +1408,7 @@ def train_guru_arm(
                                 bf16_sat_count += int(((hv_pred <= 1e-4) | (hv_pred >= 1.0 - 1e-4)).sum().item())
                                 bf16_total_count += int(hv_pred.numel())
                                 ret_t = torch.tensor([ro["reward"]], dtype=torch.float32, device=device)
-                                if critic == "prompt_v0":
+                                if critic in {"prompt_v0", "l19_v0"}:
                                     c_mask = torch.ones((1, 1), dtype=torch.bool, device=device)
                                     c_red = "seq_mean"
                                     c_w = 1.0 / len(mb)
@@ -1694,6 +1722,40 @@ def main(
     if mode == "bench_b200_eagle3":
         bench_res = benchmark_eagle3_b200.remote(batch_size=32)
         print("\n=== B200 + EAGLE-3 BENCHMARK ===", json.dumps(bench_res, indent=2), flush=True)
+        return
+
+    if mode == "guru_addon":
+        fn_gpu = train_guru_arm.with_options(gpu=gpu)
+        if critic == "all":
+            addon_arms = [
+                (f"step5_dr_grpo_10m_bs32_s{seed}", "dr_grpo"),
+                (f"step5_l19_v0_10m_bs32_s{seed}", "l19_v0"),
+            ]
+        elif critic == "l19_v0":
+            addon_arms = [(f"step5_l19_v0_10m_bs32_s{seed}", "l19_v0")]
+        else:
+            addon_arms = [(f"step5_dr_grpo_10m_bs32_s{seed}", "dr_grpo")]
+        print(f"=== Launching {len(addon_arms)} GURU add-on arm(s) on {gpu} (seed={seed}, spec={spec_method}) ===", flush=True)
+        handles = {
+            rname: fn_gpu.spawn(
+                run_name=rname,
+                critic=c_arm,
+                token_budget=token_budget,
+                batch_size=32,
+                mini_batch_size=8,
+                critic_reduction="seq_mean",
+                tis_cap=0.0,
+                seed=seed,
+                save_every_tokens=1_000_000,
+                milestone_tokens=5_000_000,
+                spec_method=spec_method,
+                gpu_label=gpu,
+                wandb_group="step5-guru-addon",
+            )
+            for rname, c_arm in addon_arms
+        }
+        out = {rname: h.get() for rname, h in handles.items()}
+        print("\n=== GURU ADD-ON COMPLETE ===", json.dumps(out, indent=2), flush=True)
         return
 
     if mode == "step4":
