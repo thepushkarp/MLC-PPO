@@ -1222,7 +1222,7 @@ def train_guru_arm(
                 if critic_net is not None:
                     critic_net.eval()
 
-                need_hidden = critic in {"mean_mcpo", "final_head", "l19_mlp", "prompt_v0", "poise_l19"}
+                need_hidden = critic in {"mean_mcpo", "final_head", "l19_mlp", "l19_v0", "prompt_v0", "poise_l19"}
                 need_entropy = critic == "poise_l19"
                 need_vosb = critic_reduction == "vosb_sum"
 
@@ -1346,7 +1346,7 @@ def train_guru_arm(
                         ro["baseline"] = torch.full((1, ro["length"]), float(bval), dtype=torch.float32, device=device)
                 elif critic == "dr_grpo":
                     dr_b, dr_zero_grp = compute_dr_grpo_baselines(rewards_list, group_size=4)
-                    poise_diag["dr_grpo/zero_group_frac"] = float(dr_zero_grp)
+                    extra_diag["dr_grpo/zero_group_frac"] = float(dr_zero_grp)
                     for ro, bval in zip(rollouts, dr_b):
                         ro["baseline"] = torch.full((1, ro["length"]), float(bval), dtype=torch.float32, device=device)
 

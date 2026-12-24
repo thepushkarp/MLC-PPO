@@ -177,7 +177,13 @@ def grade_trl_math_single(response: str, gold: str, strip_think: bool = False) -
         elif "<think>" in text:
             return 0.0, None
     try:
-        parsed_gold = parse(str(gold), extraction_mode="first_match")
+        g_str = str(gold).strip()
+        fmt_gold = (
+            g_str
+            if (not g_str or g_str.startswith(("$", r"\[", r"\(")) or r"\boxed" in g_str)
+            else f"${g_str}$"
+        )
+        parsed_gold = parse(fmt_gold, extraction_mode="first_match") or parse(g_str, extraction_mode="first_match")
         if not parsed_gold:
             return 0.0, f"Unparseable gold: {gold!r}"
         parsed_resp = parse(text, extraction_config=pred_cfg, extraction_mode="first_match")
@@ -1248,8 +1254,8 @@ def train_dapo_arm(
                 with torch.no_grad():
                     for ro in rollouts:
                         feats_gpu = [f.to(device=device, dtype=torch.float32) for f in ro["critic_features"]]
-                        pred = critic_net(feats_gpu)
-                        b_pred = pred.baseline.float().cpu()
+                        b_pred, _, _ = critic_net(feats_gpu)
+                        b_pred = b_pred.float().cpu()
                         if is_prompt_only:
                             b_pred = b_pred.expand(1, ro["length"]).clone()
                         ro["baseline"] = b_pred
@@ -1281,9 +1287,7 @@ def train_dapo_arm(
                         mb_loss = 0.0
                         for ro in mb:
                             feats_gpu = [f.to(device=device, dtype=torch.float32) for f in ro["critic_features"]]
-                            pred = critic_net(feats_gpu)
-                            b_p = pred.baseline
-                            hv_p = pred.head_values
+                            b_p, hv_p, _ = critic_net(feats_gpu)
                             sat_num += int(((b_p < 1e-4) | (b_p > 1.0 - 1e-4)).sum().item())
                             sat_den += int(b_p.numel())
                             ret_t = torch.tensor([ro["reward"]], dtype=torch.float32, device=device)
