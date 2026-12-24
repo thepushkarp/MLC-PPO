@@ -1,0 +1,105 @@
+{
+  "dataset": "HuggingFaceH4/MATH-500",
+  "total": 500,
+  "scored": 500,
+  "excluded_unparseable_gold": 0,
+  "decoding": "greedy",
+  "max_new_tokens": 2048,
+  "models": {
+    "base": {
+      "correct": 376,
+      "accuracy": 0.752,
+      "problem_bootstrap_95ci": [
+        0.714,
+        0.79
+      ],
+      "truncated": 8
+    },
+    "final_single": {
+      "correct": 381,
+      "accuracy": 0.762,
+      "problem_bootstrap_95ci": [
+        0.724,
+        0.798
+      ],
+      "truncated": 4
+    },
+    "final_ensemble": {
+      "correct": 377,
+      "accuracy": 0.754,
+      "problem_bootstrap_95ci": [
+        0.716,
+        0.792
+      ],
+      "truncated": 8
+    },
+    "multilayer_mean": {
+      "correct": 376,
+      "accuracy": 0.752,
+      "problem_bootstrap_95ci": [
+        0.714,
+        0.79
+      ],
+      "truncated": 6
+    }
+  },
+  "paired_vs_base": {
+    "final_single": {
+      "accuracy_difference": 0.01,
+      "problem_bootstrap_95ci": [
+        -0.01,
+        0.03
+      ],
+      "improved_problems": 16,
+      "regressed_problems": 11
+    },
+    "final_ensemble": {
+      "accuracy_difference": 0.002,
+      "problem_bootstrap_95ci": [
+        -0.018,
+        0.02
+      ],
+      "improved_problems": 12,
+      "regressed_problems": 11
+    },
+    "multilayer_mean": {
+      "accuracy_difference": 0.0,
+      "problem_bootstrap_95ci": [
+        -0.018,
+        0.02
+      ],
+      "improved_problems": 12,
+      "regressed_problems": 12
+    }
+  },
+  "note": "Single training seed; overlapping or paraphrased problems are not ruled out by exact-match decontamination.",
+  "paired_between_checkpoints": {
+    "final_single_minus_final_ensemble": {
+      "accuracy_difference": 0.008,
+      "problem_bootstrap_95ci": [
+        -0.01,
+        0.026
+      ],
+      "first_only_correct": 14,
+      "second_only_correct": 10
+    },
+    "final_single_minus_multilayer_mean": {
+      "accuracy_difference": 0.01,
+      "problem_bootstrap_95ci": [
+        -0.012,
+        0.03
+      ],
+      "first_only_correct": 17,
+      "second_only_correct": 12
+    },
+    "final_ensemble_minus_multilayer_mean": {
+      "accuracy_difference": 0.002,
+      "problem_bootstrap_95ci": [
+        -0.018,
+        0.022
+      ],
+      "first_only_correct": 13,
+      "second_only_correct": 12
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "dataset": "HuggingFaceH4/MATH-500",
+  "total": 500,
+  "scored": 500,
+  "decoding": "greedy",
+  "max_new_tokens": 2048,
+  "models": {
+    "base": {
+      "correct": 376,
+      "accuracy": 0.752,
+      "problem_bootstrap_95ci": [
+        0.714,
+        0.79
+      ],
+      "truncated": 8
+    },
+    "final_ensemble": {
+      "correct": 384,
+      "accuracy": 0.768,
+      "problem_bootstrap_95ci": [
+        0.73,
+        0.804
+      ],
+      "truncated": 6
+    },
+    "multilayer_mean": {
+      "correct": 374,
+      "accuracy": 0.748,
+      "problem_bootstrap_95ci": [
+        0.71,
+        0.786
+      ],
+      "truncated": 6
+    }
+  },
+  "paired": {
+    "base_minus_final_ensemble": {
+      "accuracy_difference": -0.016,
+      "problem_bootstrap_95ci": [
+        -0.04,
+        0.006
+      ],
+      "first_only_correct": 13,
+      "second_only_correct": 21
+    },
+    "base_minus_multilayer_mean": {
+      "accuracy_difference": 0.004,
+      "problem_bootstrap_95ci": [
+        -0.018,
+        0.026
+      ],
+      "first_only_correct": 17,
+      "second_only_correct": 15
+    },
+    "final_ensemble_minus_multilayer_mean": {
+      "accuracy_difference": 0.02,
+      "problem_bootstrap_95ci": [
+        -0.004,
+        0.044
+      ],
+      "first_only_correct": 25,
+      "second_only_correct": 15
+    }
+  },
+  "note": "Single-seed warm restart with fresh optimizer and RNG; architectures restarted from different original steps. Exact/near duplicate filtering does not exclude paraphrases or pretraining exposure."
+}

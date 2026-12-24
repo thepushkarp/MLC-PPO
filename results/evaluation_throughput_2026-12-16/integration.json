@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "families": [
+    {
+      "family": "qwen4b",
+      "tasks": 2,
+      "responses": 16,
+      "passed": true
+    },
+    {
+      "family": "smollm3",
+      "tasks": 2,
+      "responses": 16,
+      "passed": true
+    },
+    {
+      "family": "olmo3",
+      "tasks": 2,
+      "responses": 16,
+      "passed": true
+    }
+  ]
+}

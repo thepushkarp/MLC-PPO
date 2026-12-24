@@ -1,0 +1,1 @@
+{"old_token_budget": 1000000, "new_token_budget": 10000000, "checkpoint_step": 156, "training_tokens": 1006151, "optimizer_and_rng_restored": true, "state_file": "/tmp/tsa5252-deepmath-optimizer/final/training-state-156.pt"}

@@ -1,0 +1,28 @@
+{
+  "model": "HuggingFaceTB/SmolLM3-3B",
+  "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+  "method": "final",
+  "checkpoint_step": 181,
+  "training_tokens": 10047375,
+  "protocol": "greedy",
+  "temperature": 0,
+  "top_p": 1.0,
+  "max_tokens": 16384,
+  "seed": 2026,
+  "seconds": 34951.49672063999,
+  "benchmarks": {
+    "hitab": {
+      "samples": 1000,
+      "errors": 0,
+      "truncated": 339,
+      "exact_successes": 337,
+      "reward_sum": 337.0,
+      "questions": 1000,
+      "excluded_context": 0,
+      "exact_accuracy": 0.337,
+      "mean_verifier_reward": 0.337,
+      "score_valid": true,
+      "scoring": "verifier exact success"
+    }
+  }
+}

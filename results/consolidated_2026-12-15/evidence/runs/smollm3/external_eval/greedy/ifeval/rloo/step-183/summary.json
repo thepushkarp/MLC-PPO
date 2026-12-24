@@ -1,0 +1,28 @@
+{
+  "model": "HuggingFaceTB/SmolLM3-3B",
+  "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+  "method": "rloo",
+  "checkpoint_step": 183,
+  "training_tokens": 10035668,
+  "protocol": "greedy",
+  "temperature": 0,
+  "top_p": 1.0,
+  "max_tokens": 16384,
+  "seed": 2026,
+  "seconds": 16917.497650314122,
+  "benchmarks": {
+    "ifeval": {
+      "samples": 541,
+      "errors": 0,
+      "truncated": 129,
+      "exact_successes": 327,
+      "reward_sum": 327.0,
+      "questions": 541,
+      "excluded_context": 0,
+      "exact_accuracy": 0.6044362292051756,
+      "mean_verifier_reward": 0.6044362292051756,
+      "score_valid": true,
+      "scoring": "zebra requires full solution; ifeval all instructions must pass"
+    }
+  }
+}

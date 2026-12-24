@@ -1,0 +1,29 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "method": "mean",
+  "checkpoint_step": 220,
+  "training_tokens": 10023708,
+  "protocol": "greedy",
+  "temperature": 0,
+  "top_p": 1.0,
+  "max_tokens": 16384,
+  "seed": 2026,
+  "seconds": 8100.9136300925165,
+  "benchmarks": {
+    "ifeval": {
+      "samples": 541,
+      "errors": 0,
+      "truncated": 22,
+      "exact_successes": 439,
+      "reward_sum": 439.0,
+      "questions": 541,
+      "excluded_context": 0,
+      "exact_accuracy": 0.8114602587800369,
+      "mean_verifier_reward": 0.8114602587800369,
+      "score_valid": true,
+      "scoring": "zebra requires full solution; ifeval all instructions must pass"
+    }
+  },
+  "scorer_repair": "Installed NLTK punkt_tab; rescored all saved completions without regeneration"
+}

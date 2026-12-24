@@ -1,0 +1,41 @@
+{
+  "model": "microsoft/Phi-4-mini-reasoning",
+  "revision": "0e3b1e2d02ee478a3743abe3f629e9c0cb722e0a",
+  "method": "base",
+  "checkpoint_step": 0,
+  "training_tokens": 0,
+  "protocol": "greedy",
+  "temperature": 0,
+  "top_p": 1.0,
+  "max_tokens": 16384,
+  "seed": 2026,
+  "seconds": 3556.986099450849,
+  "benchmarks": {
+    "aime2024": {
+      "samples": 30,
+      "errors": 0,
+      "truncated": 9,
+      "exact_successes": 16,
+      "reward_sum": 16.0,
+      "questions": 30,
+      "excluded_context": 0,
+      "exact_accuracy": 0.5333333333333333,
+      "mean_verifier_reward": 0.5333333333333333,
+      "score_valid": true,
+      "scoring": "verifier exact success"
+    },
+    "aime2025": {
+      "samples": 30,
+      "errors": 0,
+      "truncated": 14,
+      "exact_successes": 11,
+      "reward_sum": 11.0,
+      "questions": 30,
+      "excluded_context": 0,
+      "exact_accuracy": 0.36666666666666664,
+      "mean_verifier_reward": 0.36666666666666664,
+      "score_valid": true,
+      "scoring": "verifier exact success"
+    }
+  }
+}

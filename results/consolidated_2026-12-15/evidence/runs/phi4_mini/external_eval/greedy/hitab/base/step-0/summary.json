@@ -1,0 +1,28 @@
+{
+  "model": "microsoft/Phi-4-mini-reasoning",
+  "revision": "0e3b1e2d02ee478a3743abe3f629e9c0cb722e0a",
+  "method": "base",
+  "checkpoint_step": 0,
+  "training_tokens": 0,
+  "protocol": "greedy",
+  "temperature": 0,
+  "top_p": 1.0,
+  "max_tokens": 16384,
+  "seed": 2026,
+  "seconds": 43755.481034549884,
+  "benchmarks": {
+    "hitab": {
+      "samples": 1000,
+      "errors": 0,
+      "truncated": 230,
+      "exact_successes": 444,
+      "reward_sum": 444.0,
+      "questions": 1000,
+      "excluded_context": 0,
+      "exact_accuracy": 0.444,
+      "mean_verifier_reward": 0.444,
+      "score_valid": true,
+      "scoring": "verifier exact success"
+    }
+  }
+}
