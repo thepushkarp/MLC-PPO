@@ -149,19 +149,36 @@ Auto-evaluates `tok_5M` & `final` on `greedy4`, and `final` on `mature_eval` (`d
    modal volume get mlc-ppo-guru evals/dapo_17k/dapo_think_stage2_summary.json ./
    ```
 3. Confirm **`errors == 0`** across EVERY `(checkpoint, benchmark)` pair.
-4. **Upload trained LoRA adapters + eval artifacts to our private Hugging Face Hub repo** (**do NOT commit weights to GitHub**):
+4. **Upload trained LoRA adapters + eval artifacts to our private Hugging Face Hub repo** (**do NOT commit weights to GitHub**), following the canonical directory convention in `modal_exp/README.md`:
    - **Private HF Repo:** [`thepushkarp/MLC-PPO-DAPO-GURU-checkpoints`](https://huggingface.co/thepushkarp/MLC-PPO-DAPO-GURU-checkpoints) (`type: model`, `private: true`)
+   - **Path Convention:**
+     - Checkpoints: `checkpoints/<dataset>/<model-variant>/<method>_bs<B>_s<seed>/{metrics.jsonl, tok_1M/, tok_5M/, final/}` *(always exclude `train_state.pt` and `latest/`)*
+     - Evals: `evals/<dataset>/<suite>/` (`evals/guru/unified_16k/` or `evals/dapo-math-17k/mature_16k/`)
    - Requires `HF_TOKEN` with write access to `thepushkarp`:
      ```bash
-     # Upload each trained adapter (final / tok_5M / tok_1M)
+     # Part A — GURU dr_grpo adapter + evals
      hf upload thepushkarp/MLC-PPO-DAPO-GURU-checkpoints \
-       ./runs/<run_name>/final adapters/<run_name>/final \
-       --type model --commit-message "Add <run_name> final adapter"
+       ./runs/step5_dr_grpo_10m_bs32_s42 \
+       checkpoints/guru/qwen3-4b-thinking/dr_grpo_bs32_s42 \
+       --type model --exclude "**/train_state.pt" --exclude "latest/**" \
+       --commit-message "Add guru/qwen3-4b-thinking/dr_grpo_bs32_s42"
 
-     # Upload scored.jsonl + summary.json eval outputs
      hf upload thepushkarp/MLC-PPO-DAPO-GURU-checkpoints \
-       ./evals evals \
-       --type model --commit-message "Add 16k eval summaries and scored.jsonl"
+       ./guru_dr_grpo_u16k \
+       evals/guru/unified_16k/step5_dr_grpo_bs32_s42 \
+       --type model --commit-message "Add guru unified_16k evals for dr_grpo_bs32_s42"
+
+     # Part B — Each DAPO arm (mean_mcpo, prompt_v0, batch_loo, dr_grpo, final_head, poise_l19) + evals
+     hf upload thepushkarp/MLC-PPO-DAPO-GURU-checkpoints \
+       ./runs/dapo_think_<method>_10m_bs32_mb8_s42 \
+       checkpoints/dapo-math-17k/qwen3-4b-thinking/<method>_bs32_s42 \
+       --type model --exclude "**/train_state.pt" --exclude "latest/**" \
+       --commit-message "Add dapo-math-17k/qwen3-4b-thinking/<method>_bs32_s42"
+
+     hf upload thepushkarp/MLC-PPO-DAPO-GURU-checkpoints \
+       ./evals/dapo_17k \
+       evals/dapo-math-17k/mature_16k \
+       --type model --commit-message "Add dapo-math-17k mature_16k evals"
      ```
 5. Report three clean tables to the user (updating PR #2 / `exp/dapo-mlc-ppo` accordingly):
    - **Table A (GURU Table 2 + Table 2B update):** Append `dr_grpo (G=4, s42)` (and `l19_v0` if run) across all 7 `16k` benchmarks (`avg@k` = `pass@1`, plus `pass@2/4` and `AIME 3-Yr pass@1/2/4/8/16`, plus `Ext. Avg (6-bench)`).

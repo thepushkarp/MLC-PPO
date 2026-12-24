@@ -15,25 +15,63 @@ git config user.name "thepushkarp"
 git config user.email "thepushkarp@gmail.com"
 ```
 
-## Where to Upload Trained Checkpoints & Eval Artifacts
+## Hugging Face Checkpoint & Eval Directory Convention
 
-**Do not commit model weights to GitHub.** Upload all trained LoRA adapters (`final`, `tok_5M`, `tok_1M`) and `16k` eval artifacts (`summary.json`, `*_scored.jsonl`) to our **private Hugging Face Hub repository**:
+**Do not commit model weights to GitHub.** Every upload to [`thepushkarp/MLC-PPO-DAPO-GURU-checkpoints`](https://huggingface.co/thepushkarp/MLC-PPO-DAPO-GURU-checkpoints) must follow this canonical layout:
 
-- **Hugging Face Repo:** [`thepushkarp/MLC-PPO-DAPO-GURU-checkpoints`](https://huggingface.co/thepushkarp/MLC-PPO-DAPO-GURU-checkpoints) *(private model repo)*
+```text
+thepushkarp/MLC-PPO-DAPO-GURU-checkpoints/
+├── README.md                                  # Master index & convention
+├── manifests/
+│   ├── guru_qwen3-4b-thinking.json            # SHA-256 + metadata for GURU adapters
+│   └── dapo-math-17k_qwen3-4b-thinking.json   # SHA-256 + metadata for DAPO adapters
+├── checkpoints/
+│   └── <dataset>/<model-variant>/<method>_bs<B>_s<seed>/
+│       ├── metrics.jsonl                      # Per-step training log
+│       ├── tok_1M/                            # (Optional milestone) PEFT LoRA + tokenizer (NO train_state.pt)
+│       ├── tok_5M/                            # (Optional milestone) PEFT LoRA + tokenizer (NO train_state.pt)
+│       └── final/                             # Final 10M-token PEFT LoRA + tokenizer (NO train_state.pt)
+└── evals/
+    ├── guru/unified_16k/                      # GURU 16k summary.json, scored.jsonl, u16k_pass_at_k.json
+    └── dapo-math-17k/mature_16k/              # DAPO 16k stage summaries, summary.json, *_scored.jsonl
+```
+
+### Naming Rules
+- **`<dataset>`:** `guru` or `dapo-math-17k`
+- **`<model-variant>`:** `qwen3-4b-thinking` (or `qwen3-4b-base` if thinking OFF)
+- **`<method>_bs<B>_s<seed>`:** e.g. `mean_mcpo_bs32_s42`, `prompt_v0_bs32_s42`, `batch_loo_bs32_s42`, `dr_grpo_bs32_s42`, `final_head_bs32_s42`, `poise_l19_bs32_s42`, `l19_v0_bs32_s42`
+- **Exclude optimizer states:** Always pass `--exclude "train_state.pt"` (each `train_state.pt` is `~777 MiB` and not needed for evaluation/inference; the PEFT adapter + tokenizer is `~268 MiB`).
+
+### Upload Commands
 
 ```bash
-# Authenticate (write token for `thepushkarp`)
-hf auth login   # or export HF_TOKEN=...
+# Authenticate (write token for `thepushkarp`, or export HF_TOKEN=...)
+hf auth login --token "$HF_TOKEN"
 
-# Upload a trained LoRA adapter
+# Example 1: Upload GURU Part A add-on (`dr_grpo`, s42)
 hf upload thepushkarp/MLC-PPO-DAPO-GURU-checkpoints \
-  ./runs/<run_name>/final adapters/<run_name>/final \
-  --type model --commit-message "Add <run_name> final adapter"
+  ./runs/step5_dr_grpo_10m_bs32_s42/final \
+  checkpoints/guru/qwen3-4b-thinking/dr_grpo_bs32_s42/final \
+  --type model --exclude "train_state.pt" \
+  --commit-message "Add guru/qwen3-4b-thinking/dr_grpo_bs32_s42 final"
 
-# Upload eval summaries and scored.jsonl
 hf upload thepushkarp/MLC-PPO-DAPO-GURU-checkpoints \
-  ./evals evals \
-  --type model --commit-message "Add 16k eval summaries and scored.jsonl"
+  ./runs/step5_dr_grpo_10m_bs32_s42/metrics.jsonl \
+  checkpoints/guru/qwen3-4b-thinking/dr_grpo_bs32_s42/metrics.jsonl \
+  --type model --commit-message "Add guru dr_grpo_bs32_s42 metrics.jsonl"
+
+# Example 2: Upload a DAPO arm (final + milestones + metrics)
+hf upload thepushkarp/MLC-PPO-DAPO-GURU-checkpoints \
+  ./runs/dapo_think_<method>_10m_bs32_mb8_s42 \
+  checkpoints/dapo-math-17k/qwen3-4b-thinking/<method>_bs32_s42 \
+  --type model --exclude "**/train_state.pt" --exclude "latest/**" \
+  --commit-message "Add dapo-math-17k/qwen3-4b-thinking/<method>_bs32_s42"
+
+# Example 3: Upload DAPO 16k eval outputs
+hf upload thepushkarp/MLC-PPO-DAPO-GURU-checkpoints \
+  ./evals/dapo_17k \
+  evals/dapo-math-17k/mature_16k \
+  --type model --commit-message "Add dapo-math-17k mature_16k evals"
 ```
 
 ## Key Files
