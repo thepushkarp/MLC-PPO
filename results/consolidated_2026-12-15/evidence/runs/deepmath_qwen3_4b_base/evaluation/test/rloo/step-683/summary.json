@@ -1,0 +1,21 @@
+{
+  "model": "Qwen/Qwen3-4B-Base",
+  "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+  "method": "rloo",
+  "suite": "test",
+  "checkpoint_step": 683,
+  "training_tokens": 5002145,
+  "problems": 200,
+  "correct": 123.0,
+  "accuracy": 0.615,
+  "truncated": 7,
+  "average_response_tokens": 1387.785,
+  "decoding": "greedy",
+  "max_response_tokens": 16384,
+  "reward_versions": {
+    "math-verify": "0.9.0",
+    "latex2sympy2-extended": "1.11.0",
+    "antlr4-python3-runtime": "4.13.2"
+  },
+  "seconds": 1927.7034327872097
+}

@@ -1,0 +1,28 @@
+{
+  "model": "microsoft/Phi-4-mini-reasoning",
+  "revision": "0e3b1e2d02ee478a3743abe3f629e9c0cb722e0a",
+  "method": "mean",
+  "checkpoint_step": 153,
+  "training_tokens": 10057849,
+  "protocol": "greedy",
+  "temperature": 0,
+  "top_p": 1.0,
+  "max_tokens": 16384,
+  "seed": 2026,
+  "seconds": 13576.607706623152,
+  "benchmarks": {
+    "ifeval": {
+      "samples": 541,
+      "errors": 0,
+      "truncated": 39,
+      "exact_successes": 258,
+      "reward_sum": 258.0,
+      "questions": 541,
+      "excluded_context": 0,
+      "exact_accuracy": 0.47689463955637706,
+      "mean_verifier_reward": 0.47689463955637706,
+      "score_valid": true,
+      "scoring": "zebra requires full solution; ifeval all instructions must pass"
+    }
+  }
+}

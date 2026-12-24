@@ -1,0 +1,80 @@
+{
+  "deepscaler_mean": {
+    "math500": {
+      "scored": 488,
+      "errors": 0,
+      "exact_successes": 450,
+      "mean_reward": 0.9221311475409836,
+      "exact_rate": 0.9221311475409836
+    }
+  },
+  "deepscaler_grpo": {
+    "math500": {
+      "scored": 500,
+      "errors": 0,
+      "exact_successes": 463,
+      "mean_reward": 0.926,
+      "exact_rate": 0.926
+    },
+    "aime2024": {
+      "scored": 30,
+      "errors": 0,
+      "exact_successes": 18,
+      "mean_reward": 0.6,
+      "exact_rate": 0.6
+    },
+    "aime2025": {
+      "scored": 14,
+      "errors": 0,
+      "exact_successes": 6,
+      "mean_reward": 0.42857142857142855,
+      "exact_rate": 0.42857142857142855
+    }
+  },
+  "deepscaler_rloo": {
+    "math500": {
+      "scored": 352,
+      "errors": 0,
+      "exact_successes": 326,
+      "mean_reward": 0.9261363636363636,
+      "exact_rate": 0.9261363636363636
+    }
+  },
+  "guru_full_critic": {
+    "simulation": {
+      "scored": 14,
+      "errors": 0,
+      "exact_successes": 5,
+      "mean_reward": 0.35714285714285715,
+      "exact_rate": 0.35714285714285715
+    },
+    "logic": {
+      "scored": 12,
+      "errors": 0,
+      "exact_successes": 7,
+      "mean_reward": 0.5833333333333334,
+      "exact_rate": 0.5833333333333334
+    },
+    "code": {
+      "scored": 11,
+      "errors": 0,
+      "exact_successes": 9,
+      "mean_reward": 0.8181818181818182,
+      "exact_rate": 0.8181818181818182
+    },
+    "math": {
+      "scored": 14,
+      "errors": 0,
+      "exact_successes": 10,
+      "mean_reward": 0.7142857142857143,
+      "exact_rate": 0.7142857142857143
+    },
+    "table": {
+      "scored": 13,
+      "errors": 0,
+      "exact_successes": 11,
+      "mean_reward": 0.8461538461538461,
+      "exact_rate": 0.8461538461538461
+    }
+  }
+}

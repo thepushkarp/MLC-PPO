@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "method": "base",
+  "suite": "validation",
+  "checkpoint_step": 0,
+  "training_tokens": 0,
+  "problems": 200,
+  "strict_correct": 59.0,
+  "loose_correct": 71.0,
+  "strict_accuracy": 0.295,
+  "loose_accuracy": 0.355,
+  "truncated": 38,
+  "average_response_tokens": 4645.57,
+  "decoding": "greedy",
+  "max_response_tokens": 16384,
+  "seconds": 6269.833336960524
+}

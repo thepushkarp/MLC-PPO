@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "families": {
+    "smollm3": {
+      "drafting": true,
+      "no_draft_speedup": 1.076874625767816,
+      "runs": [
+        {
+          "drafting": true,
+          "responses": 32,
+          "tokens": 96420,
+          "seconds": 99.31986503768712,
+          "tokens_per_second": 970.8027690473929,
+          "pilot_cap": 4096,
+          "production_cap": 16384
+        },
+        {
+          "drafting": false,
+          "responses": 32,
+          "tokens": 87234,
+          "seconds": 83.44294752832502,
+          "tokens_per_second": 1045.4328686122706,
+          "pilot_cap": 4096,
+          "production_cap": 16384
+        }
+      ],
+      "validated": true,
+      "selection_rule": "Disable n-gram only if ordinary decoding is at least 10% faster."
+    },
+    "olmo3": {
+      "drafting": true,
+      "no_draft_speedup": 0.7841204728091083,
+      "runs": [
+        {
+          "drafting": true,
+          "responses": 16,
+          "tokens": 25507,
+          "seconds": 127.17859964538366,
+          "tokens_per_second": 200.5604722109067,
+          "pilot_cap": 4096,
+          "production_cap": 32768
+        },
+        {
+          "drafting": false,
+          "responses": 16,
+          "tokens": 27195,
+          "seconds": 172.926251151599,
+          "tokens_per_second": 157.2635722968342,
+          "pilot_cap": 4096,
+          "production_cap": 32768
+        }
+      ],
+      "validated": true,
+      "selection_rule": "Disable n-gram only if ordinary decoding is at least 10% faster."
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "allenai/Olmo-3-7B-Instruct-DPO",
+  "revision": "b33130b7de49f0c2553b5c2b3bc8409ff3e627d1",
+  "method": "individual_advantages",
+  "checkpoint_step": 388,
+  "training_tokens": 10015353,
+  "protocol": "greedy",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "top_k": -1,
+  "max_tokens": 32768,
+  "seed": 2026,
+  "seconds": 6113.760859569535,
+  "benchmarks": {
+    "hitab": {
+      "samples": 1000,
+      "errors": 0,
+      "truncated": 0,
+      "exact_successes": 398,
+      "reward_sum": 398.0,
+      "questions": 1000,
+      "excluded_context": 0,
+      "exact_accuracy": 0.398,
+      "mean_verifier_reward": 0.398,
+      "score_valid": true,
+      "scoring": "verifier exact success"
+    }
+  }
+}

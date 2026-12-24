@@ -1,0 +1,28 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "method": "poise",
+  "checkpoint_step": 209,
+  "training_tokens": 10031191,
+  "protocol": "poise",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "max_tokens": 8192,
+  "seed": 2026,
+  "seconds": 4202.449235390872,
+  "benchmarks": {
+    "ifeval": {
+      "samples": 541,
+      "errors": 0,
+      "truncated": 11,
+      "exact_successes": 451,
+      "reward_sum": 451.0,
+      "questions": 541,
+      "excluded_context": 0,
+      "exact_accuracy": 0.833641404805915,
+      "mean_verifier_reward": 0.833641404805915,
+      "score_valid": true,
+      "scoring": "zebra requires full solution; ifeval all instructions must pass"
+    }
+  }
+}

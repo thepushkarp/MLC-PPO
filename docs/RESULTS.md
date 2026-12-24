@@ -1,4 +1,6 @@
-# Results and experimental status
+# Historical results and experimental status
+
+For the December 15 consolidated results, see [the current report](RESULTS_CURRENT.md) and [the full tables](../results/consolidated_2026-12-15/TABLES.md). This document preserves the November snapshot.
 
 Snapshot: November 12, 2026. All benchmark accuracies below use greedy decoding and the recorded Math-Verify-based reward implementation. Each method has one training seed; AIME sets have only 30 problems each.
 

@@ -1,0 +1,28 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "method": "final",
+  "checkpoint_step": 205,
+  "training_tokens": 10017214,
+  "protocol": "poise",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "max_tokens": 8192,
+  "seed": 2026,
+  "seconds": 10501.302955620922,
+  "benchmarks": {
+    "hitab": {
+      "samples": 1000,
+      "errors": 0,
+      "truncated": 10,
+      "exact_successes": 684,
+      "reward_sum": 684.0,
+      "questions": 1000,
+      "excluded_context": 0,
+      "exact_accuracy": 0.684,
+      "mean_verifier_reward": 0.684,
+      "score_valid": true,
+      "scoring": "verifier exact success"
+    }
+  }
+}
