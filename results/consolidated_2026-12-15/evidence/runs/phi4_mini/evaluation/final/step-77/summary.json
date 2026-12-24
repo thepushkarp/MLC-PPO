@@ -1,0 +1,52 @@
+{
+  "model": "microsoft/Phi-4-mini-reasoning",
+  "revision": "0e3b1e2d02ee478a3743abe3f629e9c0cb722e0a",
+  "method": "final",
+  "checkpoint_step": 77,
+  "decode": "greedy",
+  "max_completion_tokens": 16384,
+  "science": "excluded",
+  "seconds": 11473.536402592435,
+  "domains": {
+    "simulation": {
+      "count": 40,
+      "truncated": 16,
+      "errors": 0,
+      "reward_sum": 19.0,
+      "exact_success": 19,
+      "mean_reward": 0.475
+    },
+    "code": {
+      "count": 40,
+      "truncated": 30,
+      "errors": 0,
+      "reward_sum": 7.0,
+      "exact_success": 7,
+      "mean_reward": 0.175
+    },
+    "logic": {
+      "count": 37,
+      "truncated": 16,
+      "errors": 0,
+      "reward_sum": 6.0,
+      "exact_success": 6,
+      "mean_reward": 0.16216216216216217
+    },
+    "math": {
+      "count": 40,
+      "truncated": 10,
+      "errors": 0,
+      "reward_sum": 22.0,
+      "exact_success": 22,
+      "mean_reward": 0.55
+    },
+    "table": {
+      "count": 36,
+      "truncated": 8,
+      "errors": 0,
+      "reward_sum": 18.0,
+      "exact_success": 18,
+      "mean_reward": 0.5
+    }
+  }
+}

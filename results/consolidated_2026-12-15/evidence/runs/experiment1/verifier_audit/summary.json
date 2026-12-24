@@ -1,0 +1,80 @@
+{
+  "note": "Fresh full responses, not the original saved prefixes. Counterfactual corrected gold answers are manual audit annotations; original data and scores are unchanged.",
+  "problems": [
+    {
+      "problem_id": 191,
+      "n": 16,
+      "gold": "96",
+      "issue": "Ambiguous request: gold sums 64 weasels and 32 rabbits to 96; responses often report separate counts.",
+      "original_verifier_successes": 0.0,
+      "fixed_verifier_successes_same_gold": 0.0,
+      "counterfactual_gold": null,
+      "fixed_verifier_successes_counterfactual_gold": null,
+      "truncated": 2,
+      "original_extracted_answer_counts": {
+        "[long/unparsed response]": 12,
+        "32": 4
+      }
+    },
+    {
+      "problem_id": 2770,
+      "n": 16,
+      "gold": "106",
+      "issue": "Gold final answer is 106, but its own arithmetic and independent calculation give 108.",
+      "original_verifier_successes": 0.0,
+      "fixed_verifier_successes_same_gold": 0.0,
+      "counterfactual_gold": "108",
+      "fixed_verifier_successes_counterfactual_gold": 16.0,
+      "truncated": 0,
+      "original_extracted_answer_counts": {
+        "108": 16
+      }
+    },
+    {
+      "problem_id": 3489,
+      "n": 16,
+      "gold": "44",
+      "issue": "Malformed question says 2 132 contracts; gold assumes two 132-page contracts, responses interpret 2,132 contracts.",
+      "original_verifier_successes": 0.0,
+      "fixed_verifier_successes_same_gold": 0.0,
+      "counterfactual_gold": null,
+      "fixed_verifier_successes_counterfactual_gold": null,
+      "truncated": 0,
+      "original_extracted_answer_counts": {
+        "356": 16
+      }
+    },
+    {
+      "problem_id": 4921,
+      "n": 16,
+      "gold": "13",
+      "issue": "Gold 13; original verifier treats numerically equal 13.00 as incorrect.",
+      "original_verifier_successes": 4.0,
+      "fixed_verifier_successes_same_gold": 14.0,
+      "counterfactual_gold": null,
+      "fixed_verifier_successes_counterfactual_gold": null,
+      "truncated": 3,
+      "original_extracted_answer_counts": {
+        "13": 4,
+        "13.00": 10,
+        "[long/unparsed response]": 2
+      }
+    },
+    {
+      "problem_id": 5181,
+      "n": 16,
+      "gold": "10",
+      "issue": "Question specifies a 30-minute head start; gold assumes 20 minutes and says 10, while 30 minutes yields 15.",
+      "original_verifier_successes": 2.0,
+      "fixed_verifier_successes_same_gold": 2.0,
+      "counterfactual_gold": "15",
+      "fixed_verifier_successes_counterfactual_gold": 13.0,
+      "truncated": 1,
+      "original_extracted_answer_counts": {
+        "15": 13,
+        "[long/unparsed response]": 1,
+        "10": 2
+      }
+    }
+  ]
+}

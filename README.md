@@ -2,7 +2,11 @@
 
 An experimental RLVR codebase for testing whether lightweight value heads attached to a language model's transformer layers can replace a separate full-transformer PPO critic. The project compares all-layer MLC-PPO with a final-layer head, a separate full critic, GRPO, and a simple leave-one-out batch baseline.
 
-**Status: research prototype.** The completed 1.5B comparisons use one seed per method. They show competitive performance and lower measured memory for MLC-PPO, but do not establish a statistically reliable architecture advantage. The 4B POLARIS comparison is in preparation; its training results are not yet available.
+**Status: research prototype; results updated December 15, 2026.** Collected experiments cover GURU across five model families, DAPO-Math-17K, DeepMath, IF-RLVR, DeepScaleR and POLARIS. MLC improves several GURU settings, but results are mixed across models and datasets. Most comparisons use one training seed.
+
+**[Current results report](docs/RESULTS_CURRENT.md) · [Complete results workbook](results/consolidated_2026-12-15/all_results.xlsx) · [All evaluation tables](results/consolidated_2026-12-15/TABLES.md) · [CSV and source evidence](results/consolidated_2026-12-15/README.md)**
+
+The [frozen GURU pass@8 replication kit](replication/guru_passk/README.md) provides a Modal/B200 launcher for the current Qwen3-4B, SmolLM3-3B and OLMo3-7B evaluation matrix. Twenty inference adapters and exact benchmark inputs are available in a private Hugging Face bundle for authorized collaborators; the [release record](replication/guru_passk/release_info.json) pins its commit and confirms remote checkpoint hash verification. No private benchmark questions or model weights are committed here.
 
 ## Method
 
@@ -12,9 +16,9 @@ For a response prefix \(s_t=(x,y_{<t})\), the hidden state **before** token \(y_
  B(s_t)=\frac{1}{L}\sum_{l=1}^{L}V_l(s_t),\qquad \hat A_t=R-B(s_t).
 \]
 
-The response receives binary correctness reward \(R\). The actor uses a clipped PPO objective and detached advantages. Each value head is trained on rollout-time representations; its loss does not backpropagate into the policy. Other supported variants use final-layer heads, group-relative GRPO advantages, a separate critic, or a leave-one-out batch reward mean. The 1.5B all-layer runs use **28 heads**. Number of heads is derived from the actual model configuration for other models.
+The response receives an outcome reward \(R\); mathematical correctness rewards are binary, while some GURU verifiers provide partial credit. The actor uses a clipped PPO objective and detached advantages. Each value head is trained on rollout-time representations; its loss does not backpropagate into the policy. Other supported variants use final-layer heads, group-relative GRPO advantages, a separate critic, or a leave-one-out batch reward mean. The 1.5B all-layer runs use **28 heads**. Number of heads is derived from the actual model configuration for other models.
 
-## Completed results
+## Earlier 1.5B results
 
 | Initialization and budget | Trivial baseline | Final-head PPO | GRPO | All-layer MLC-PPO | Full-critic PPO |
 |---|---:|---:|---:|---:|---:|
@@ -60,7 +64,7 @@ python -m unittest discover -s tests -p 'test_*.py'
 
 - vLLM samples in BF16; old PPO log probabilities are recomputed through a full-sequence training forward pass. Initial PPO ratios agree, but the rollout/training distribution mismatch is **measured, not corrected**. In 4B short pilots, roughly 0.7–0.8% of sampled tokens exceeded a 20% absolute ratio deviation.
 - Fixed sampled-trajectory baselines do not guarantee unbiased clipped PPO updates after the policy moves. Baseline usefulness should be tested through held-out learning and gradient-variance measurements.
-- Memory numbers below are PyTorch allocation measurements, not total device-wide peaks including the separate vLLM process. The 4B CPU-offloaded critic was tested in a short update and checkpoint reload; it is not yet a completed long-run result.
+- Memory numbers below are PyTorch allocation measurements, not total device-wide peaks including the separate vLLM process. Separate-critic research runs are included in the current results report; the older feasibility figures describe their original pilot configurations.
 - Prior GSM8K reward audits found defective or ambiguous items. Do not interpret those historical MSE results as clean measurements of mathematical correctness.
 
 See [reproducibility notes](docs/REPRODUCIBILITY.md) and [earlier 4B protocol](harder_4b/PROTOCOL.md). No model checkpoints, optimizer states, raw generated completions, credentials, or cluster logs are committed.

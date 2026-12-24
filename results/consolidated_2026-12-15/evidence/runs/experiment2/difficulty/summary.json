@@ -1,0 +1,22 @@
+{
+  "problems": 900,
+  "by_split": {
+    "train": 500,
+    "validation": 200,
+    "test": 200
+  },
+  "successes_out_of_8": {
+    "0": 334,
+    "1": 98,
+    "2": 81,
+    "3": 43,
+    "4": 42,
+    "5": 52,
+    "6": 63,
+    "7": 66,
+    "8": 121
+  },
+  "responses": 7200,
+  "responses_without_eos": 20,
+  "warning": "A missing EOS can indicate truncation. Zero reward on a truncated answer is not evidence of mathematical failure."
+}

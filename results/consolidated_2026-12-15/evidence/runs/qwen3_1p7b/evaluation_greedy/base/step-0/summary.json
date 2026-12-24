@@ -1,0 +1,58 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "method": "base",
+  "checkpoint_step": 0,
+  "training_tokens": 0,
+  "protocol": "greedy",
+  "decode": "greedy",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "top_k": -1,
+  "seed": 2026,
+  "max_completion_tokens": 32768,
+  "science": "excluded",
+  "seconds": 7970.311976487748,
+  "domains": {
+    "simulation": {
+      "count": 40,
+      "truncated": 1,
+      "errors": 0,
+      "reward_sum": 20.0,
+      "exact_success": 20,
+      "mean_reward": 0.5
+    },
+    "code": {
+      "count": 40,
+      "truncated": 13,
+      "errors": 0,
+      "reward_sum": 23.0,
+      "exact_success": 23,
+      "mean_reward": 0.575
+    },
+    "logic": {
+      "count": 37,
+      "truncated": 4,
+      "errors": 0,
+      "reward_sum": 10.916666666666666,
+      "exact_success": 10,
+      "mean_reward": 0.29504504504504503
+    },
+    "math": {
+      "count": 40,
+      "truncated": 7,
+      "errors": 0,
+      "reward_sum": 23.0,
+      "exact_success": 23,
+      "mean_reward": 0.575
+    },
+    "table": {
+      "count": 36,
+      "truncated": 2,
+      "errors": 0,
+      "reward_sum": 17.0,
+      "exact_success": 17,
+      "mean_reward": 0.4722222222222222
+    }
+  }
+}

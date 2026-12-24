@@ -1,0 +1,52 @@
+{
+  "model": "HuggingFaceTB/SmolLM3-3B",
+  "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+  "method": "poise",
+  "checkpoint_step": 196,
+  "decode": "greedy",
+  "max_completion_tokens": 16384,
+  "science": "excluded",
+  "seconds": 7271.979718718678,
+  "domains": {
+    "simulation": {
+      "count": 40,
+      "truncated": 11,
+      "errors": 0,
+      "reward_sum": 18.0,
+      "exact_success": 18,
+      "mean_reward": 0.45
+    },
+    "code": {
+      "count": 40,
+      "truncated": 27,
+      "errors": 0,
+      "reward_sum": 8.0,
+      "exact_success": 8,
+      "mean_reward": 0.2
+    },
+    "logic": {
+      "count": 37,
+      "truncated": 24,
+      "errors": 0,
+      "reward_sum": 4.0,
+      "exact_success": 4,
+      "mean_reward": 0.10810810810810811
+    },
+    "math": {
+      "count": 40,
+      "truncated": 8,
+      "errors": 0,
+      "reward_sum": 20.0,
+      "exact_success": 20,
+      "mean_reward": 0.5
+    },
+    "table": {
+      "count": 36,
+      "truncated": 15,
+      "errors": 0,
+      "reward_sum": 10.0,
+      "exact_success": 10,
+      "mean_reward": 0.2777777777777778
+    }
+  }
+}

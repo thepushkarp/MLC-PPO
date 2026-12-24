@@ -12,3 +12,6 @@ runs/
 *.bin
 *.safetensors
 guru_experiment/vendor/
+
+# Publish curated JSON evidence stored beneath results snapshots.
+!results/consolidated_*/evidence/runs/

@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "runs": [
+    {
+      "family": "smollm3",
+      "mode": "static32",
+      "drafting": true,
+      "responses": 128,
+      "generated_tokens": 65536,
+      "seconds": 52.25246035773307,
+      "tokens_per_second": 1254.218453089569,
+      "pilot_response_cap": 512,
+      "production_response_cap": 16384,
+      "note": "Bounded pilot, not a prediction of full-length evaluation speedup."
+    },
+    {
+      "family": "smollm3",
+      "mode": "rolling128",
+      "drafting": true,
+      "responses": 128,
+      "generated_tokens": 65536,
+      "seconds": 53.23195059783757,
+      "tokens_per_second": 1231.1403069768828,
+      "pilot_response_cap": 512,
+      "production_response_cap": 16384,
+      "note": "Bounded pilot, not a prediction of full-length evaluation speedup."
+    },
+    {
+      "family": "smollm3",
+      "mode": "rolling128",
+      "drafting": false,
+      "responses": 128,
+      "generated_tokens": 65521,
+      "seconds": 38.4840404484421,
+      "tokens_per_second": 1702.5499203437305,
+      "pilot_response_cap": 512,
+      "production_response_cap": 16384,
+      "note": "Bounded pilot, not a prediction of full-length evaluation speedup."
+    }
+  ],
+  "rolling_vs_static_speedup": 0.9815995801562025,
+  "ngram_vs_no_draft_speedup": 0.7231155411456751,
+  "production_drafting": "Retained as requested, independently of this diagnostic."
+}

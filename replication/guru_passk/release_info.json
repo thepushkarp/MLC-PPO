@@ -1,0 +1,17 @@
+{
+  "repo": "tanmayambadkar/MLC-PPO-GURU-checkpoints-2026-12-15",
+  "url": "https://huggingface.co/tanmayambadkar/MLC-PPO-GURU-checkpoints-2026-12-15",
+  "revision": "382cfb2beed0d5219e48a33aacec84fc54faf587",
+  "private": true,
+  "adapters": 20,
+  "remote_adapter_hashes_verified": true,
+  "bytes": 5714480299,
+  "validation": {
+    "cpu_unit_tests": 10,
+    "independent_saved_response_regrades_matched": 6,
+    "remote_input_snapshots_byte_identical": 24,
+    "remote_adapter_weight_hashes_verified": 20,
+    "modal_sdk_configuration_import": "passed, Modal 1.7.0",
+    "cloud_gpu_execution": "not launched; requires authorized Modal account and costs money"
+  }
+}

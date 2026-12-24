@@ -1,0 +1,41 @@
+{
+  "model": "HuggingFaceTB/SmolLM3-3B",
+  "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+  "method": "poise",
+  "checkpoint_step": 196,
+  "training_tokens": 10005750,
+  "protocol": "greedy",
+  "temperature": 0,
+  "top_p": 1.0,
+  "max_tokens": 16384,
+  "seed": 2026,
+  "seconds": 2535.5670638531446,
+  "benchmarks": {
+    "aime2024": {
+      "samples": 30,
+      "errors": 0,
+      "truncated": 8,
+      "exact_successes": 12,
+      "reward_sum": 12.0,
+      "questions": 30,
+      "excluded_context": 0,
+      "exact_accuracy": 0.4,
+      "mean_verifier_reward": 0.4,
+      "score_valid": true,
+      "scoring": "verifier exact success"
+    },
+    "aime2025": {
+      "samples": 30,
+      "errors": 0,
+      "truncated": 13,
+      "exact_successes": 7,
+      "reward_sum": 7.0,
+      "questions": 30,
+      "excluded_context": 0,
+      "exact_accuracy": 0.23333333333333334,
+      "mean_verifier_reward": 0.23333333333333334,
+      "score_valid": true,
+      "scoring": "verifier exact success"
+    }
+  }
+}

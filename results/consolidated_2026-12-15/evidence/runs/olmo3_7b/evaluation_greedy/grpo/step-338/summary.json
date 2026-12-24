@@ -1,0 +1,58 @@
+{
+  "model": "allenai/Olmo-3-7B-Instruct-DPO",
+  "revision": "b33130b7de49f0c2553b5c2b3bc8409ff3e627d1",
+  "method": "grpo",
+  "checkpoint_step": 338,
+  "training_tokens": 10089841,
+  "protocol": "greedy",
+  "decode": "greedy",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "top_k": -1,
+  "seed": 2026,
+  "max_completion_tokens": 32768,
+  "science": "excluded",
+  "seconds": 15515.713679380715,
+  "domains": {
+    "simulation": {
+      "count": 40,
+      "truncated": 1,
+      "errors": 0,
+      "reward_sum": 15.0,
+      "exact_success": 15,
+      "mean_reward": 0.375
+    },
+    "code": {
+      "count": 40,
+      "truncated": 0,
+      "errors": 0,
+      "reward_sum": 7.0,
+      "exact_success": 7,
+      "mean_reward": 0.175
+    },
+    "logic": {
+      "count": 37,
+      "truncated": 5,
+      "errors": 0,
+      "reward_sum": 8.0,
+      "exact_success": 8,
+      "mean_reward": 0.21621621621621623
+    },
+    "math": {
+      "count": 40,
+      "truncated": 3,
+      "errors": 0,
+      "reward_sum": 11.0,
+      "exact_success": 11,
+      "mean_reward": 0.275
+    },
+    "table": {
+      "count": 36,
+      "truncated": 1,
+      "errors": 0,
+      "reward_sum": 11.0,
+      "exact_success": 11,
+      "mean_reward": 0.3055555555555556
+    }
+  }
+}

@@ -1,0 +1,520 @@
+{
+  "low_success_problem_ids": [
+    191,
+    2770,
+    3489,
+    4921,
+    5181
+  ],
+  "definition": "problem mean of independent continuation success proportions below 1/3",
+  "methods": {
+    "final_head": {
+      "low_mean_prediction": 0.8230593800544739,
+      "low_mean_observed": 0.01770833320915699,
+      "low_prediction_quantiles": [
+        0.5104832053184509,
+        0.8042066246271133,
+        0.8682023882865906,
+        0.9007289558649063,
+        0.9463664293289185
+      ],
+      "low_by_progress": {
+        "0.25": {
+          "mean_prediction": 0.7576843500137329,
+          "mean_observed": 0.05312500149011612,
+          "mse": 0.5375365614891052
+        },
+        "0.5": {
+          "mean_prediction": 0.8621307611465454,
+          "mean_observed": 0.0,
+          "mse": 0.748328447341919
+        },
+        "0.75": {
+          "mean_prediction": 0.849362850189209,
+          "mean_observed": 0.0,
+          "mse": 0.7297914624214172
+        }
+      },
+      "calibration_bins_all_test_states": [
+        {
+          "range": [
+            0.5,
+            0.6
+          ],
+          "states": 6,
+          "mean_prediction": 0.5367663502693176,
+          "observed_success": 0.546875
+        },
+        {
+          "range": [
+            0.6,
+            0.7
+          ],
+          "states": 5,
+          "mean_prediction": 0.6645295023918152,
+          "observed_success": 0.6000000238418579
+        },
+        {
+          "range": [
+            0.7,
+            0.8
+          ],
+          "states": 35,
+          "mean_prediction": 0.7721020579338074,
+          "observed_success": 0.9098214507102966
+        },
+        {
+          "range": [
+            0.8,
+            0.9
+          ],
+          "states": 117,
+          "mean_prediction": 0.8627880215644836,
+          "observed_success": 0.8739316463470459
+        },
+        {
+          "range": [
+            0.9,
+            1.0
+          ],
+          "states": 137,
+          "mean_prediction": 0.925058901309967,
+          "observed_success": 0.9429744482040405
+        }
+      ]
+    },
+    "final_ensemble": {
+      "low_mean_prediction": 0.8257964849472046,
+      "low_mean_observed": 0.01770833320915699,
+      "low_prediction_quantiles": [
+        0.535456120967865,
+        0.7911265045404434,
+        0.8738061189651489,
+        0.900859534740448,
+        0.9432551264762878
+      ],
+      "low_by_progress": {
+        "0.25": {
+          "mean_prediction": 0.7662867307662964,
+          "mean_observed": 0.05312500149011612,
+          "mse": 0.5390233993530273
+        },
+        "0.5": {
+          "mean_prediction": 0.8579179048538208,
+          "mean_observed": 0.0,
+          "mse": 0.7406736016273499
+        },
+        "0.75": {
+          "mean_prediction": 0.8531848788261414,
+          "mean_observed": 0.0,
+          "mse": 0.7348796129226685
+        }
+      },
+      "calibration_bins_all_test_states": [
+        {
+          "range": [
+            0.5,
+            0.6
+          ],
+          "states": 5,
+          "mean_prediction": 0.5601325631141663,
+          "observed_success": 0.606249988079071
+        },
+        {
+          "range": [
+            0.6,
+            0.7
+          ],
+          "states": 5,
+          "mean_prediction": 0.6572623252868652,
+          "observed_success": 0.44999998807907104
+        },
+        {
+          "range": [
+            0.7,
+            0.8
+          ],
+          "states": 29,
+          "mean_prediction": 0.7695350646972656,
+          "observed_success": 0.8836206793785095
+        },
+        {
+          "range": [
+            0.8,
+            0.9
+          ],
+          "states": 138,
+          "mean_prediction": 0.8591127395629883,
+          "observed_success": 0.8947010636329651
+        },
+        {
+          "range": [
+            0.9,
+            1.0
+          ],
+          "states": 123,
+          "mean_prediction": 0.9265386462211609,
+          "observed_success": 0.9364837408065796
+        }
+      ]
+    },
+    "multilayer_mean": {
+      "low_mean_prediction": 0.8417356014251709,
+      "low_mean_observed": 0.01770833320915699,
+      "low_prediction_quantiles": [
+        0.6452066898345947,
+        0.7851805686950684,
+        0.8733482956886292,
+        0.900179535150528,
+        0.9267074465751648
+      ],
+      "low_by_progress": {
+        "0.25": {
+          "mean_prediction": 0.8353427052497864,
+          "mean_observed": 0.05312500149011612,
+          "mse": 0.6224511861801147
+        },
+        "0.5": {
+          "mean_prediction": 0.8372671008110046,
+          "mean_observed": 0.0,
+          "mse": 0.7110296487808228
+        },
+        "0.75": {
+          "mean_prediction": 0.8525969386100769,
+          "mean_observed": 0.0,
+          "mse": 0.7321587800979614
+        }
+      },
+      "calibration_bins_all_test_states": [
+        {
+          "range": [
+            0.6,
+            0.7
+          ],
+          "states": 3,
+          "mean_prediction": 0.6687762141227722,
+          "observed_success": 0.0
+        },
+        {
+          "range": [
+            0.7,
+            0.8
+          ],
+          "states": 24,
+          "mean_prediction": 0.775715172290802,
+          "observed_success": 0.71875
+        },
+        {
+          "range": [
+            0.8,
+            0.9
+          ],
+          "states": 150,
+          "mean_prediction": 0.8673487305641174,
+          "observed_success": 0.9156249761581421
+        },
+        {
+          "range": [
+            0.9,
+            1.0
+          ],
+          "states": 123,
+          "mean_prediction": 0.9247839450836182,
+          "observed_success": 0.9347052574157715
+        }
+      ]
+    },
+    "multilayer_min": {
+      "low_mean_prediction": 0.7820289731025696,
+      "low_mean_observed": 0.01770833320915699,
+      "low_prediction_quantiles": [
+        0.5306609272956848,
+        0.7157159894704819,
+        0.8354846239089966,
+        0.8709170520305634,
+        0.91932612657547
+      ],
+      "low_by_progress": {
+        "0.25": {
+          "mean_prediction": 0.747419536113739,
+          "mean_observed": 0.05312500149011612,
+          "mse": 0.5032573938369751
+        },
+        "0.5": {
+          "mean_prediction": 0.7889653444290161,
+          "mean_observed": 0.0,
+          "mse": 0.6416816115379333
+        },
+        "0.75": {
+          "mean_prediction": 0.8097019195556641,
+          "mean_observed": 0.0,
+          "mse": 0.663532018661499
+        }
+      },
+      "calibration_bins_all_test_states": [
+        {
+          "range": [
+            0.5,
+            0.6
+          ],
+          "states": 8,
+          "mean_prediction": 0.5514006018638611,
+          "observed_success": 0.37890625
+        },
+        {
+          "range": [
+            0.6,
+            0.7
+          ],
+          "states": 8,
+          "mean_prediction": 0.6763181686401367,
+          "observed_success": 0.7734375
+        },
+        {
+          "range": [
+            0.7,
+            0.8
+          ],
+          "states": 46,
+          "mean_prediction": 0.7618825435638428,
+          "observed_success": 0.8301630616188049
+        },
+        {
+          "range": [
+            0.8,
+            0.9
+          ],
+          "states": 174,
+          "mean_prediction": 0.8547634482383728,
+          "observed_success": 0.9204382300376892
+        },
+        {
+          "range": [
+            0.9,
+            1.0
+          ],
+          "states": 64,
+          "mean_prediction": 0.9233089685440063,
+          "observed_success": 0.96875
+        }
+      ]
+    },
+    "multilayer_gate": {
+      "low_mean_prediction": 0.8404600620269775,
+      "low_mean_observed": 0.01770833320915699,
+      "low_prediction_quantiles": [
+        0.6509379744529724,
+        0.7927036434412003,
+        0.8771798312664032,
+        0.9055102169513702,
+        0.9286485910415649
+      ],
+      "low_by_progress": {
+        "0.25": {
+          "mean_prediction": 0.8251007795333862,
+          "mean_observed": 0.05312500149011612,
+          "mse": 0.608452320098877
+        },
+        "0.5": {
+          "mean_prediction": 0.8417990803718567,
+          "mean_observed": 0.0,
+          "mse": 0.7174739837646484
+        },
+        "0.75": {
+          "mean_prediction": 0.8544804453849792,
+          "mean_observed": 0.0,
+          "mse": 0.7355124354362488
+        }
+      },
+      "calibration_bins_all_test_states": [
+        {
+          "range": [
+            0.6,
+            0.7
+          ],
+          "states": 3,
+          "mean_prediction": 0.6743037104606628,
+          "observed_success": 0.0
+        },
+        {
+          "range": [
+            0.7,
+            0.8
+          ],
+          "states": 21,
+          "mean_prediction": 0.7627034783363342,
+          "observed_success": 0.6919642686843872
+        },
+        {
+          "range": [
+            0.8,
+            0.9
+          ],
+          "states": 155,
+          "mean_prediction": 0.8630162477493286,
+          "observed_success": 0.9213709831237793
+        },
+        {
+          "range": [
+            0.9,
+            1.0
+          ],
+          "states": 121,
+          "mean_prediction": 0.9252161979675293,
+          "observed_success": 0.9274277091026306
+        }
+      ]
+    },
+    "final_large": {
+      "low_mean_prediction": 0.8391298651695251,
+      "low_mean_observed": 0.01770833320915699,
+      "low_prediction_quantiles": [
+        0.49953243136405945,
+        0.8080578297376633,
+        0.881653755903244,
+        0.9133848249912262,
+        0.9566760063171387
+      ],
+      "low_by_progress": {
+        "0.25": {
+          "mean_prediction": 0.7740867137908936,
+          "mean_observed": 0.05312500149011612,
+          "mse": 0.5463786125183105
+        },
+        "0.5": {
+          "mean_prediction": 0.876186192035675,
+          "mean_observed": 0.0,
+          "mse": 0.7720713019371033
+        },
+        "0.75": {
+          "mean_prediction": 0.8671169281005859,
+          "mean_observed": 0.0,
+          "mse": 0.7586835622787476
+        }
+      },
+      "calibration_bins_all_test_states": [
+        {
+          "range": [
+            0.4,
+            0.5
+          ],
+          "states": 1,
+          "mean_prediction": 0.49953243136405945,
+          "observed_success": 0.03125
+        },
+        {
+          "range": [
+            0.5,
+            0.6
+          ],
+          "states": 4,
+          "mean_prediction": 0.5431296229362488,
+          "observed_success": 0.75
+        },
+        {
+          "range": [
+            0.6,
+            0.7
+          ],
+          "states": 4,
+          "mean_prediction": 0.6714721918106079,
+          "observed_success": 0.5
+        },
+        {
+          "range": [
+            0.7,
+            0.8
+          ],
+          "states": 22,
+          "mean_prediction": 0.7595476508140564,
+          "observed_success": 0.8678977489471436
+        },
+        {
+          "range": [
+            0.8,
+            0.9
+          ],
+          "states": 106,
+          "mean_prediction": 0.8578999638557434,
+          "observed_success": 0.8894457817077637
+        },
+        {
+          "range": [
+            0.9,
+            1.0
+          ],
+          "states": 163,
+          "mean_prediction": 0.9304226636886597,
+          "observed_success": 0.9273389577865601
+        }
+      ]
+    }
+  },
+  "problems": [
+    {
+      "problem_id": 191,
+      "states": 6,
+      "observed_success": 0.0,
+      "mean_predictions": {
+        "final_head": 0.8055145740509033,
+        "final_ensemble": 0.7945708632469177,
+        "multilayer_mean": 0.8538839221000671,
+        "multilayer_min": 0.7861042618751526,
+        "multilayer_gate": 0.8426329493522644,
+        "final_large": 0.7984502911567688
+      }
+    },
+    {
+      "problem_id": 2770,
+      "states": 6,
+      "observed_success": 0.0,
+      "mean_predictions": {
+        "final_head": 0.8909182548522949,
+        "final_ensemble": 0.884762704372406,
+        "multilayer_mean": 0.898674726486206,
+        "multilayer_min": 0.8684360384941101,
+        "multilayer_gate": 0.8956651091575623,
+        "final_large": 0.8996792435646057
+      }
+    },
+    {
+      "problem_id": 3489,
+      "states": 6,
+      "observed_success": 0.0,
+      "mean_predictions": {
+        "final_head": 0.8139412999153137,
+        "final_ensemble": 0.8213816285133362,
+        "multilayer_mean": 0.7776287198066711,
+        "multilayer_min": 0.7080500721931458,
+        "multilayer_gate": 0.78848797082901,
+        "final_large": 0.8303635716438293
+      }
+    },
+    {
+      "problem_id": 4921,
+      "states": 6,
+      "observed_success": 0.0833333358168602,
+      "mean_predictions": {
+        "final_head": 0.8403071761131287,
+        "final_ensemble": 0.861339271068573,
+        "multilayer_mean": 0.8894783854484558,
+        "multilayer_min": 0.8382835984230042,
+        "multilayer_gate": 0.8879663348197937,
+        "final_large": 0.896902322769165
+      }
+    },
+    {
+      "problem_id": 5181,
+      "states": 6,
+      "observed_success": 0.0052083334885537624,
+      "mean_predictions": {
+        "final_head": 0.7646152973175049,
+        "final_ensemble": 0.76692795753479,
+        "multilayer_mean": 0.7890122532844543,
+        "multilayer_min": 0.7092704772949219,
+        "multilayer_gate": 0.7875481247901917,
+        "final_large": 0.7702543139457703
+      }
+    }
+  ]
+}

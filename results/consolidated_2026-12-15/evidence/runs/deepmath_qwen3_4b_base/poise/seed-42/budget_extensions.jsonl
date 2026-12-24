@@ -1,0 +1,1 @@
+{"old_token_budget": 1000000, "new_token_budget": 10000000, "checkpoint_step": 160, "training_tokens": 1007708, "optimizer_and_rng_restored": true, "state_file": "/tmp/tsa5252-deepmath-optimizer/poise/training-state-160.pt"}

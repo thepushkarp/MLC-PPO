@@ -1,0 +1,9 @@
+{
+  "mode": "rolling",
+  "request_pool": 128,
+  "drafting": "model-specific validated backends.json",
+  "pilot": "runs/guru_passk_2026_12_15/throughput_pilot/smollm3.json",
+  "timestamp": "2026-12-16T01:02:26.142462-05:00",
+  "bounded_pilot_speedup": 0.9815995801562025,
+  "observed_length_replay_speedup": 1.145762804411795
+}

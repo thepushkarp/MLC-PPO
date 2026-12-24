@@ -1,0 +1,41 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "method": "base",
+  "checkpoint_step": 0,
+  "training_tokens": 0,
+  "protocol": "poise",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "max_tokens": 8192,
+  "seed": 2026,
+  "seconds": 21395.47535270732,
+  "benchmarks": {
+    "aime2024": {
+      "samples": 30,
+      "errors": 0,
+      "truncated": 22,
+      "exact_successes": 7,
+      "reward_sum": 7.0,
+      "questions": 30,
+      "excluded_context": 0,
+      "exact_accuracy": 0.23333333333333334,
+      "mean_verifier_reward": 0.23333333333333334,
+      "score_valid": true,
+      "scoring": "verifier exact success"
+    },
+    "aime2025": {
+      "samples": 960,
+      "errors": 0,
+      "truncated": 783,
+      "exact_successes": 179,
+      "reward_sum": 179.0,
+      "questions": 30,
+      "excluded_context": 0,
+      "exact_accuracy": 0.18645833333333334,
+      "mean_verifier_reward": 0.18645833333333334,
+      "score_valid": true,
+      "scoring": "verifier exact success"
+    }
+  }
+}

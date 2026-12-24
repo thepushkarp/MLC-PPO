@@ -1,0 +1,3816 @@
+{
+  "scope": "Existing saved outputs only; no model updates or new generation.",
+  "uncertainty_scope": "Problem-paired intervals conditional on existing checkpoints and saved responses; no correction for multiple comparisons.",
+  "families": {
+    "guru_4b": {
+      "evaluation": {
+        "base": {
+          "source": "runs/guru_4b/evaluation/base/results.jsonl",
+          "n": 193,
+          "correct": 114,
+          "exact_accuracy_pct": 59.067357512953365,
+          "mean_reward_pct": 59.77783011461768,
+          "truncated": 38,
+          "mean_response_tokens": 7064.424870466321,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 25,
+              "truncated": 14
+            },
+            "logic": {
+              "n": 37,
+              "correct": 21,
+              "truncated": 4
+            },
+            "math": {
+              "n": 40,
+              "correct": 20,
+              "truncated": 16
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 21,
+              "truncated": 2
+            },
+            "table": {
+              "n": 36,
+              "correct": 27,
+              "truncated": 2
+            }
+          }
+        },
+        "mean": {
+          "source": "runs/guru_4b/evaluation/mean/step-220/results.jsonl",
+          "n": 193,
+          "correct": 141,
+          "exact_accuracy_pct": 73.05699481865285,
+          "mean_reward_pct": 74.46560348114753,
+          "truncated": 15,
+          "mean_response_tokens": 5852.808290155441,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 30,
+              "truncated": 4
+            },
+            "logic": {
+              "n": 37,
+              "correct": 24,
+              "truncated": 2
+            },
+            "math": {
+              "n": 40,
+              "correct": 28,
+              "truncated": 9
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 26,
+              "truncated": 0
+            },
+            "table": {
+              "n": 36,
+              "correct": 33,
+              "truncated": 0
+            }
+          },
+          "gains_from_previously_truncated_responses": 19,
+          "gains_from_truncated_to_finished_correct": 19
+        },
+        "individual_advantages": {
+          "source": "runs/guru_4b/evaluation/individual_advantages/step-211/results.jsonl",
+          "n": 193,
+          "correct": 134,
+          "exact_accuracy_pct": 69.43005181347151,
+          "mean_reward_pct": 70.55368638270193,
+          "truncated": 25,
+          "mean_response_tokens": 6566.927461139896,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 29,
+              "truncated": 7
+            },
+            "logic": {
+              "n": 37,
+              "correct": 24,
+              "truncated": 4
+            },
+            "math": {
+              "n": 40,
+              "correct": 27,
+              "truncated": 10
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 25,
+              "truncated": 4
+            },
+            "table": {
+              "n": 36,
+              "correct": 29,
+              "truncated": 0
+            }
+          },
+          "gains_from_previously_truncated_responses": 17,
+          "gains_from_truncated_to_finished_correct": 17
+        },
+        "final": {
+          "source": "runs/guru_4b/evaluation/final/step-205/results.jsonl",
+          "n": 193,
+          "correct": 131,
+          "exact_accuracy_pct": 67.87564766839378,
+          "mean_reward_pct": 68.95845950250096,
+          "truncated": 23,
+          "mean_response_tokens": 6242.39896373057,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 34,
+              "truncated": 5
+            },
+            "logic": {
+              "n": 37,
+              "correct": 21,
+              "truncated": 5
+            },
+            "math": {
+              "n": 40,
+              "correct": 28,
+              "truncated": 9
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 21,
+              "truncated": 3
+            },
+            "table": {
+              "n": 36,
+              "correct": 27,
+              "truncated": 1
+            }
+          },
+          "gains_from_previously_truncated_responses": 18,
+          "gains_from_truncated_to_finished_correct": 18
+        },
+        "rloo": {
+          "source": "runs/guru_4b/evaluation/rloo/step-211/results.jsonl",
+          "n": 193,
+          "correct": 121,
+          "exact_accuracy_pct": 62.69430051813472,
+          "mean_reward_pct": 62.69430051813472,
+          "truncated": 39,
+          "mean_response_tokens": 7043.637305699482,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 25,
+              "truncated": 16
+            },
+            "logic": {
+              "n": 37,
+              "correct": 25,
+              "truncated": 8
+            },
+            "math": {
+              "n": 40,
+              "correct": 25,
+              "truncated": 11
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 20,
+              "truncated": 2
+            },
+            "table": {
+              "n": 36,
+              "correct": 26,
+              "truncated": 2
+            }
+          }
+        },
+        "grpo": {
+          "source": "runs/guru_4b/evaluation/grpo/step-214/results.jsonl",
+          "n": 193,
+          "correct": 126,
+          "exact_accuracy_pct": 65.28497409326425,
+          "mean_reward_pct": 65.35899333826795,
+          "truncated": 43,
+          "mean_response_tokens": 7345.150259067357,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 24,
+              "truncated": 15
+            },
+            "logic": {
+              "n": 37,
+              "correct": 21,
+              "truncated": 7
+            },
+            "math": {
+              "n": 40,
+              "correct": 24,
+              "truncated": 12
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 27,
+              "truncated": 8
+            },
+            "table": {
+              "n": 36,
+              "correct": 30,
+              "truncated": 1
+            }
+          }
+        },
+        "poise": {
+          "source": "runs/guru_4b/evaluation/poise/step-209/results.jsonl",
+          "n": 193,
+          "correct": 126,
+          "exact_accuracy_pct": 65.28497409326425,
+          "mean_reward_pct": 65.67357512953367,
+          "truncated": 30,
+          "mean_response_tokens": 6397.056994818653,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 29,
+              "truncated": 9
+            },
+            "logic": {
+              "n": 37,
+              "correct": 25,
+              "truncated": 4
+            },
+            "math": {
+              "n": 40,
+              "correct": 23,
+              "truncated": 14
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 23,
+              "truncated": 3
+            },
+            "table": {
+              "n": 36,
+              "correct": 26,
+              "truncated": 0
+            }
+          }
+        }
+      },
+      "training": {
+        "mean": {
+          "updates": 220,
+          "last_step": 220,
+          "generated_tokens": 10023708,
+          "responses": 1760,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 1042,
+          "mean_training_response_tokens": 5695.288636363636,
+          "first25_mean_reward": 0.7505000001192093,
+          "last25_mean_reward": 0.7206666670739651,
+          "last25_mean_clip_fraction": 0.011201502607224172,
+          "skipped_actor_batches": 0,
+          "rollout_ratio_fraction_above_clip": 0.010425383501123408,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 44,
+                "mean_reward": 0.8181818181818182
+              },
+              "logic": {
+                "responses": 27,
+                "mean_reward": 0.7814814814814816
+              },
+              "math": {
+                "responses": 28,
+                "mean_reward": 0.7857142857142857
+              },
+              "simulation": {
+                "responses": 42,
+                "mean_reward": 0.6904761904761905
+              },
+              "table": {
+                "responses": 43,
+                "mean_reward": 0.813953488372093
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 118,
+                "mean_reward": 0.8050847457627118
+              },
+              "logic": {
+                "responses": 128,
+                "mean_reward": 0.6806454613095239
+              },
+              "math": {
+                "responses": 135,
+                "mean_reward": 0.7185185185185186
+              },
+              "simulation": {
+                "responses": 146,
+                "mean_reward": 0.5958904109589042
+              },
+              "table": {
+                "responses": 129,
+                "mean_reward": 0.7984496124031008
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 197,
+                "mean_reward": 0.7969543147208121
+              },
+              "logic": {
+                "responses": 176,
+                "mean_reward": 0.7657918470418472
+              },
+              "math": {
+                "responses": 184,
+                "mean_reward": 0.7336956521739131
+              },
+              "simulation": {
+                "responses": 189,
+                "mean_reward": 0.6507936507936508
+              },
+              "table": {
+                "responses": 174,
+                "mean_reward": 0.8160919540229885
+              }
+            }
+          },
+          "config": {
+            "model": "Qwen/Qwen3-4B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": true
+          }
+        },
+        "individual_advantages": {
+          "updates": 211,
+          "last_step": 211,
+          "generated_tokens": 10009234,
+          "responses": 1688,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 1020,
+          "mean_training_response_tokens": 5929.640995260664,
+          "first25_mean_reward": 0.7319444446265697,
+          "last25_mean_reward": 0.6978611113131046,
+          "last25_mean_clip_fraction": 0.010559531396287578,
+          "skipped_actor_batches": 0,
+          "rollout_ratio_fraction_above_clip": 0.010408788534238779,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 44,
+                "mean_reward": 0.8181818181818182
+              },
+              "logic": {
+                "responses": 27,
+                "mean_reward": 0.7921810699588477
+              },
+              "math": {
+                "responses": 28,
+                "mean_reward": 0.75
+              },
+              "simulation": {
+                "responses": 42,
+                "mean_reward": 0.6428571428571429
+              },
+              "table": {
+                "responses": 43,
+                "mean_reward": 0.7906976744186046
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 129,
+                "mean_reward": 0.7596899224806202
+              },
+              "logic": {
+                "responses": 131,
+                "mean_reward": 0.7047418018792064
+              },
+              "math": {
+                "responses": 140,
+                "mean_reward": 0.7214285714285714
+              },
+              "simulation": {
+                "responses": 149,
+                "mean_reward": 0.6040268456375839
+              },
+              "table": {
+                "responses": 131,
+                "mean_reward": 0.7786259541984732
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 172,
+                "mean_reward": 0.7848837209302325
+              },
+              "logic": {
+                "responses": 156,
+                "mean_reward": 0.7524711399711399
+              },
+              "math": {
+                "responses": 162,
+                "mean_reward": 0.6851851851851852
+              },
+              "simulation": {
+                "responses": 174,
+                "mean_reward": 0.6609195402298851
+              },
+              "table": {
+                "responses": 160,
+                "mean_reward": 0.7625
+              }
+            }
+          },
+          "config": {
+            "model": "Qwen/Qwen3-4B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": true
+          }
+        },
+        "final": {
+          "updates": 205,
+          "last_step": 205,
+          "generated_tokens": 10017214,
+          "responses": 1640,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 1002,
+          "mean_training_response_tokens": 6108.05731707317,
+          "first25_mean_reward": 0.7760000002384185,
+          "last25_mean_reward": 0.7138282829523086,
+          "last25_mean_clip_fraction": 0.011057594742604345,
+          "skipped_actor_batches": 0,
+          "rollout_ratio_fraction_above_clip": 0.010336806225843143,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 44,
+                "mean_reward": 0.7954545454545454
+              },
+              "logic": {
+                "responses": 27,
+                "mean_reward": 0.7851851851851852
+              },
+              "math": {
+                "responses": 28,
+                "mean_reward": 0.8214285714285714
+              },
+              "simulation": {
+                "responses": 42,
+                "mean_reward": 0.6904761904761905
+              },
+              "table": {
+                "responses": 43,
+                "mean_reward": 0.8837209302325582
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 123,
+                "mean_reward": 0.8617886178861789
+              },
+              "logic": {
+                "responses": 129,
+                "mean_reward": 0.6423162969674596
+              },
+              "math": {
+                "responses": 137,
+                "mean_reward": 0.7007299270072993
+              },
+              "simulation": {
+                "responses": 146,
+                "mean_reward": 0.5753424657534246
+              },
+              "table": {
+                "responses": 129,
+                "mean_reward": 0.8217054263565892
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 169,
+                "mean_reward": 0.7514792899408284
+              },
+              "logic": {
+                "responses": 146,
+                "mean_reward": 0.7627127438771274
+              },
+              "math": {
+                "responses": 158,
+                "mean_reward": 0.7151898734177216
+              },
+              "simulation": {
+                "responses": 169,
+                "mean_reward": 0.6449704142011834
+              },
+              "table": {
+                "responses": 150,
+                "mean_reward": 0.7466666666666667
+              }
+            }
+          },
+          "config": {
+            "model": "Qwen/Qwen3-4B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": false
+          }
+        },
+        "rloo": {
+          "updates": 211,
+          "last_step": 211,
+          "generated_tokens": 10005975,
+          "responses": 1688,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 651,
+          "mean_training_response_tokens": 5927.710308056872,
+          "first25_mean_reward": 0.7641565661132336,
+          "last25_mean_reward": 0.716540404111147,
+          "last25_mean_clip_fraction": 0.0035822695561028295,
+          "skipped_actor_batches": 109,
+          "rollout_ratio_fraction_above_clip": 0.006386184264062013,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 32,
+                "mean_reward": 0.78125
+              },
+              "logic": {
+                "responses": 26,
+                "mean_reward": 0.8781274281274281
+              },
+              "math": {
+                "responses": 36,
+                "mean_reward": 0.75
+              },
+              "simulation": {
+                "responses": 46,
+                "mean_reward": 0.6521739130434783
+              },
+              "table": {
+                "responses": 44,
+                "mean_reward": 0.75
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 156,
+                "mean_reward": 0.8461538461538461
+              },
+              "logic": {
+                "responses": 122,
+                "mean_reward": 0.7070062451209991
+              },
+              "math": {
+                "responses": 120,
+                "mean_reward": 0.7583333333333333
+              },
+              "simulation": {
+                "responses": 152,
+                "mean_reward": 0.6776315789473685
+              },
+              "table": {
+                "responses": 130,
+                "mean_reward": 0.8307692307692308
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 142,
+                "mean_reward": 0.7887323943661971
+              },
+              "logic": {
+                "responses": 162,
+                "mean_reward": 0.7835012381308677
+              },
+              "math": {
+                "responses": 172,
+                "mean_reward": 0.6686046511627907
+              },
+              "simulation": {
+                "responses": 178,
+                "mean_reward": 0.5842696629213483
+              },
+              "table": {
+                "responses": 170,
+                "mean_reward": 0.8
+              }
+            }
+          },
+          "config": {
+            "model": "Qwen/Qwen3-4B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": false
+          }
+        },
+        "grpo": {
+          "updates": 214,
+          "last_step": 214,
+          "generated_tokens": 10074386,
+          "responses": 1712,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 369,
+          "mean_training_response_tokens": 5884.571261682243,
+          "first25_mean_reward": 0.7545454546809196,
+          "last25_mean_reward": 0.7854444447159767,
+          "last25_mean_clip_fraction": 0.002138352987357912,
+          "skipped_actor_batches": 126,
+          "rollout_ratio_fraction_above_clip": 0.006102505899149387,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 32,
+                "mean_reward": 0.78125
+              },
+              "logic": {
+                "responses": 20,
+                "mean_reward": 1.0
+              },
+              "math": {
+                "responses": 44,
+                "mean_reward": 0.8181818181818182
+              },
+              "simulation": {
+                "responses": 44,
+                "mean_reward": 0.6818181818181818
+              },
+              "table": {
+                "responses": 36,
+                "mean_reward": 0.75
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 184,
+                "mean_reward": 0.782608695652174
+              },
+              "logic": {
+                "responses": 96,
+                "mean_reward": 0.7323863636363637
+              },
+              "math": {
+                "responses": 84,
+                "mean_reward": 0.6309523809523809
+              },
+              "simulation": {
+                "responses": 156,
+                "mean_reward": 0.6730769230769231
+              },
+              "table": {
+                "responses": 152,
+                "mean_reward": 0.7368421052631579
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 152,
+                "mean_reward": 0.875
+              },
+              "logic": {
+                "responses": 176,
+                "mean_reward": 0.7353535353535353
+              },
+              "math": {
+                "responses": 180,
+                "mean_reward": 0.7833333333333333
+              },
+              "simulation": {
+                "responses": 196,
+                "mean_reward": 0.6836734693877551
+              },
+              "table": {
+                "responses": 160,
+                "mean_reward": 0.81875
+              }
+            }
+          },
+          "config": {
+            "model": "Qwen/Qwen3-4B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": false
+          }
+        },
+        "poise": {
+          "updates": 209,
+          "last_step": 209,
+          "generated_tokens": 10031191,
+          "responses": 1672,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 646,
+          "mean_training_response_tokens": 5999.516148325359,
+          "first25_mean_reward": 0.773651515468955,
+          "last25_mean_reward": 0.7338888890296221,
+          "last25_mean_clip_fraction": 0.009323774061463052,
+          "skipped_actor_batches": 9,
+          "rollout_ratio_fraction_above_clip": 0.008239898927523677,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 32,
+                "mean_reward": 0.875
+              },
+              "logic": {
+                "responses": 26,
+                "mean_reward": 0.8357808857808858
+              },
+              "math": {
+                "responses": 36,
+                "mean_reward": 0.75
+              },
+              "simulation": {
+                "responses": 46,
+                "mean_reward": 0.6304347826086957
+              },
+              "table": {
+                "responses": 44,
+                "mean_reward": 0.7954545454545454
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 148,
+                "mean_reward": 0.831081081081081
+              },
+              "logic": {
+                "responses": 120,
+                "mean_reward": 0.7142592592592593
+              },
+              "math": {
+                "responses": 116,
+                "mean_reward": 0.7758620689655172
+              },
+              "simulation": {
+                "responses": 150,
+                "mean_reward": 0.6866666666666666
+              },
+              "table": {
+                "responses": 130,
+                "mean_reward": 0.7923076923076923
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 144,
+                "mean_reward": 0.7638888888888888
+              },
+              "logic": {
+                "responses": 162,
+                "mean_reward": 0.7588697824808935
+              },
+              "math": {
+                "responses": 172,
+                "mean_reward": 0.7209302325581395
+              },
+              "simulation": {
+                "responses": 178,
+                "mean_reward": 0.5898876404494382
+              },
+              "table": {
+                "responses": 168,
+                "mean_reward": 0.7619047619047619
+              }
+            }
+          },
+          "config": {
+            "model": "Qwen/Qwen3-4B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": false
+          }
+        }
+      },
+      "comparisons": {
+        "mean_minus_base": {
+          "difference_pp": 13.989637305699482,
+          "problem_bootstrap_95ci_pp": [
+            7.772020725388601,
+            20.207253886010363
+          ],
+          "gained_problems": 34,
+          "lost_problems": 7,
+          "exact_mcnemar_two_sided_p": 2.532080361561384e-05
+        },
+        "mean_minus_final": {
+          "difference_pp": 5.181347150259067,
+          "problem_bootstrap_95ci_pp": [
+            -0.5181347150259068,
+            11.398963730569948
+          ],
+          "gained_problems": 22,
+          "lost_problems": 12,
+          "exact_mcnemar_two_sided_p": 0.12144948495551944
+        },
+        "individual_advantages_minus_base": {
+          "difference_pp": 10.362694300518134,
+          "problem_bootstrap_95ci_pp": [
+            4.145077720207254,
+            16.580310880829018
+          ],
+          "gained_problems": 31,
+          "lost_problems": 11,
+          "exact_mcnemar_two_sided_p": 0.002887247974285856
+        },
+        "individual_advantages_minus_final": {
+          "difference_pp": 1.5544041450777202,
+          "problem_bootstrap_95ci_pp": [
+            -4.66321243523316,
+            7.772020725388601
+          ],
+          "gained_problems": 21,
+          "lost_problems": 18,
+          "exact_mcnemar_two_sided_p": 0.7492586247608415
+        }
+      }
+    },
+    "smollm3": {
+      "evaluation": {
+        "base": {
+          "source": "runs/smollm3/evaluation/base/step-0/results.jsonl",
+          "n": 193,
+          "correct": 53,
+          "exact_accuracy_pct": 27.46113989637306,
+          "mean_reward_pct": 27.46113989637306,
+          "truncated": 106,
+          "mean_response_tokens": 10488.79274611399,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 7,
+              "truncated": 31
+            },
+            "logic": {
+              "n": 37,
+              "correct": 4,
+              "truncated": 29
+            },
+            "math": {
+              "n": 40,
+              "correct": 20,
+              "truncated": 15
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 13,
+              "truncated": 17
+            },
+            "table": {
+              "n": 36,
+              "correct": 9,
+              "truncated": 14
+            }
+          }
+        },
+        "mean": {
+          "source": "runs/smollm3/evaluation/mean/step-184/results.jsonl",
+          "n": 193,
+          "correct": 61,
+          "exact_accuracy_pct": 31.60621761658031,
+          "mean_reward_pct": 31.60621761658031,
+          "truncated": 98,
+          "mean_response_tokens": 10091.740932642488,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 8,
+              "truncated": 29
+            },
+            "logic": {
+              "n": 37,
+              "correct": 4,
+              "truncated": 24
+            },
+            "math": {
+              "n": 40,
+              "correct": 22,
+              "truncated": 11
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 15,
+              "truncated": 18
+            },
+            "table": {
+              "n": 36,
+              "correct": 12,
+              "truncated": 16
+            }
+          },
+          "gains_from_previously_truncated_responses": 15,
+          "gains_from_truncated_to_finished_correct": 15
+        },
+        "individual_advantages": {
+          "source": "runs/smollm3/evaluation/individual_advantages/step-185/results.jsonl",
+          "n": 193,
+          "correct": 69,
+          "exact_accuracy_pct": 35.751295336787564,
+          "mean_reward_pct": 35.751295336787564,
+          "truncated": 83,
+          "mean_response_tokens": 9276.647668393782,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 11,
+              "truncated": 24
+            },
+            "logic": {
+              "n": 37,
+              "correct": 9,
+              "truncated": 25
+            },
+            "math": {
+              "n": 40,
+              "correct": 19,
+              "truncated": 11
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 19,
+              "truncated": 14
+            },
+            "table": {
+              "n": 36,
+              "correct": 11,
+              "truncated": 9
+            }
+          },
+          "gains_from_previously_truncated_responses": 19,
+          "gains_from_truncated_to_finished_correct": 19
+        },
+        "final": {
+          "source": "runs/smollm3/evaluation/final/step-181/results.jsonl",
+          "n": 193,
+          "correct": 56,
+          "exact_accuracy_pct": 29.015544041450777,
+          "mean_reward_pct": 29.015544041450777,
+          "truncated": 95,
+          "mean_response_tokens": 9989.455958549222,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 10,
+              "truncated": 25
+            },
+            "logic": {
+              "n": 37,
+              "correct": 8,
+              "truncated": 26
+            },
+            "math": {
+              "n": 40,
+              "correct": 16,
+              "truncated": 10
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 12,
+              "truncated": 19
+            },
+            "table": {
+              "n": 36,
+              "correct": 10,
+              "truncated": 15
+            }
+          },
+          "gains_from_previously_truncated_responses": 13,
+          "gains_from_truncated_to_finished_correct": 13
+        },
+        "rloo": {
+          "source": "runs/smollm3/evaluation/rloo/step-183/results.jsonl",
+          "n": 193,
+          "correct": 56,
+          "exact_accuracy_pct": 29.015544041450777,
+          "mean_reward_pct": 29.262274858129782,
+          "truncated": 106,
+          "mean_response_tokens": 10480.725388601037,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 6,
+              "truncated": 33
+            },
+            "logic": {
+              "n": 37,
+              "correct": 6,
+              "truncated": 25
+            },
+            "math": {
+              "n": 40,
+              "correct": 18,
+              "truncated": 16
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 17,
+              "truncated": 18
+            },
+            "table": {
+              "n": 36,
+              "correct": 9,
+              "truncated": 14
+            }
+          }
+        },
+        "grpo": {
+          "source": "runs/smollm3/evaluation/grpo/step-192/results.jsonl",
+          "n": 193,
+          "correct": 50,
+          "exact_accuracy_pct": 25.906735751295336,
+          "mean_reward_pct": 26.079447322970637,
+          "truncated": 101,
+          "mean_response_tokens": 10057.953367875647,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 4,
+              "truncated": 33
+            },
+            "logic": {
+              "n": 37,
+              "correct": 6,
+              "truncated": 20
+            },
+            "math": {
+              "n": 40,
+              "correct": 16,
+              "truncated": 19
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 16,
+              "truncated": 15
+            },
+            "table": {
+              "n": 36,
+              "correct": 8,
+              "truncated": 14
+            }
+          }
+        },
+        "poise": {
+          "source": "runs/smollm3/evaluation/poise/step-196/results.jsonl",
+          "n": 193,
+          "correct": 60,
+          "exact_accuracy_pct": 31.088082901554404,
+          "mean_reward_pct": 31.088082901554404,
+          "truncated": 85,
+          "mean_response_tokens": 9298.777202072539,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 8,
+              "truncated": 27
+            },
+            "logic": {
+              "n": 37,
+              "correct": 4,
+              "truncated": 24
+            },
+            "math": {
+              "n": 40,
+              "correct": 20,
+              "truncated": 8
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 18,
+              "truncated": 11
+            },
+            "table": {
+              "n": 36,
+              "correct": 10,
+              "truncated": 15
+            }
+          }
+        }
+      },
+      "training": {
+        "mean": {
+          "updates": 184,
+          "last_step": 184,
+          "generated_tokens": 10011688,
+          "responses": 1472,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 951,
+          "mean_training_response_tokens": 6801.41847826087,
+          "first25_mean_reward": 0.455,
+          "last25_mean_reward": 0.36875,
+          "last25_mean_clip_fraction": 0.005416080265009824,
+          "skipped_actor_batches": 0,
+          "rollout_ratio_fraction_above_clip": 0.006729934061677996,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 44,
+                "mean_reward": 0.4772727272727273
+              },
+              "logic": {
+                "responses": 27,
+                "mean_reward": 0.3333333333333333
+              },
+              "math": {
+                "responses": 28,
+                "mean_reward": 0.7142857142857143
+              },
+              "simulation": {
+                "responses": 42,
+                "mean_reward": 0.5476190476190477
+              },
+              "table": {
+                "responses": 43,
+                "mean_reward": 0.32558139534883723
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 114,
+                "mean_reward": 0.39473684210526316
+              },
+              "logic": {
+                "responses": 121,
+                "mean_reward": 0.2673094582185492
+              },
+              "math": {
+                "responses": 121,
+                "mean_reward": 0.5702479338842975
+              },
+              "simulation": {
+                "responses": 139,
+                "mean_reward": 0.5323741007194245
+              },
+              "table": {
+                "responses": 121,
+                "mean_reward": 0.36363636363636365
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 143,
+                "mean_reward": 0.3076923076923077
+              },
+              "logic": {
+                "responses": 119,
+                "mean_reward": 0.19677871148459386
+              },
+              "math": {
+                "responses": 145,
+                "mean_reward": 0.6
+              },
+              "simulation": {
+                "responses": 142,
+                "mean_reward": 0.43661971830985913
+              },
+              "table": {
+                "responses": 123,
+                "mean_reward": 0.3170731707317073
+              }
+            }
+          },
+          "config": {
+            "model": "HuggingFaceTB/SmolLM3-3B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": true
+          },
+          "last25_logged_details": {
+            "reward": 0.36876000000000003,
+            "critic_loss": 0.721266,
+            "baseline": 0.3345960000000001,
+            "disagreement": 0.077804,
+            "clip_fraction": 0.005424,
+            "ended_eos": 0.825,
+            "actions": 58997.08
+          }
+        },
+        "individual_advantages": {
+          "updates": 185,
+          "last_step": 185,
+          "generated_tokens": 10032508,
+          "responses": 1480,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 955,
+          "mean_training_response_tokens": 6778.721621621622,
+          "first25_mean_reward": 0.415,
+          "last25_mean_reward": 0.4220833334326744,
+          "last25_mean_clip_fraction": 0.0043533412307213745,
+          "skipped_actor_batches": 0,
+          "rollout_ratio_fraction_above_clip": 0.006283872382741244,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 36,
+                "mean_reward": 0.5
+              },
+              "logic": {
+                "responses": 24,
+                "mean_reward": 0.25
+              },
+              "math": {
+                "responses": 26,
+                "mean_reward": 0.6538461538461539
+              },
+              "simulation": {
+                "responses": 38,
+                "mean_reward": 0.5263157894736842
+              },
+              "table": {
+                "responses": 36,
+                "mean_reward": 0.2777777777777778
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 118,
+                "mean_reward": 0.4661016949152542
+              },
+              "logic": {
+                "responses": 118,
+                "mean_reward": 0.2559322033898305
+              },
+              "math": {
+                "responses": 119,
+                "mean_reward": 0.5546218487394958
+              },
+              "simulation": {
+                "responses": 140,
+                "mean_reward": 0.5642857142857143
+              },
+              "table": {
+                "responses": 121,
+                "mean_reward": 0.3305785123966942
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 147,
+                "mean_reward": 0.2925170068027211
+              },
+              "logic": {
+                "responses": 127,
+                "mean_reward": 0.21916010498687666
+              },
+              "math": {
+                "responses": 151,
+                "mean_reward": 0.5629139072847682
+              },
+              "simulation": {
+                "responses": 148,
+                "mean_reward": 0.4391891891891892
+              },
+              "table": {
+                "responses": 131,
+                "mean_reward": 0.29770992366412213
+              }
+            }
+          },
+          "config": {
+            "model": "HuggingFaceTB/SmolLM3-3B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": true
+          },
+          "last25_logged_details": {
+            "reward": 0.42211999999999994,
+            "critic_loss": 0.7908567999999999,
+            "baseline": 0.33993199999999996,
+            "disagreement": 0.07638800000000001,
+            "clip_fraction": 0.0043479999999999994,
+            "ended_eos": 0.83,
+            "actions": 53468.52
+          }
+        },
+        "final": {
+          "updates": 181,
+          "last_step": 181,
+          "generated_tokens": 10047375,
+          "responses": 1448,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 943,
+          "mean_training_response_tokens": 6938.794889502762,
+          "first25_mean_reward": 0.395,
+          "last25_mean_reward": 0.4116666667163372,
+          "last25_mean_clip_fraction": 0.003931764839945862,
+          "skipped_actor_batches": 0,
+          "rollout_ratio_fraction_above_clip": 0.005775637930177028,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 36,
+                "mean_reward": 0.4166666666666667
+              },
+              "logic": {
+                "responses": 24,
+                "mean_reward": 0.20833333333333334
+              },
+              "math": {
+                "responses": 26,
+                "mean_reward": 0.5384615384615384
+              },
+              "simulation": {
+                "responses": 38,
+                "mean_reward": 0.47368421052631576
+              },
+              "table": {
+                "responses": 36,
+                "mean_reward": 0.2777777777777778
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 113,
+                "mean_reward": 0.3893805309734513
+              },
+              "logic": {
+                "responses": 112,
+                "mean_reward": 0.22700216450216448
+              },
+              "math": {
+                "responses": 112,
+                "mean_reward": 0.5982142857142857
+              },
+              "simulation": {
+                "responses": 131,
+                "mean_reward": 0.5419847328244275
+              },
+              "table": {
+                "responses": 116,
+                "mean_reward": 0.3448275862068966
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 147,
+                "mean_reward": 0.3333333333333333
+              },
+              "logic": {
+                "responses": 127,
+                "mean_reward": 0.2233595800524934
+              },
+              "math": {
+                "responses": 146,
+                "mean_reward": 0.6232876712328768
+              },
+              "simulation": {
+                "responses": 152,
+                "mean_reward": 0.42105263157894735
+              },
+              "table": {
+                "responses": 132,
+                "mean_reward": 0.3333333333333333
+              }
+            }
+          },
+          "config": {
+            "model": "HuggingFaceTB/SmolLM3-3B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": false
+          },
+          "last25_logged_details": {
+            "reward": 0.41168,
+            "critic_loss": 0.7504272000000001,
+            "baseline": 0.32805999999999996,
+            "disagreement": 0.0,
+            "clip_fraction": 0.003932000000000001,
+            "ended_eos": 0.775,
+            "actions": 57494.08
+          }
+        },
+        "rloo": {
+          "updates": 183,
+          "last_step": 183,
+          "generated_tokens": 10035668,
+          "responses": 1464,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 585,
+          "mean_training_response_tokens": 6854.964480874317,
+          "first25_mean_reward": 0.4772222222387791,
+          "last25_mean_reward": 0.4356628789007664,
+          "last25_mean_clip_fraction": 0.004764573171805491,
+          "skipped_actor_batches": 66,
+          "rollout_ratio_fraction_above_clip": 0.007570497551658003,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 28,
+                "mean_reward": 0.39285714285714285
+              },
+              "logic": {
+                "responses": 22,
+                "mean_reward": 0.29292929292929293
+              },
+              "math": {
+                "responses": 34,
+                "mean_reward": 0.47058823529411764
+              },
+              "simulation": {
+                "responses": 44,
+                "mean_reward": 0.5681818181818182
+              },
+              "table": {
+                "responses": 40,
+                "mean_reward": 0.5
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 136,
+                "mean_reward": 0.41911764705882354
+              },
+              "logic": {
+                "responses": 104,
+                "mean_reward": 0.27564102564102566
+              },
+              "math": {
+                "responses": 100,
+                "mean_reward": 0.73
+              },
+              "simulation": {
+                "responses": 140,
+                "mean_reward": 0.55
+              },
+              "table": {
+                "responses": 112,
+                "mean_reward": 0.30357142857142855
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 131,
+                "mean_reward": 0.48091603053435117
+              },
+              "logic": {
+                "responses": 144,
+                "mean_reward": 0.1827107884399551
+              },
+              "math": {
+                "responses": 140,
+                "mean_reward": 0.55
+              },
+              "simulation": {
+                "responses": 145,
+                "mean_reward": 0.46206896551724136
+              },
+              "table": {
+                "responses": 144,
+                "mean_reward": 0.3611111111111111
+              }
+            }
+          },
+          "config": {
+            "model": "HuggingFaceTB/SmolLM3-3B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": false
+          },
+          "last25_logged_details": {
+            "reward": 0.43564,
+            "critic_loss": 0.0,
+            "baseline": 0.0,
+            "disagreement": 0.0,
+            "clip_fraction": 0.004768,
+            "ended_eos": 0.925,
+            "actions": 46306.0
+          }
+        },
+        "grpo": {
+          "updates": 192,
+          "last_step": 192,
+          "generated_tokens": 10024942,
+          "responses": 1536,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 334,
+          "mean_training_response_tokens": 6526.654947916667,
+          "first25_mean_reward": 0.46090909093618393,
+          "last25_mean_reward": 0.44351785711944103,
+          "last25_mean_clip_fraction": 0.0044853344092892575,
+          "skipped_actor_batches": 63,
+          "rollout_ratio_fraction_above_clip": 0.007310266725109633,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 32,
+                "mean_reward": 0.375
+              },
+              "logic": {
+                "responses": 20,
+                "mean_reward": 0.35
+              },
+              "math": {
+                "responses": 44,
+                "mean_reward": 0.6590909090909091
+              },
+              "simulation": {
+                "responses": 36,
+                "mean_reward": 0.75
+              },
+              "table": {
+                "responses": 36,
+                "mean_reward": 0.3333333333333333
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 160,
+                "mean_reward": 0.4875
+              },
+              "logic": {
+                "responses": 92,
+                "mean_reward": 0.22299077733860342
+              },
+              "math": {
+                "responses": 72,
+                "mean_reward": 0.5972222222222222
+              },
+              "simulation": {
+                "responses": 140,
+                "mean_reward": 0.44285714285714284
+              },
+              "table": {
+                "responses": 136,
+                "mean_reward": 0.36764705882352944
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 140,
+                "mean_reward": 0.3142857142857143
+              },
+              "logic": {
+                "responses": 144,
+                "mean_reward": 0.34452711640211636
+              },
+              "math": {
+                "responses": 160,
+                "mean_reward": 0.59375
+              },
+              "simulation": {
+                "responses": 191,
+                "mean_reward": 0.5445026178010471
+              },
+              "table": {
+                "responses": 133,
+                "mean_reward": 0.38345864661654133
+              }
+            }
+          },
+          "config": {
+            "model": "HuggingFaceTB/SmolLM3-3B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": false
+          },
+          "last25_logged_details": {
+            "reward": 0.40352000000000005,
+            "critic_loss": 0.0,
+            "baseline": 0.0,
+            "disagreement": 0.0,
+            "clip_fraction": 0.004455999999999999,
+            "ended_eos": 0.83,
+            "actions": 60212.24
+          }
+        },
+        "poise": {
+          "updates": 196,
+          "last_step": 196,
+          "generated_tokens": 10005750,
+          "responses": 1568,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 616,
+          "mean_training_response_tokens": 6381.218112244898,
+          "first25_mean_reward": 0.4960000000149012,
+          "last25_mean_reward": 0.44545454561710357,
+          "last25_mean_clip_fraction": 0.004212761983191678,
+          "skipped_actor_batches": 5,
+          "rollout_ratio_fraction_above_clip": 0.0069052294937662125,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 28,
+                "mean_reward": 0.5
+              },
+              "logic": {
+                "responses": 22,
+                "mean_reward": 0.2818181818181818
+              },
+              "math": {
+                "responses": 34,
+                "mean_reward": 0.5294117647058824
+              },
+              "simulation": {
+                "responses": 44,
+                "mean_reward": 0.5454545454545454
+              },
+              "table": {
+                "responses": 40,
+                "mean_reward": 0.475
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 142,
+                "mean_reward": 0.3873239436619718
+              },
+              "logic": {
+                "responses": 106,
+                "mean_reward": 0.27053009883198564
+              },
+              "math": {
+                "responses": 106,
+                "mean_reward": 0.6320754716981132
+              },
+              "simulation": {
+                "responses": 146,
+                "mean_reward": 0.5273972602739726
+              },
+              "table": {
+                "responses": 116,
+                "mean_reward": 0.3793103448275862
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 141,
+                "mean_reward": 0.3900709219858156
+              },
+              "logic": {
+                "responses": 160,
+                "mean_reward": 0.24022840007215004
+              },
+              "math": {
+                "responses": 152,
+                "mean_reward": 0.5197368421052632
+              },
+              "simulation": {
+                "responses": 171,
+                "mean_reward": 0.5087719298245614
+              },
+              "table": {
+                "responses": 160,
+                "mean_reward": 0.35
+              }
+            }
+          },
+          "config": {
+            "model": "HuggingFaceTB/SmolLM3-3B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": false
+          },
+          "last25_logged_details": {
+            "reward": 0.44543999999999995,
+            "critic_loss": 0.0,
+            "baseline": 0.0,
+            "disagreement": 0.0,
+            "clip_fraction": 0.004208,
+            "ended_eos": 0.935,
+            "actions": 36172.36
+          }
+        }
+      },
+      "comparisons": {
+        "mean_minus_base": {
+          "difference_pp": 4.145077720207254,
+          "problem_bootstrap_95ci_pp": [
+            -2.072538860103627,
+            10.362694300518134
+          ],
+          "gained_problems": 22,
+          "lost_problems": 14,
+          "exact_mcnemar_two_sided_p": 0.2429849540349096
+        },
+        "mean_minus_final": {
+          "difference_pp": 2.5906735751295336,
+          "problem_bootstrap_95ci_pp": [
+            -4.145077720207254,
+            8.808290155440414
+          ],
+          "gained_problems": 23,
+          "lost_problems": 18,
+          "exact_mcnemar_two_sided_p": 0.5327092552361137
+        },
+        "individual_advantages_minus_base": {
+          "difference_pp": 8.290155440414509,
+          "problem_bootstrap_95ci_pp": [
+            2.072538860103627,
+            14.507772020725387
+          ],
+          "gained_problems": 28,
+          "lost_problems": 12,
+          "exact_mcnemar_two_sided_p": 0.01658900337497471
+        },
+        "individual_advantages_minus_final": {
+          "difference_pp": 6.7357512953367875,
+          "problem_bootstrap_95ci_pp": [
+            0.0,
+            13.471502590673575
+          ],
+          "gained_problems": 28,
+          "lost_problems": 15,
+          "exact_mcnemar_two_sided_p": 0.0659940344557981
+        }
+      }
+    },
+    "phi4_mini": {
+      "evaluation": {
+        "base": {
+          "source": "runs/phi4_mini/evaluation/base/step-0/results.jsonl",
+          "n": 193,
+          "correct": 71,
+          "exact_accuracy_pct": 36.78756476683938,
+          "mean_reward_pct": 36.78756476683938,
+          "truncated": 91,
+          "mean_response_tokens": 10296.176165803108,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 5,
+              "truncated": 33
+            },
+            "logic": {
+              "n": 37,
+              "correct": 10,
+              "truncated": 20
+            },
+            "math": {
+              "n": 40,
+              "correct": 20,
+              "truncated": 11
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 19,
+              "truncated": 20
+            },
+            "table": {
+              "n": 36,
+              "correct": 17,
+              "truncated": 7
+            }
+          }
+        },
+        "mean": {
+          "source": "runs/phi4_mini/evaluation/mean/step-153/results.jsonl",
+          "n": 193,
+          "correct": 70,
+          "exact_accuracy_pct": 36.26943005181347,
+          "mean_reward_pct": 36.74046161092793,
+          "truncated": 83,
+          "mean_response_tokens": 9766.854922279792,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 7,
+              "truncated": 32
+            },
+            "logic": {
+              "n": 37,
+              "correct": 10,
+              "truncated": 16
+            },
+            "math": {
+              "n": 40,
+              "correct": 20,
+              "truncated": 11
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 15,
+              "truncated": 18
+            },
+            "table": {
+              "n": 36,
+              "correct": 18,
+              "truncated": 6
+            }
+          },
+          "gains_from_previously_truncated_responses": 13,
+          "gains_from_truncated_to_finished_correct": 13
+        },
+        "individual_advantages": {
+          "source": "runs/phi4_mini/evaluation/individual_advantages/step-169/results.jsonl",
+          "n": 193,
+          "correct": 69,
+          "exact_accuracy_pct": 35.751295336787564,
+          "mean_reward_pct": 35.751295336787564,
+          "truncated": 61,
+          "mean_response_tokens": 7688.5492227979275,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 6,
+              "truncated": 30
+            },
+            "logic": {
+              "n": 37,
+              "correct": 11,
+              "truncated": 10
+            },
+            "math": {
+              "n": 40,
+              "correct": 16,
+              "truncated": 10
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 18,
+              "truncated": 9
+            },
+            "table": {
+              "n": 36,
+              "correct": 18,
+              "truncated": 2
+            }
+          },
+          "gains_from_previously_truncated_responses": 15,
+          "gains_from_truncated_to_finished_correct": 15
+        },
+        "final": {
+          "source": "runs/phi4_mini/evaluation/final/step-154/results.jsonl",
+          "n": 193,
+          "correct": 74,
+          "exact_accuracy_pct": 38.3419689119171,
+          "mean_reward_pct": 38.3419689119171,
+          "truncated": 83,
+          "mean_response_tokens": 9686.39896373057,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 7,
+              "truncated": 31
+            },
+            "logic": {
+              "n": 37,
+              "correct": 12,
+              "truncated": 20
+            },
+            "math": {
+              "n": 40,
+              "correct": 20,
+              "truncated": 13
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 17,
+              "truncated": 15
+            },
+            "table": {
+              "n": 36,
+              "correct": 18,
+              "truncated": 4
+            }
+          },
+          "gains_from_previously_truncated_responses": 15,
+          "gains_from_truncated_to_finished_correct": 15
+        },
+        "rloo": {
+          "source": "runs/phi4_mini/evaluation/rloo/step-158/results.jsonl",
+          "n": 193,
+          "correct": 67,
+          "exact_accuracy_pct": 34.715025906735754,
+          "mean_reward_pct": 34.715025906735754,
+          "truncated": 80,
+          "mean_response_tokens": 9654.730569948186,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 6,
+              "truncated": 30
+            },
+            "logic": {
+              "n": 37,
+              "correct": 5,
+              "truncated": 18
+            },
+            "math": {
+              "n": 40,
+              "correct": 14,
+              "truncated": 14
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 21,
+              "truncated": 16
+            },
+            "table": {
+              "n": 36,
+              "correct": 21,
+              "truncated": 2
+            }
+          }
+        },
+        "grpo": {
+          "source": "runs/phi4_mini/evaluation/grpo/step-156/results.jsonl",
+          "n": 193,
+          "correct": 71,
+          "exact_accuracy_pct": 36.78756476683938,
+          "mean_reward_pct": 36.78756476683938,
+          "truncated": 79,
+          "mean_response_tokens": 9677.445595854922,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 6,
+              "truncated": 30
+            },
+            "logic": {
+              "n": 37,
+              "correct": 5,
+              "truncated": 22
+            },
+            "math": {
+              "n": 40,
+              "correct": 22,
+              "truncated": 10
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 21,
+              "truncated": 11
+            },
+            "table": {
+              "n": 36,
+              "correct": 17,
+              "truncated": 6
+            }
+          }
+        },
+        "poise": {
+          "source": "runs/phi4_mini/evaluation/poise/step-161/results.jsonl",
+          "n": 193,
+          "correct": 72,
+          "exact_accuracy_pct": 37.30569948186528,
+          "mean_reward_pct": 37.30569948186528,
+          "truncated": 56,
+          "mean_response_tokens": 8171.160621761658,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 9,
+              "truncated": 25
+            },
+            "logic": {
+              "n": 37,
+              "correct": 10,
+              "truncated": 9
+            },
+            "math": {
+              "n": 40,
+              "correct": 20,
+              "truncated": 12
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 19,
+              "truncated": 10
+            },
+            "table": {
+              "n": 36,
+              "correct": 14,
+              "truncated": 0
+            }
+          }
+        }
+      },
+      "training": {
+        "mean": {
+          "updates": 153,
+          "last_step": 153,
+          "generated_tokens": 10057849,
+          "responses": 1224,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 854,
+          "mean_training_response_tokens": 8217.196895424837,
+          "first25_mean_reward": 0.475,
+          "last25_mean_reward": 0.37,
+          "last25_mean_clip_fraction": 0.017274256968219825,
+          "skipped_actor_batches": 0,
+          "rollout_ratio_fraction_above_clip": 0.019972361923508812,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 27,
+                "mean_reward": 0.3333333333333333
+              },
+              "logic": {
+                "responses": 21,
+                "mean_reward": 0.2857142857142857
+              },
+              "math": {
+                "responses": 24,
+                "mean_reward": 0.625
+              },
+              "simulation": {
+                "responses": 33,
+                "mean_reward": 0.5454545454545454
+              },
+              "table": {
+                "responses": 31,
+                "mean_reward": 0.6451612903225806
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 105,
+                "mean_reward": 0.34285714285714286
+              },
+              "logic": {
+                "responses": 91,
+                "mean_reward": 0.2051282051282051
+              },
+              "math": {
+                "responses": 85,
+                "mean_reward": 0.6235294117647059
+              },
+              "simulation": {
+                "responses": 102,
+                "mean_reward": 0.5196078431372549
+              },
+              "table": {
+                "responses": 89,
+                "mean_reward": 0.5393258426966292
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 116,
+                "mean_reward": 0.1896551724137931
+              },
+              "logic": {
+                "responses": 109,
+                "mean_reward": 0.23241590214067276
+              },
+              "math": {
+                "responses": 138,
+                "mean_reward": 0.572463768115942
+              },
+              "simulation": {
+                "responses": 137,
+                "mean_reward": 0.46715328467153283
+              },
+              "table": {
+                "responses": 116,
+                "mean_reward": 0.49137931034482757
+              }
+            }
+          },
+          "config": {
+            "model": "microsoft/Phi-4-mini-reasoning",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": true
+          },
+          "last25_logged_details": {
+            "reward": 0.37,
+            "critic_loss": 0.7346984000000001,
+            "baseline": 0.35504800000000003,
+            "disagreement": 0.07861200000000002,
+            "clip_fraction": 0.017272,
+            "ended_eos": 0.815,
+            "actions": 71453.4
+          }
+        },
+        "individual_advantages": {
+          "updates": 169,
+          "last_step": 169,
+          "generated_tokens": 10003028,
+          "responses": 1352,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 906,
+          "mean_training_response_tokens": 7398.689349112426,
+          "first25_mean_reward": 0.46,
+          "last25_mean_reward": 0.4730000001192093,
+          "last25_mean_clip_fraction": 0.01802352119070557,
+          "skipped_actor_batches": 0,
+          "rollout_ratio_fraction_above_clip": 0.020459604809961864,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 31,
+                "mean_reward": 0.3548387096774194
+              },
+              "logic": {
+                "responses": 22,
+                "mean_reward": 0.36363636363636365
+              },
+              "math": {
+                "responses": 25,
+                "mean_reward": 0.64
+              },
+              "simulation": {
+                "responses": 34,
+                "mean_reward": 0.5
+              },
+              "table": {
+                "responses": 32,
+                "mean_reward": 0.59375
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 107,
+                "mean_reward": 0.29906542056074764
+              },
+              "logic": {
+                "responses": 98,
+                "mean_reward": 0.22448979591836735
+              },
+              "math": {
+                "responses": 96,
+                "mean_reward": 0.5625
+              },
+              "simulation": {
+                "responses": 106,
+                "mean_reward": 0.5566037735849056
+              },
+              "table": {
+                "responses": 97,
+                "mean_reward": 0.5773195876288659
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 140,
+                "mean_reward": 0.2785714285714286
+              },
+              "logic": {
+                "responses": 121,
+                "mean_reward": 0.3509641873278237
+              },
+              "math": {
+                "responses": 149,
+                "mean_reward": 0.6510067114093959
+              },
+              "simulation": {
+                "responses": 161,
+                "mean_reward": 0.5714285714285714
+              },
+              "table": {
+                "responses": 133,
+                "mean_reward": 0.5488721804511278
+              }
+            }
+          },
+          "config": {
+            "model": "microsoft/Phi-4-mini-reasoning",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": true
+          },
+          "last25_logged_details": {
+            "reward": 0.473,
+            "critic_loss": 0.7662964,
+            "baseline": 0.352824,
+            "disagreement": 0.08726799999999998,
+            "clip_fraction": 0.018028,
+            "ended_eos": 0.88,
+            "actions": 52500.96
+          }
+        },
+        "final": {
+          "updates": 154,
+          "last_step": 154,
+          "generated_tokens": 10064311,
+          "responses": 1232,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 857,
+          "mean_training_response_tokens": 8169.083603896104,
+          "first25_mean_reward": 0.47,
+          "last25_mean_reward": 0.405,
+          "last25_mean_clip_fraction": 0.01914019926750822,
+          "skipped_actor_batches": 0,
+          "rollout_ratio_fraction_above_clip": 0.02064900418177482,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 27,
+                "mean_reward": 0.3333333333333333
+              },
+              "logic": {
+                "responses": 21,
+                "mean_reward": 0.38095238095238093
+              },
+              "math": {
+                "responses": 24,
+                "mean_reward": 0.5416666666666666
+              },
+              "simulation": {
+                "responses": 33,
+                "mean_reward": 0.5151515151515151
+              },
+              "table": {
+                "responses": 31,
+                "mean_reward": 0.7096774193548387
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 105,
+                "mean_reward": 0.2761904761904762
+              },
+              "logic": {
+                "responses": 92,
+                "mean_reward": 0.24637681159420288
+              },
+              "math": {
+                "responses": 89,
+                "mean_reward": 0.6741573033707865
+              },
+              "simulation": {
+                "responses": 105,
+                "mean_reward": 0.5523809523809524
+              },
+              "table": {
+                "responses": 89,
+                "mean_reward": 0.48314606741573035
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 118,
+                "mean_reward": 0.2457627118644068
+              },
+              "logic": {
+                "responses": 110,
+                "mean_reward": 0.31212121212121213
+              },
+              "math": {
+                "responses": 134,
+                "mean_reward": 0.6119402985074627
+              },
+              "simulation": {
+                "responses": 136,
+                "mean_reward": 0.5
+              },
+              "table": {
+                "responses": 118,
+                "mean_reward": 0.5169491525423728
+              }
+            }
+          },
+          "config": {
+            "model": "microsoft/Phi-4-mini-reasoning",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": false
+          },
+          "last25_logged_details": {
+            "reward": 0.405,
+            "critic_loss": 0.7317628,
+            "baseline": 0.335324,
+            "disagreement": 0.0,
+            "clip_fraction": 0.019152,
+            "ended_eos": 0.815,
+            "actions": 68171.68
+          }
+        },
+        "rloo": {
+          "updates": 158,
+          "last_step": 158,
+          "generated_tokens": 10042919,
+          "responses": 1264,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 513,
+          "mean_training_response_tokens": 7945.347310126583,
+          "first25_mean_reward": 0.53,
+          "last25_mean_reward": 0.5,
+          "last25_mean_clip_fraction": 0.013218208345488243,
+          "skipped_actor_batches": 65,
+          "rollout_ratio_fraction_above_clip": 0.021422456982639757,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 22,
+                "mean_reward": 0.22727272727272727
+              },
+              "logic": {
+                "responses": 16,
+                "mean_reward": 0.375
+              },
+              "math": {
+                "responses": 32,
+                "mean_reward": 0.65625
+              },
+              "simulation": {
+                "responses": 36,
+                "mean_reward": 0.5
+              },
+              "table": {
+                "responses": 30,
+                "mean_reward": 0.6666666666666666
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 126,
+                "mean_reward": 0.3968253968253968
+              },
+              "logic": {
+                "responses": 88,
+                "mean_reward": 0.25
+              },
+              "math": {
+                "responses": 72,
+                "mean_reward": 0.6527777777777778
+              },
+              "simulation": {
+                "responses": 120,
+                "mean_reward": 0.49166666666666664
+              },
+              "table": {
+                "responses": 106,
+                "mean_reward": 0.5660377358490566
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 122,
+                "mean_reward": 0.28688524590163933
+              },
+              "logic": {
+                "responses": 126,
+                "mean_reward": 0.23809523809523808
+              },
+              "math": {
+                "responses": 132,
+                "mean_reward": 0.6666666666666666
+              },
+              "simulation": {
+                "responses": 122,
+                "mean_reward": 0.5409836065573771
+              },
+              "table": {
+                "responses": 114,
+                "mean_reward": 0.543859649122807
+              }
+            }
+          },
+          "config": {
+            "model": "microsoft/Phi-4-mini-reasoning",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": false
+          },
+          "last25_logged_details": {
+            "reward": 0.5,
+            "critic_loss": 0.0,
+            "baseline": 0.0,
+            "disagreement": 0.0,
+            "clip_fraction": 0.013212000000000002,
+            "ended_eos": 0.82,
+            "actions": 66326.76
+          }
+        },
+        "grpo": {
+          "updates": 156,
+          "last_step": 156,
+          "generated_tokens": 10020142,
+          "responses": 1248,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 272,
+          "mean_training_response_tokens": 8028.959935897436,
+          "first25_mean_reward": 0.465,
+          "last25_mean_reward": 0.4783333334326744,
+          "last25_mean_clip_fraction": 0.009704141763218573,
+          "skipped_actor_batches": 56,
+          "rollout_ratio_fraction_above_clip": 0.021772944880503423,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 32,
+                "mean_reward": 0.15625
+              },
+              "logic": {
+                "responses": 16,
+                "mean_reward": 0.625
+              },
+              "math": {
+                "responses": 32,
+                "mean_reward": 0.65625
+              },
+              "simulation": {
+                "responses": 32,
+                "mean_reward": 0.53125
+              },
+              "table": {
+                "responses": 24,
+                "mean_reward": 0.4583333333333333
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 120,
+                "mean_reward": 0.35
+              },
+              "logic": {
+                "responses": 80,
+                "mean_reward": 0.3625
+              },
+              "math": {
+                "responses": 76,
+                "mean_reward": 0.8289473684210527
+              },
+              "simulation": {
+                "responses": 124,
+                "mean_reward": 0.5403225806451613
+              },
+              "table": {
+                "responses": 128,
+                "mean_reward": 0.6171875
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 148,
+                "mean_reward": 0.34459459459459457
+              },
+              "logic": {
+                "responses": 100,
+                "mean_reward": 0.2466666666666667
+              },
+              "math": {
+                "responses": 88,
+                "mean_reward": 0.7045454545454546
+              },
+              "simulation": {
+                "responses": 132,
+                "mean_reward": 0.5151515151515151
+              },
+              "table": {
+                "responses": 116,
+                "mean_reward": 0.5086206896551724
+              }
+            }
+          },
+          "config": {
+            "model": "microsoft/Phi-4-mini-reasoning",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": false
+          },
+          "last25_logged_details": {
+            "reward": 0.47832,
+            "critic_loss": 0.0,
+            "baseline": 0.0,
+            "disagreement": 0.0,
+            "clip_fraction": 0.009704,
+            "ended_eos": 0.88,
+            "actions": 60848.92
+          }
+        },
+        "poise": {
+          "updates": 161,
+          "last_step": 161,
+          "generated_tokens": 10007890,
+          "responses": 1288,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 525,
+          "mean_training_response_tokens": 7770.100931677019,
+          "first25_mean_reward": 0.5,
+          "last25_mean_reward": 0.455,
+          "last25_mean_clip_fraction": 0.018139287654390834,
+          "skipped_actor_batches": 5,
+          "rollout_ratio_fraction_above_clip": 0.02057236839729362,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 22,
+                "mean_reward": 0.18181818181818182
+              },
+              "logic": {
+                "responses": 16,
+                "mean_reward": 0.5
+              },
+              "math": {
+                "responses": 30,
+                "mean_reward": 0.6
+              },
+              "simulation": {
+                "responses": 32,
+                "mean_reward": 0.40625
+              },
+              "table": {
+                "responses": 28,
+                "mean_reward": 0.5
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 126,
+                "mean_reward": 0.31746031746031744
+              },
+              "logic": {
+                "responses": 84,
+                "mean_reward": 0.30753968253968256
+              },
+              "math": {
+                "responses": 72,
+                "mean_reward": 0.6805555555555556
+              },
+              "simulation": {
+                "responses": 116,
+                "mean_reward": 0.5775862068965517
+              },
+              "table": {
+                "responses": 106,
+                "mean_reward": 0.5849056603773585
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 128,
+                "mean_reward": 0.2734375
+              },
+              "logic": {
+                "responses": 136,
+                "mean_reward": 0.25735294117647056
+              },
+              "math": {
+                "responses": 140,
+                "mean_reward": 0.6142857142857143
+              },
+              "simulation": {
+                "responses": 132,
+                "mean_reward": 0.5606060606060606
+              },
+              "table": {
+                "responses": 120,
+                "mean_reward": 0.48333333333333334
+              }
+            }
+          },
+          "config": {
+            "model": "microsoft/Phi-4-mini-reasoning",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 16384,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": false
+          },
+          "last25_logged_details": {
+            "reward": 0.455,
+            "critic_loss": 0.0,
+            "baseline": 0.0,
+            "disagreement": 0.0,
+            "clip_fraction": 0.018136,
+            "ended_eos": 0.835,
+            "actions": 62637.96
+          }
+        }
+      },
+      "comparisons": {
+        "mean_minus_base": {
+          "difference_pp": -0.5181347150259068,
+          "problem_bootstrap_95ci_pp": [
+            -6.7357512953367875,
+            5.699481865284974
+          ],
+          "gained_problems": 18,
+          "lost_problems": 19,
+          "exact_mcnemar_two_sided_p": 1.0
+        },
+        "mean_minus_final": {
+          "difference_pp": -2.072538860103627,
+          "problem_bootstrap_95ci_pp": [
+            -8.290155440414509,
+            4.145077720207254
+          ],
+          "gained_problems": 17,
+          "lost_problems": 21,
+          "exact_mcnemar_two_sided_p": 0.6271025701571489
+        },
+        "individual_advantages_minus_base": {
+          "difference_pp": -1.0362694300518136,
+          "problem_bootstrap_95ci_pp": [
+            -7.772020725388601,
+            5.181347150259067
+          ],
+          "gained_problems": 20,
+          "lost_problems": 22,
+          "exact_mcnemar_two_sided_p": 0.8776143287523155
+        },
+        "individual_advantages_minus_final": {
+          "difference_pp": -2.5906735751295336,
+          "problem_bootstrap_95ci_pp": [
+            -9.32642487046632,
+            4.145077720207254
+          ],
+          "gained_problems": 19,
+          "lost_problems": 24,
+          "exact_mcnemar_two_sided_p": 0.542384011856484
+        }
+      }
+    },
+    "qwen3_1p7b": {
+      "evaluation": {
+        "base": {
+          "source": "runs/qwen3_1p7b/evaluation/base/step-0/results.jsonl",
+          "n": 193,
+          "correct": 103,
+          "exact_accuracy_pct": 53.36787564766839,
+          "mean_reward_pct": 53.36787564766839,
+          "truncated": 3,
+          "mean_response_tokens": 8378.19170984456,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 26,
+              "truncated": 2
+            },
+            "logic": {
+              "n": 37,
+              "correct": 10,
+              "truncated": 0
+            },
+            "math": {
+              "n": 40,
+              "correct": 26,
+              "truncated": 1
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 20,
+              "truncated": 0
+            },
+            "table": {
+              "n": 36,
+              "correct": 21,
+              "truncated": 0
+            }
+          }
+        },
+        "mean": {
+          "source": "runs/qwen3_1p7b/evaluation/mean/step-174/results.jsonl",
+          "n": 193,
+          "correct": 86,
+          "exact_accuracy_pct": 44.55958549222798,
+          "mean_reward_pct": 44.55958549222798,
+          "truncated": 6,
+          "mean_response_tokens": 8057.227979274611,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 21,
+              "truncated": 2
+            },
+            "logic": {
+              "n": 37,
+              "correct": 11,
+              "truncated": 0
+            },
+            "math": {
+              "n": 40,
+              "correct": 15,
+              "truncated": 3
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 20,
+              "truncated": 1
+            },
+            "table": {
+              "n": 36,
+              "correct": 19,
+              "truncated": 0
+            }
+          },
+          "gains_from_previously_truncated_responses": 1,
+          "gains_from_truncated_to_finished_correct": 1
+        },
+        "individual_advantages": {
+          "source": "runs/qwen3_1p7b/evaluation/individual_advantages/step-182/results.jsonl",
+          "n": 193,
+          "correct": 91,
+          "exact_accuracy_pct": 47.15025906735751,
+          "mean_reward_pct": 47.7979274611399,
+          "truncated": 2,
+          "mean_response_tokens": 7643.424870466321,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 22,
+              "truncated": 0
+            },
+            "logic": {
+              "n": 37,
+              "correct": 13,
+              "truncated": 0
+            },
+            "math": {
+              "n": 40,
+              "correct": 18,
+              "truncated": 2
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 22,
+              "truncated": 0
+            },
+            "table": {
+              "n": 36,
+              "correct": 16,
+              "truncated": 0
+            }
+          },
+          "gains_from_previously_truncated_responses": 1,
+          "gains_from_truncated_to_finished_correct": 1
+        },
+        "final": {
+          "source": "runs/qwen3_1p7b/evaluation/final/step-162/results.jsonl",
+          "n": 193,
+          "correct": 102,
+          "exact_accuracy_pct": 52.84974093264249,
+          "mean_reward_pct": 53.70096225018504,
+          "truncated": 3,
+          "mean_response_tokens": 8873.81865284974,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 24,
+              "truncated": 1
+            },
+            "logic": {
+              "n": 37,
+              "correct": 12,
+              "truncated": 1
+            },
+            "math": {
+              "n": 40,
+              "correct": 23,
+              "truncated": 1
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 22,
+              "truncated": 0
+            },
+            "table": {
+              "n": 36,
+              "correct": 21,
+              "truncated": 0
+            }
+          },
+          "gains_from_previously_truncated_responses": 1,
+          "gains_from_truncated_to_finished_correct": 1
+        },
+        "rloo": {
+          "source": "runs/qwen3_1p7b/evaluation/rloo/step-193/results.jsonl",
+          "n": 193,
+          "correct": 106,
+          "exact_accuracy_pct": 54.92227979274612,
+          "mean_reward_pct": 55.1847116613956,
+          "truncated": 3,
+          "mean_response_tokens": 7315.243523316062,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 27,
+              "truncated": 1
+            },
+            "logic": {
+              "n": 37,
+              "correct": 12,
+              "truncated": 1
+            },
+            "math": {
+              "n": 40,
+              "correct": 21,
+              "truncated": 1
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 22,
+              "truncated": 0
+            },
+            "table": {
+              "n": 36,
+              "correct": 24,
+              "truncated": 0
+            }
+          }
+        },
+        "grpo": {
+          "source": "runs/qwen3_1p7b/evaluation/grpo/step-185/results.jsonl",
+          "n": 193,
+          "correct": 100,
+          "exact_accuracy_pct": 51.81347150259067,
+          "mean_reward_pct": 52.12435233160622,
+          "truncated": 6,
+          "mean_response_tokens": 8455.0,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 29,
+              "truncated": 0
+            },
+            "logic": {
+              "n": 37,
+              "correct": 12,
+              "truncated": 0
+            },
+            "math": {
+              "n": 40,
+              "correct": 20,
+              "truncated": 3
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 21,
+              "truncated": 2
+            },
+            "table": {
+              "n": 36,
+              "correct": 18,
+              "truncated": 1
+            }
+          }
+        },
+        "poise": {
+          "source": "runs/qwen3_1p7b/evaluation/poise/step-179/results.jsonl",
+          "n": 193,
+          "correct": 104,
+          "exact_accuracy_pct": 53.8860103626943,
+          "mean_reward_pct": 53.95077720207254,
+          "truncated": 14,
+          "mean_response_tokens": 9306.974093264249,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 24,
+              "truncated": 9
+            },
+            "logic": {
+              "n": 37,
+              "correct": 12,
+              "truncated": 1
+            },
+            "math": {
+              "n": 40,
+              "correct": 19,
+              "truncated": 3
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 22,
+              "truncated": 1
+            },
+            "table": {
+              "n": 36,
+              "correct": 27,
+              "truncated": 0
+            }
+          }
+        }
+      },
+      "training": {
+        "mean": {
+          "updates": 174,
+          "last_step": 174,
+          "generated_tokens": 10000138,
+          "responses": 1392,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 925,
+          "mean_training_response_tokens": 7184.007183908046,
+          "first25_mean_reward": 0.6,
+          "last25_mean_reward": 0.53,
+          "last25_mean_clip_fraction": 0.012856813381795089,
+          "skipped_actor_batches": 0,
+          "rollout_ratio_fraction_above_clip": 0.013058519780872198,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 35,
+                "mean_reward": 0.7428571428571429
+              },
+              "logic": {
+                "responses": 23,
+                "mean_reward": 0.6086956521739131
+              },
+              "math": {
+                "responses": 25,
+                "mean_reward": 0.68
+              },
+              "simulation": {
+                "responses": 37,
+                "mean_reward": 0.6216216216216216
+              },
+              "table": {
+                "responses": 32,
+                "mean_reward": 0.5
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 113,
+                "mean_reward": 0.6814159292035398
+              },
+              "logic": {
+                "responses": 112,
+                "mean_reward": 0.39136904761904756
+              },
+              "math": {
+                "responses": 112,
+                "mean_reward": 0.5982142857142857
+              },
+              "simulation": {
+                "responses": 129,
+                "mean_reward": 0.49612403100775193
+              },
+              "table": {
+                "responses": 118,
+                "mean_reward": 0.5
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 139,
+                "mean_reward": 0.5899280575539568
+              },
+              "logic": {
+                "responses": 115,
+                "mean_reward": 0.3444444444444445
+              },
+              "math": {
+                "responses": 141,
+                "mean_reward": 0.5886524822695035
+              },
+              "simulation": {
+                "responses": 141,
+                "mean_reward": 0.5035460992907801
+              },
+              "table": {
+                "responses": 120,
+                "mean_reward": 0.49166666666666664
+              }
+            }
+          },
+          "config": {
+            "model": "Qwen/Qwen3-1.7B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 32768,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": true
+          },
+          "last25_logged_details": {
+            "reward": 0.53,
+            "critic_loss": 0.8116964,
+            "baseline": 0.438364,
+            "disagreement": 0.076576,
+            "clip_fraction": 0.012852,
+            "ended_eos": 1.0,
+            "actions": 55807.24
+          }
+        },
+        "individual_advantages": {
+          "updates": 182,
+          "last_step": 182,
+          "generated_tokens": 10036687,
+          "responses": 1456,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 947,
+          "mean_training_response_tokens": 6893.328983516483,
+          "first25_mean_reward": 0.63,
+          "last25_mean_reward": 0.5427651514858007,
+          "last25_mean_clip_fraction": 0.012048575913201744,
+          "skipped_actor_batches": 0,
+          "rollout_ratio_fraction_above_clip": 0.013517109802252493,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 36,
+                "mean_reward": 0.6666666666666666
+              },
+              "logic": {
+                "responses": 24,
+                "mean_reward": 0.5833333333333334
+              },
+              "math": {
+                "responses": 26,
+                "mean_reward": 0.7307692307692307
+              },
+              "simulation": {
+                "responses": 38,
+                "mean_reward": 0.6842105263157895
+              },
+              "table": {
+                "responses": 36,
+                "mean_reward": 0.5833333333333334
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 114,
+                "mean_reward": 0.6754385964912281
+              },
+              "logic": {
+                "responses": 116,
+                "mean_reward": 0.3599791013584117
+              },
+              "math": {
+                "responses": 117,
+                "mean_reward": 0.5726495726495726
+              },
+              "simulation": {
+                "responses": 140,
+                "mean_reward": 0.5642857142857143
+              },
+              "table": {
+                "responses": 121,
+                "mean_reward": 0.45454545454545453
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 149,
+                "mean_reward": 0.5369127516778524
+              },
+              "logic": {
+                "responses": 124,
+                "mean_reward": 0.4442204301075269
+              },
+              "math": {
+                "responses": 142,
+                "mean_reward": 0.5915492957746479
+              },
+              "simulation": {
+                "responses": 144,
+                "mean_reward": 0.4583333333333333
+              },
+              "table": {
+                "responses": 129,
+                "mean_reward": 0.5581395348837209
+              }
+            }
+          },
+          "config": {
+            "model": "Qwen/Qwen3-1.7B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 32768,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": true
+          },
+          "last25_logged_details": {
+            "reward": 0.5427599999999999,
+            "critic_loss": 0.8201415999999999,
+            "baseline": 0.490932,
+            "disagreement": 0.066284,
+            "clip_fraction": 0.012039999999999997,
+            "ended_eos": 0.995,
+            "actions": 57686.44
+          }
+        },
+        "final": {
+          "updates": 162,
+          "last_step": 162,
+          "generated_tokens": 10060379,
+          "responses": 1296,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 883,
+          "mean_training_response_tokens": 7762.638117283951,
+          "first25_mean_reward": 0.62,
+          "last25_mean_reward": 0.52,
+          "last25_mean_clip_fraction": 0.014632897877393154,
+          "skipped_actor_batches": 0,
+          "rollout_ratio_fraction_above_clip": 0.01416884989761189,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 36,
+                "mean_reward": 0.6666666666666666
+              },
+              "logic": {
+                "responses": 24,
+                "mean_reward": 0.625
+              },
+              "math": {
+                "responses": 26,
+                "mean_reward": 0.7307692307692307
+              },
+              "simulation": {
+                "responses": 38,
+                "mean_reward": 0.6842105263157895
+              },
+              "table": {
+                "responses": 36,
+                "mean_reward": 0.5833333333333334
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 109,
+                "mean_reward": 0.6972477064220184
+              },
+              "logic": {
+                "responses": 105,
+                "mean_reward": 0.4157142857142857
+              },
+              "math": {
+                "responses": 107,
+                "mean_reward": 0.616822429906542
+              },
+              "simulation": {
+                "responses": 117,
+                "mean_reward": 0.48717948717948717
+              },
+              "table": {
+                "responses": 106,
+                "mean_reward": 0.5188679245283019
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 118,
+                "mean_reward": 0.6186440677966102
+              },
+              "logic": {
+                "responses": 104,
+                "mean_reward": 0.4798076923076924
+              },
+              "math": {
+                "responses": 125,
+                "mean_reward": 0.512
+              },
+              "simulation": {
+                "responses": 136,
+                "mean_reward": 0.4852941176470588
+              },
+              "table": {
+                "responses": 109,
+                "mean_reward": 0.5137614678899083
+              }
+            }
+          },
+          "config": {
+            "model": "Qwen/Qwen3-1.7B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 32768,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": false
+          },
+          "last25_logged_details": {
+            "reward": 0.52,
+            "critic_loss": 0.7985867999999999,
+            "baseline": 0.469136,
+            "disagreement": 0.0,
+            "clip_fraction": 0.014632000000000001,
+            "ended_eos": 0.995,
+            "actions": 65980.6
+          }
+        },
+        "rloo": {
+          "updates": 193,
+          "last_step": 193,
+          "generated_tokens": 10039085,
+          "responses": 1544,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 607,
+          "mean_training_response_tokens": 6501.998056994818,
+          "first25_mean_reward": 0.6570000000298023,
+          "last25_mean_reward": 0.5580000001192092,
+          "last25_mean_clip_fraction": 0.007085805102184984,
+          "skipped_actor_batches": 83,
+          "rollout_ratio_fraction_above_clip": 0.012275222286893952,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 26,
+                "mean_reward": 0.6153846153846154
+              },
+              "logic": {
+                "responses": 20,
+                "mean_reward": 0.62
+              },
+              "math": {
+                "responses": 34,
+                "mean_reward": 0.7352941176470589
+              },
+              "simulation": {
+                "responses": 38,
+                "mean_reward": 0.5789473684210527
+              },
+              "table": {
+                "responses": 34,
+                "mean_reward": 0.6470588235294118
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 138,
+                "mean_reward": 0.7101449275362319
+              },
+              "logic": {
+                "responses": 108,
+                "mean_reward": 0.43447971781305117
+              },
+              "math": {
+                "responses": 106,
+                "mean_reward": 0.7264150943396226
+              },
+              "simulation": {
+                "responses": 146,
+                "mean_reward": 0.547945205479452
+              },
+              "table": {
+                "responses": 118,
+                "mean_reward": 0.4322033898305085
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 140,
+                "mean_reward": 0.6571428571428571
+              },
+              "logic": {
+                "responses": 154,
+                "mean_reward": 0.4166975881261596
+              },
+              "math": {
+                "responses": 148,
+                "mean_reward": 0.5878378378378378
+              },
+              "simulation": {
+                "responses": 172,
+                "mean_reward": 0.5290697674418605
+              },
+              "table": {
+                "responses": 162,
+                "mean_reward": 0.5308641975308642
+              }
+            }
+          },
+          "config": {
+            "model": "Qwen/Qwen3-1.7B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 32768,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": false
+          },
+          "last25_logged_details": {
+            "reward": 0.5579999999999999,
+            "critic_loss": 0.0,
+            "baseline": 0.0,
+            "disagreement": 0.0,
+            "clip_fraction": 0.007092,
+            "ended_eos": 1.0,
+            "actions": 38406.0
+          }
+        },
+        "grpo": {
+          "updates": 185,
+          "last_step": 185,
+          "generated_tokens": 10062216,
+          "responses": 1480,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 324,
+          "mean_training_response_tokens": 6798.794594594595,
+          "first25_mean_reward": 0.66,
+          "last25_mean_reward": 0.5865714287757874,
+          "last25_mean_clip_fraction": 0.008628915247641991,
+          "skipped_actor_batches": 79,
+          "rollout_ratio_fraction_above_clip": 0.012330385316561505,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 32,
+                "mean_reward": 0.65625
+              },
+              "logic": {
+                "responses": 20,
+                "mean_reward": 1.0
+              },
+              "math": {
+                "responses": 36,
+                "mean_reward": 0.7777777777777778
+              },
+              "simulation": {
+                "responses": 32,
+                "mean_reward": 0.8125
+              },
+              "table": {
+                "responses": 32,
+                "mean_reward": 0.40625
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 160,
+                "mean_reward": 0.7
+              },
+              "logic": {
+                "responses": 92,
+                "mean_reward": 0.42391304347826086
+              },
+              "math": {
+                "responses": 80,
+                "mean_reward": 0.7875
+              },
+              "simulation": {
+                "responses": 144,
+                "mean_reward": 0.5555555555555556
+              },
+              "table": {
+                "responses": 140,
+                "mean_reward": 0.5285714285714286
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 128,
+                "mean_reward": 0.6328125
+              },
+              "logic": {
+                "responses": 132,
+                "mean_reward": 0.48495670995671
+              },
+              "math": {
+                "responses": 140,
+                "mean_reward": 0.6285714285714286
+              },
+              "simulation": {
+                "responses": 188,
+                "mean_reward": 0.6223404255319149
+              },
+              "table": {
+                "responses": 124,
+                "mean_reward": 0.46774193548387094
+              }
+            }
+          },
+          "config": {
+            "model": "Qwen/Qwen3-1.7B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 32768,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": false
+          },
+          "last25_logged_details": {
+            "reward": 0.58656,
+            "critic_loss": 0.0,
+            "baseline": 0.0,
+            "disagreement": 0.0,
+            "clip_fraction": 0.008624,
+            "ended_eos": 0.99,
+            "actions": 51367.96
+          }
+        },
+        "poise": {
+          "updates": 179,
+          "last_step": 179,
+          "generated_tokens": 10024770,
+          "responses": 1432,
+          "steps_with_incomplete_saved_rollouts": [],
+          "unique_training_problem_ids_in_saved_rollouts": 579,
+          "mean_training_response_tokens": 7000.537709497206,
+          "first25_mean_reward": 0.63,
+          "last25_mean_reward": 0.5350000001490116,
+          "last25_mean_clip_fraction": 0.012020114128245387,
+          "skipped_actor_batches": 8,
+          "rollout_ratio_fraction_above_clip": 0.01264727267097032,
+          "training_domains_by_stage": {
+            "0_1m": {
+              "code": {
+                "responses": 22,
+                "mean_reward": 0.5454545454545454
+              },
+              "logic": {
+                "responses": 20,
+                "mean_reward": 0.65
+              },
+              "math": {
+                "responses": 32,
+                "mean_reward": 0.6875
+              },
+              "simulation": {
+                "responses": 38,
+                "mean_reward": 0.5
+              },
+              "table": {
+                "responses": 32,
+                "mean_reward": 0.59375
+              }
+            },
+            "1_5m": {
+              "code": {
+                "responses": 138,
+                "mean_reward": 0.7101449275362319
+              },
+              "logic": {
+                "responses": 106,
+                "mean_reward": 0.41275831087151843
+              },
+              "math": {
+                "responses": 100,
+                "mean_reward": 0.73
+              },
+              "simulation": {
+                "responses": 146,
+                "mean_reward": 0.636986301369863
+              },
+              "table": {
+                "responses": 118,
+                "mean_reward": 0.4830508474576271
+              }
+            },
+            "5_10m": {
+              "code": {
+                "responses": 134,
+                "mean_reward": 0.6716417910447762
+              },
+              "logic": {
+                "responses": 138,
+                "mean_reward": 0.4210144927536232
+              },
+              "math": {
+                "responses": 140,
+                "mean_reward": 0.5857142857142857
+              },
+              "simulation": {
+                "responses": 132,
+                "mean_reward": 0.4621212121212121
+              },
+              "table": {
+                "responses": 136,
+                "mean_reward": 0.5661764705882353
+              }
+            }
+          },
+          "config": {
+            "model": "Qwen/Qwen3-1.7B",
+            "batch_size": 8,
+            "ppo_epochs": 2,
+            "critic_epochs": 1,
+            "learning_rate": 1e-05,
+            "critic_learning_rate": 0.0001,
+            "clip_epsilon": 0.2,
+            "kl_coefficient": 0.0,
+            "max_completion_length": 32768,
+            "generation_temperature": 1.0,
+            "generation_top_p": 1.0,
+            "seed": 42,
+            "all_layers": false
+          },
+          "last25_logged_details": {
+            "reward": 0.535,
+            "critic_loss": 0.0,
+            "baseline": 0.0,
+            "disagreement": 0.0,
+            "clip_fraction": 0.012027999999999999,
+            "ended_eos": 1.0,
+            "actions": 54036.68
+          }
+        }
+      },
+      "comparisons": {
+        "mean_minus_base": {
+          "difference_pp": -8.808290155440414,
+          "problem_bootstrap_95ci_pp": [
+            -15.025906735751295,
+            -2.5906735751295336
+          ],
+          "gained_problems": 11,
+          "lost_problems": 28,
+          "exact_mcnemar_two_sided_p": 0.009475304279476404
+        },
+        "mean_minus_final": {
+          "difference_pp": -8.290155440414509,
+          "problem_bootstrap_95ci_pp": [
+            -15.544041450777202,
+            -1.0362694300518136
+          ],
+          "gained_problems": 17,
+          "lost_problems": 33,
+          "exact_mcnemar_two_sided_p": 0.032839137564268484
+        },
+        "individual_advantages_minus_base": {
+          "difference_pp": -6.217616580310881,
+          "problem_bootstrap_95ci_pp": [
+            -12.435233160621761,
+            0.0
+          ],
+          "gained_problems": 14,
+          "lost_problems": 26,
+          "exact_mcnemar_two_sided_p": 0.0806904677519924
+        },
+        "individual_advantages_minus_final": {
+          "difference_pp": -5.699481865284974,
+          "problem_bootstrap_95ci_pp": [
+            -11.917098445595855,
+            0.5181347150259068
+          ],
+          "gained_problems": 14,
+          "lost_problems": 25,
+          "exact_mcnemar_two_sided_p": 0.10812902140605729
+        }
+      },
+      "greedy_evaluation": {
+        "base": {
+          "source": "runs/qwen3_1p7b/evaluation_greedy/base/step-0/results.jsonl",
+          "n": 193,
+          "correct": 93,
+          "exact_accuracy_pct": 48.18652849740933,
+          "mean_reward_pct": 48.661485319516416,
+          "truncated": 27,
+          "mean_response_tokens": 10723.896373056994,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 23,
+              "truncated": 13
+            },
+            "logic": {
+              "n": 37,
+              "correct": 10,
+              "truncated": 4
+            },
+            "math": {
+              "n": 40,
+              "correct": 23,
+              "truncated": 7
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 20,
+              "truncated": 1
+            },
+            "table": {
+              "n": 36,
+              "correct": 17,
+              "truncated": 2
+            }
+          }
+        },
+        "grpo": {
+          "source": "runs/qwen3_1p7b/evaluation_greedy/grpo/step-185/results.jsonl",
+          "n": 193,
+          "correct": 102,
+          "exact_accuracy_pct": 52.84974093264249,
+          "mean_reward_pct": 52.84974093264249,
+          "truncated": 22,
+          "mean_response_tokens": 10040.637305699482,
+          "domains": {
+            "code": {
+              "n": 40,
+              "correct": 21,
+              "truncated": 9
+            },
+            "logic": {
+              "n": 37,
+              "correct": 11,
+              "truncated": 3
+            },
+            "math": {
+              "n": 40,
+              "correct": 25,
+              "truncated": 8
+            },
+            "simulation": {
+              "n": 40,
+              "correct": 21,
+              "truncated": 0
+            },
+            "table": {
+              "n": 36,
+              "correct": 24,
+              "truncated": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "malformed_saved_training_rollout_lines": [
+    {
+      "source": "runs/guru_4b/individual_advantages/seed-42/guru_rewards.jsonl",
+      "line": 1633,
+      "error": "Expecting ',' delimiter: line 1 column 193 (char 192)"
+    },
+    {
+      "source": "runs/smollm3/rloo/seed-42/guru_rewards.jsonl",
+      "line": 1198,
+      "error": "Expecting ',' delimiter: line 1 column 3922 (char 3921)"
+    },
+    {
+      "source": "runs/smollm3/grpo/seed-42/guru_rewards.jsonl",
+      "line": 1369,
+      "error": "Expecting ',' delimiter: line 1 column 1581 (char 1580)"
+    },
+    {
+      "source": "runs/smollm3/poise/seed-42/guru_rewards.jsonl",
+      "line": 1185,
+      "error": "Expecting ',' delimiter: line 1 column 3327 (char 3326)"
+    }
+  ]
+}

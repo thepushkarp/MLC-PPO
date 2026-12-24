@@ -1,0 +1,33 @@
+{
+  "snapshot": "2026-12-15T17:54:19.194219-05:00",
+  "evaluation_rows": 2823,
+  "latest_completed_rows": 1652,
+  "research_cohorts": 15,
+  "source_summary_files": 708,
+  "normalized_source_summaries": 677,
+  "notes": {
+    "Snapshot": "2026-12-15T17:54:19.194219-05:00",
+    "Scope": "Completed saved research evaluation artifacts, every recorded milestone; source paths are included. Partial/stopped results are labeled. Technical pilots are inventoried separately.",
+    "Latest rule": "Latest completed checkpoint per cohort/method/seed/protocol/benchmark/metric, not best-scoring checkpoint. Latest does not necessarily mean 10M; see milestone and training_tokens.",
+    "GURU": "193 held-out problems excluding science. Exact accuracy and mean verifier reward are distinct; some logic rewards are fractional. Per-domain outcomes are included.",
+    "Decoding": "Never compare greedy and sampled columns as identical settings. Qwen3-4B sampled external evaluations use 8K, greedy 16K; OLMo and Qwen3-1.7B use 32K.",
+    "Sampling counts": "Sampled Qwen3-4B external AIME2025 uses avg@32; most other external cells use one response per question. See samples_per_question.",
+    "Stopped Phi": "Phi separate critic stopped around 5M; most other completed Phi methods reached 10M. Missing cells are not zero.",
+    "External metrics": "Zebra exact accuracy requires a complete solution; partial-credit reward is a separate metric. IFEval strict all-instruction success differs from loose accuracy.",
+    "POISE": "Our matched PCA/ridge adaptation is not an assertion of exact official POISE implementation fidelity.",
+    "Architecture": "Head counts differ across historical experiments. New base-model final-layer ensembles use 36 heads; earlier ensemble controls may use three.",
+    "Earlier frozen study": "Original GSM8K labels/verifier were subsequently found problematic; archived MSE scores do not certify mathematical value prediction.",
+    "No pooling": "Different model families, source datasets, caps, seeds and evaluation protocols are not pooled into a universal average.",
+    "Resources": "Training measurements are logged trainer metrics, not guaranteed complete end-to-end GPU accounting.",
+    "Evidence": "Single-run numerical differences do not establish statistical significance."
+  },
+  "artifacts": [
+    "all_results.xlsx",
+    "all_evaluations.csv",
+    "latest_completed_evaluations.csv",
+    "all_evaluations.json",
+    "offline_diagnostics.json",
+    "training_measurements.csv",
+    "source_inventory.csv"
+  ]
+}

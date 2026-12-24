@@ -1,0 +1,29 @@
+{
+  "runs": [
+    {
+      "mode": "static32",
+      "responses": 128,
+      "generated_tokens": 76279,
+      "seconds": 80.00111723225564,
+      "tokens_per_second": 953.4741843485791,
+      "source": "actual completed mean-policy responses",
+      "response_length_scale": 16,
+      "pilot_only": true,
+      "production_limits": "unchanged"
+    },
+    {
+      "mode": "rolling128",
+      "responses": 128,
+      "generated_tokens": 76361,
+      "seconds": 69.8985149487853,
+      "tokens_per_second": 1092.4552553934768,
+      "source": "actual completed mean-policy responses",
+      "response_length_scale": 16,
+      "pilot_only": true,
+      "production_limits": "unchanged"
+    }
+  ],
+  "speedup": 1.145762804411795,
+  "note": "Observed-length replay shortened 16-fold for timing; not a measured full-suite speedup.",
+  "passed": true
+}

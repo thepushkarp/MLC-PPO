@@ -1,0 +1,55 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "method": "rloo",
+  "checkpoint_step": 193,
+  "training_tokens": 10039085,
+  "protocol": "greedy",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "top_k": -1,
+  "max_tokens": 32768,
+  "seed": 2026,
+  "seconds": 37598.03622243833,
+  "benchmarks": {
+    "math500": {
+      "samples": 500,
+      "errors": 0,
+      "truncated": 12,
+      "exact_successes": 444,
+      "reward_sum": 444.0,
+      "questions": 500,
+      "excluded_context": 0,
+      "exact_accuracy": 0.888,
+      "mean_verifier_reward": 0.888,
+      "score_valid": true,
+      "scoring": "verifier exact success"
+    },
+    "gpqa_diamond": {
+      "samples": 198,
+      "errors": 0,
+      "truncated": 50,
+      "exact_successes": 58,
+      "reward_sum": 58.0,
+      "questions": 198,
+      "excluded_context": 0,
+      "exact_accuracy": 0.29292929292929293,
+      "mean_verifier_reward": 0.29292929292929293,
+      "score_valid": true,
+      "scoring": "verifier exact success"
+    },
+    "zebra": {
+      "samples": 200,
+      "errors": 0,
+      "truncated": 36,
+      "exact_successes": 4,
+      "reward_sum": 8.75974025974026,
+      "questions": 200,
+      "excluded_context": 0,
+      "exact_accuracy": 0.02,
+      "mean_verifier_reward": 0.0437987012987013,
+      "score_valid": true,
+      "scoring": "zebra requires full solution; ifeval all instructions must pass"
+    }
+  }
+}

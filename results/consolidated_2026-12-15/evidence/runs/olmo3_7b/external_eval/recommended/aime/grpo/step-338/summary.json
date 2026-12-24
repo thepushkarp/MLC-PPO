@@ -1,0 +1,42 @@
+{
+  "model": "allenai/Olmo-3-7B-Instruct-DPO",
+  "revision": "b33130b7de49f0c2553b5c2b3bc8409ff3e627d1",
+  "method": "grpo",
+  "checkpoint_step": 338,
+  "training_tokens": 10089841,
+  "protocol": "recommended",
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": -1,
+  "max_tokens": 32768,
+  "seed": 2026,
+  "seconds": 8014.922248159535,
+  "benchmarks": {
+    "aime2024": {
+      "samples": 30,
+      "errors": 0,
+      "truncated": 3,
+      "exact_successes": 7,
+      "reward_sum": 7.0,
+      "questions": 30,
+      "excluded_context": 0,
+      "exact_accuracy": 0.23333333333333334,
+      "mean_verifier_reward": 0.23333333333333334,
+      "score_valid": true,
+      "scoring": "verifier exact success"
+    },
+    "aime2025": {
+      "samples": 30,
+      "errors": 0,
+      "truncated": 1,
+      "exact_successes": 9,
+      "reward_sum": 9.0,
+      "questions": 30,
+      "excluded_context": 0,
+      "exact_accuracy": 0.3,
+      "mean_verifier_reward": 0.3,
+      "score_valid": true,
+      "scoring": "verifier exact success"
+    }
+  }
+}
