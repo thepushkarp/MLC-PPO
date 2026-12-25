@@ -1,0 +1,242 @@
+{
+  "campaign_completed": "2026-12-21T20:58:31.685922-05:00",
+  "families": {
+    "qwen4b": {
+      "model": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "response_cap": 16384,
+      "top_k": 20,
+      "stop_token_ids": [
+        151645,
+        151643
+      ],
+      "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    "smollm3": {
+      "model": "HuggingFaceTB/SmolLM3-3B",
+      "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+      "response_cap": 16384,
+      "top_k": -1,
+      "stop_token_ids": [
+        128012
+      ],
+      "chat_template_sha256": "274af811f79f35a77927f913f415dcacb07a47c0ed51b83d028ab29213c64041"
+    },
+    "olmo3": {
+      "model": "allenai/Olmo-3-7B-Instruct-DPO",
+      "revision": "b33130b7de49f0c2553b5c2b3bc8409ff3e627d1",
+      "response_cap": 32768,
+      "top_k": -1,
+      "stop_token_ids": [
+        100265,
+        100257
+      ],
+      "chat_template_sha256": "edbb35ef1219ad2273f716feed08f535a868e167be5b5518adc37ab2bcb8afe6"
+    }
+  },
+  "policies": {
+    "qwen4b--base": {
+      "family": "qwen4b",
+      "method": "base",
+      "checkpoint_step": 0,
+      "training_tokens": 0,
+      "adapter_weights_sha256": null
+    },
+    "qwen4b--mean": {
+      "family": "qwen4b",
+      "method": "mean",
+      "checkpoint_step": 220,
+      "training_tokens": 10023708,
+      "adapter_weights_sha256": "46ca11b8227bec9c44ea0147400182ae8e5f22b7bc49d0c2d673dd7ca8aca2cb"
+    },
+    "qwen4b--individual_advantages": {
+      "family": "qwen4b",
+      "method": "individual_advantages",
+      "checkpoint_step": 211,
+      "training_tokens": 10009234,
+      "adapter_weights_sha256": "afee2e37d2ce9799e62899578d73ea532c6b061625cded5e47af036b2ae2ae87"
+    },
+    "qwen4b--final": {
+      "family": "qwen4b",
+      "method": "final",
+      "checkpoint_step": 205,
+      "training_tokens": 10017214,
+      "adapter_weights_sha256": "565604de9de48b208f058945429f39c81f2fbef057fb5920356e4e6ee8b0eacd"
+    },
+    "qwen4b--full_critic": {
+      "family": "qwen4b",
+      "method": "full_critic",
+      "checkpoint_step": 195,
+      "training_tokens": 10046920,
+      "adapter_weights_sha256": "93f461d8927b8a38a792b7ee72536b1801bf6f4c86af97785c920657cc2fe8c6"
+    },
+    "qwen4b--grpo": {
+      "family": "qwen4b",
+      "method": "grpo",
+      "checkpoint_step": 214,
+      "training_tokens": 10074386,
+      "adapter_weights_sha256": "0861615e7fe25a8998268dcb52e433917c5f6a280a279eef33ecab04d4adb757"
+    },
+    "qwen4b--rloo": {
+      "family": "qwen4b",
+      "method": "rloo",
+      "checkpoint_step": 211,
+      "training_tokens": 10005975,
+      "adapter_weights_sha256": "a23f35bea87c604821a984b1bb24bb8e5c8de992c4c1054645a4b9a0316d994d"
+    },
+    "qwen4b--poise": {
+      "family": "qwen4b",
+      "method": "poise",
+      "checkpoint_step": 209,
+      "training_tokens": 10031191,
+      "adapter_weights_sha256": "e747360e276b032c65c4b0edfedfc816f3a97acf8cf2a411a9ff670defa259bc"
+    },
+    "smollm3--base": {
+      "family": "smollm3",
+      "method": "base",
+      "checkpoint_step": 0,
+      "training_tokens": 0,
+      "adapter_weights_sha256": null
+    },
+    "smollm3--mean": {
+      "family": "smollm3",
+      "method": "mean",
+      "checkpoint_step": 184,
+      "training_tokens": 10011688,
+      "adapter_weights_sha256": "504a3c52b88db86f5dd1e814075e427ef9ca88487916a411070e8562eece2106"
+    },
+    "smollm3--individual_advantages": {
+      "family": "smollm3",
+      "method": "individual_advantages",
+      "checkpoint_step": 185,
+      "training_tokens": 10032508,
+      "adapter_weights_sha256": "2e27ac859098761891c0a1b6d1b44762084f9f4d9c7aa1414a7d84a24de02eda"
+    },
+    "smollm3--final": {
+      "family": "smollm3",
+      "method": "final",
+      "checkpoint_step": 181,
+      "training_tokens": 10047375,
+      "adapter_weights_sha256": "4f643103b8a9eaaf548fb9fec228e41d2875230235ed8a078cc4a1efe8728d16"
+    },
+    "smollm3--full_critic": {
+      "family": "smollm3",
+      "method": "full_critic",
+      "checkpoint_step": 168,
+      "training_tokens": 10030902,
+      "adapter_weights_sha256": "a0557217106dae214174a4e12f2982d0094e502a0acb485ebc48520ba89eaaf7"
+    },
+    "smollm3--grpo": {
+      "family": "smollm3",
+      "method": "grpo",
+      "checkpoint_step": 192,
+      "training_tokens": 10024942,
+      "adapter_weights_sha256": "ef7c34a15a0ca9f6c81304de2fe005b74b2233ad8758eb2a5aa6941af10ecf4b"
+    },
+    "smollm3--rloo": {
+      "family": "smollm3",
+      "method": "rloo",
+      "checkpoint_step": 183,
+      "training_tokens": 10035668,
+      "adapter_weights_sha256": "5fdb2789e02693a373f3050035caf6dda49cbaa69b33f35a4cc2a109f7d82dab"
+    },
+    "smollm3--poise": {
+      "family": "smollm3",
+      "method": "poise",
+      "checkpoint_step": 196,
+      "training_tokens": 10005750,
+      "adapter_weights_sha256": "57b65d5b4aa8f7f2dc429887288a50b9b2183a536cf0b37d7cb4d6c3891b441f"
+    },
+    "olmo3--base": {
+      "family": "olmo3",
+      "method": "base",
+      "checkpoint_step": 0,
+      "training_tokens": 0,
+      "adapter_weights_sha256": null
+    },
+    "olmo3--mean": {
+      "family": "olmo3",
+      "method": "mean",
+      "checkpoint_step": 339,
+      "training_tokens": 10012745,
+      "adapter_weights_sha256": "f9b6f9cda5e955d14c11239514adcb3ecd79f9fb44705fc3dbe38915575a1fc8"
+    },
+    "olmo3--individual_advantages": {
+      "family": "olmo3",
+      "method": "individual_advantages",
+      "checkpoint_step": 388,
+      "training_tokens": 10015353,
+      "adapter_weights_sha256": "96cd7d3733706c7d9a865d3f05a03ff2c5bb942a374eaadec6aa903c4f16ad8b"
+    },
+    "olmo3--final": {
+      "family": "olmo3",
+      "method": "final",
+      "checkpoint_step": 350,
+      "training_tokens": 10022757,
+      "adapter_weights_sha256": "d36dec1503b57d98957797c5a1da046183e05f04644dd4913ed8e7c9a41e7634"
+    },
+    "olmo3--grpo": {
+      "family": "olmo3",
+      "method": "grpo",
+      "checkpoint_step": 338,
+      "training_tokens": 10089841,
+      "adapter_weights_sha256": "cb9d7c04b0c71d6bdc42744fa8436d17142b807cd1c1674260f5caab7221bac0"
+    },
+    "olmo3--rloo": {
+      "family": "olmo3",
+      "method": "rloo",
+      "checkpoint_step": 312,
+      "training_tokens": 10015821,
+      "adapter_weights_sha256": "98096acd4b6b52d7505ae12c6f6040ffc22a5a485249cb418f1d0e5b0b53e3b1"
+    },
+    "olmo3--poise": {
+      "family": "olmo3",
+      "method": "poise",
+      "checkpoint_step": 380,
+      "training_tokens": 10008618,
+      "adapter_weights_sha256": "de8d089cf9152dad7d07bef6baba5700fce2389f9694d4a623e0177f6307ec8d"
+    }
+  },
+  "evaluation_seed": 20261215,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "samples_per_question": 8,
+  "benchmarks": [
+    "guru",
+    "math500",
+    "gpqa_diamond",
+    "zebra",
+    "aime2024",
+    "aime2025",
+    "hitab",
+    "ifeval"
+  ],
+  "expected_questions": {
+    "qwen4b:math500": 500,
+    "qwen4b:gpqa_diamond": 198,
+    "qwen4b:zebra": 200,
+    "qwen4b:aime2024": 30,
+    "qwen4b:aime2025": 30,
+    "qwen4b:hitab": 1000,
+    "qwen4b:ifeval": 541,
+    "qwen4b:guru": 193,
+    "smollm3:math500": 500,
+    "smollm3:gpqa_diamond": 198,
+    "smollm3:zebra": 200,
+    "smollm3:aime2024": 30,
+    "smollm3:aime2025": 30,
+    "smollm3:hitab": 1000,
+    "smollm3:ifeval": 541,
+    "smollm3:guru": 193,
+    "olmo3:math500": 500,
+    "olmo3:gpqa_diamond": 198,
+    "olmo3:zebra": 200,
+    "olmo3:aime2024": 30,
+    "olmo3:aime2025": 30,
+    "olmo3:hitab": 1000,
+    "olmo3:ifeval": 541,
+    "olmo3:guru": 193
+  },
+  "checkpoint_repository": "https://huggingface.co/tanmayambadkar/MLC-PPO-GURU-checkpoints-2026-12-15",
+  "checkpoint_repository_revision": "382cfb2beed0d5219e48a33aacec84fc54faf587"
+}

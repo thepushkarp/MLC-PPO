@@ -1,5 +1,28 @@
 # Collected research results
 
+Updated December 25, 2026. The full GURU-trained checkpoint evaluation is complete for Qwen3-4B, SmolLM3-3B and OLMo3-7B: **184 checkpoint–benchmark pairs, 495,328 sampled responses, and all 7,797 tasks completed**. Historical greedy results are published alongside sampled pass@1/2/4/8, with the protocols kept separate.
+
+[Final full tables](../results/guru_final_evaluations_2026-12-25/greedy_and_pass8_full_results.md) · [Final workbook](../results/guru_final_evaluations_2026-12-25/greedy_and_pass8_full_results.xlsx) · [All average ranks](../results/guru_final_evaluations_2026-12-25/AVERAGE_RANKS.md) · [Protocols and anonymized outcomes](../results/guru_final_evaluations_2026-12-25/README.md)
+
+## Completed sampled evaluation: mean-reward ranks
+
+Lower is better. Equal weight across GURU, MATH-500, AIME24, AIME25, GPQA Diamond, Zebra, HiTab and IFEval. Ties receive average ranks. This table ranks mean verifier reward, retaining partial credit; pass@8 ranks are separate.
+
+| Method | Qwen3-4B | SmolLM3-3B | OLMo3-7B |
+|---|---:|---:|---:|
+| Starting model | 4.25 | 4.75 | 5.19 |
+| Mean MLC-PPO | **2.75** | 2.88 | 4.25 |
+| Independent MLC-PPO | 6.56 | 5.31 | **1.88** |
+| Final-head PPO | 5.25 | 6.13 | 3.44 |
+| Full-critic PPO | 5.44 | 5.94 | Not run |
+| GRPO | 3.50 | 4.19 | 5.44 |
+| RLOO | 3.75 | 4.19 | 5.06 |
+| POISE adaptation | 4.50 | **2.63** | 2.75 |
+
+Sampled evaluation uses eight responses/question, temperature 0.6 and top-p 0.95. Response caps are 16,384 for Qwen/SmolLM3 and 32,768 for OLMo. All comparisons use the same held-out questions within each model. These are single-training-seed results; rank differences alone do not establish significance. OLMo compares seven methods, the other families eight, so raw ranks are not cross-family performance comparisons. The archived snapshot below describes the earlier experiments and remains unchanged.
+
+## Earlier cross-dataset snapshot
+
 Snapshot: December 15, 2026. Scores are percentages. Training budgets count generated response tokens, not optimizer steps. The tables report latest completed checkpoints rather than selecting the best intermediate checkpoint.
 
 [Full workbook](../results/consolidated_2026-12-15/all_results.xlsx) · [All measurements](../results/consolidated_2026-12-15/all_evaluations.csv) · [Every latest-completed table](../results/consolidated_2026-12-15/TABLES.md) · [Evidence and protocol notes](../results/consolidated_2026-12-15/README.md)

@@ -1,0 +1,6626 @@
+[
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.6632124352331606,
+    "lower95": 0.6100874352331606,
+    "upper95": 0.717017487046632,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.7514803849000741,
+    "lower95": 0.7002035529237604,
+    "upper95": 0.8049777942264988,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.8222057735011102,
+    "lower95": 0.7744448556624722,
+    "upper95": 0.8690636565507034,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.8704663212435233,
+    "lower95": 0.8238341968911918,
+    "upper95": 0.917098445595855,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.36658031088082904,
+    "lower95": 0.3141029792746114,
+    "upper95": 0.4203529792746114,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.47779422649888975,
+    "lower95": 0.4178247594374537,
+    "upper95": 0.5370281273131013,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.5806069578090303,
+    "lower95": 0.5176850481125091,
+    "upper95": 0.6409363434492968,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.6787564766839378,
+    "lower95": 0.616580310880829,
+    "upper95": 0.7461139896373057,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.25129533678756477,
+    "lower95": 0.20918069948186527,
+    "upper95": 0.29925518134715023,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.34900074019245003,
+    "lower95": 0.2951378608438194,
+    "upper95": 0.40507957068837896,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.44315321983715766,
+    "lower95": 0.38140451517394525,
+    "upper95": 0.5043726868985936,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.5181347150259067,
+    "lower95": 0.45077720207253885,
+    "upper95": 0.5854922279792746,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.7066062176165803,
+    "lower95": 0.6567195595854922,
+    "upper95": 0.7545336787564767,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.7988527017024426,
+    "lower95": 0.7499768689859363,
+    "upper95": 0.8464239452257587,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.8593634344929681,
+    "lower95": 0.8139859363434492,
+    "upper95": 0.9039248704663213,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.9015544041450777,
+    "lower95": 0.8549222797927462,
+    "upper95": 0.9430051813471503,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.35103626943005184,
+    "lower95": 0.30050194300518135,
+    "upper95": 0.40025906735751293,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.4609548482605478,
+    "lower95": 0.40335862324204297,
+    "upper95": 0.5162842339008142,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.5626943005181347,
+    "lower95": 0.49799407846039967,
+    "upper95": 0.622359363434493,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.6528497409326425,
+    "lower95": 0.5751295336787565,
+    "upper95": 0.7150259067357513,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.3005181347150259,
+    "lower95": 0.2551813471502591,
+    "upper95": 0.344559585492228,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.4163582531458179,
+    "lower95": 0.3591598815692079,
+    "upper95": 0.4700314581791266,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.5184307920059215,
+    "lower95": 0.45895632864544783,
+    "upper95": 0.5826073279052554,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.6010362694300518,
+    "lower95": 0.533678756476684,
+    "upper95": 0.6683937823834197,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.7020725388601037,
+    "lower95": 0.6534812176165803,
+    "upper95": 0.7538860103626943,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.790340488527017,
+    "lower95": 0.7427738712065137,
+    "upper95": 0.838462250185048,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.8529237601776463,
+    "lower95": 0.8066487786824575,
+    "upper95": 0.8974925980754996,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.8963730569948186,
+    "lower95": 0.8497409326424871,
+    "upper95": 0.9378238341968912,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.344559585492228,
+    "lower95": 0.29532059585492226,
+    "upper95": 0.3931509067357513,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.45188749074759443,
+    "lower95": 0.39375,
+    "upper95": 0.5088869356032569,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.5447816432272391,
+    "lower95": 0.4807883049592895,
+    "upper95": 0.6066709844559586,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.6269430051813472,
+    "lower95": 0.5544041450777202,
+    "upper95": 0.694300518134715,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.3439119170984456,
+    "lower95": 0.29596826424870465,
+    "upper95": 0.39313471502590674,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.4650259067357513,
+    "lower95": 0.4091274981495188,
+    "upper95": 0.5242644337527758,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.5627683197631385,
+    "lower95": 0.5014470762398223,
+    "upper95": 0.6276239822353813,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.6373056994818653,
+    "lower95": 0.5751295336787565,
+    "upper95": 0.7046632124352331,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.6904145077720207,
+    "lower95": 0.635994170984456,
+    "upper95": 0.7428756476683938,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.7723908216136196,
+    "lower95": 0.7216876387860843,
+    "upper95": 0.8234641006661731,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.8307920059215397,
+    "lower95": 0.7828904515173944,
+    "upper95": 0.876757957068838,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.8756476683937824,
+    "lower95": 0.8290155440414507,
+    "upper95": 0.9222797927461139,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.3316062176165803,
+    "lower95": 0.2823834196891192,
+    "upper95": 0.3821405440414508,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.43985936343449294,
+    "lower95": 0.3843403034789045,
+    "upper95": 0.498158771280533,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.5421169504071058,
+    "lower95": 0.4796447076239822,
+    "upper95": 0.6037842339008143,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.6373056994818653,
+    "lower95": 0.5699481865284974,
+    "upper95": 0.7046632124352331,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.31865284974093266,
+    "lower95": 0.27202072538860106,
+    "upper95": 0.3614151554404145,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.4339378238341969,
+    "lower95": 0.3813795336787565,
+    "upper95": 0.4863249444855663,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.5417468541820873,
+    "lower95": 0.4811102886750555,
+    "upper95": 0.6017986676535899,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.6269430051813472,
+    "lower95": 0.5544041450777202,
+    "upper95": 0.694300518134715,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.6994818652849741,
+    "lower95": 0.6450615284974093,
+    "upper95": 0.7538860103626943,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.7829385640266469,
+    "lower95": 0.73240192450037,
+    "upper95": 0.8334613249444855,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.8414507772020727,
+    "lower95": 0.7939785344189488,
+    "upper95": 0.8866117690599556,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.8860103626943006,
+    "lower95": 0.8393782383419689,
+    "upper95": 0.927461139896373,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.3387305699481865,
+    "lower95": 0.28886010362694303,
+    "upper95": 0.39248704663212436,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.44467061435973354,
+    "lower95": 0.39004441154700215,
+    "upper95": 0.5044411547002221,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.5486306439674316,
+    "lower95": 0.48591228719467056,
+    "upper95": 0.6128811991117691,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.6476683937823834,
+    "lower95": 0.5803108808290155,
+    "upper95": 0.7202072538860104,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.7091968911917098,
+    "lower95": 0.6560880829015544,
+    "upper95": 0.7597312176165804,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.7944115470022205,
+    "lower95": 0.7457253886010364,
+    "upper95": 0.8432781273131014,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.8474463360473724,
+    "lower95": 0.8003663952627682,
+    "upper95": 0.8927461139896373,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.8756476683937824,
+    "lower95": 0.8290155440414507,
+    "upper95": 0.917098445595855,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.35686528497409326,
+    "lower95": 0.305035621761658,
+    "upper95": 0.4106379533678757,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.47168763878608444,
+    "lower95": 0.41151461880088824,
+    "upper95": 0.5314628053293856,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.5775721687638785,
+    "lower95": 0.5082142857142857,
+    "upper95": 0.6413175425610659,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.6580310880829016,
+    "lower95": 0.5854922279792746,
+    "upper95": 0.7253886010362695,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.297279792746114,
+    "lower95": 0.2512467616580311,
+    "upper95": 0.34520725388601037,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.40766099185788307,
+    "lower95": 0.3489914877868246,
+    "upper95": 0.46392024426350853,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.5024426350851221,
+    "lower95": 0.43737786824574393,
+    "upper95": 0.5648649148778683,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.5751295336787565,
+    "lower95": 0.5077720207253886,
+    "upper95": 0.6476683937823834,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.7027202072538861,
+    "lower95": 0.649595207253886,
+    "upper95": 0.7577720207253886,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.782938564026647,
+    "lower95": 0.7348214285714285,
+    "upper95": 0.8297557364914876,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.8524056254626202,
+    "lower95": 0.8104293116210215,
+    "upper95": 0.8929718726868987,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.9119170984455959,
+    "lower95": 0.8704663212435233,
+    "upper95": 0.9481865284974094,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.35751295336787564,
+    "lower95": 0.30633095854922276,
+    "upper95": 0.41128562176165806,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.4572538860103627,
+    "lower95": 0.4015358993338268,
+    "upper95": 0.5157429681717246,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.5470762398223539,
+    "lower95": 0.4844096965210955,
+    "upper95": 0.6104496669133975,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.616580310880829,
+    "lower95": 0.5440414507772021,
+    "upper95": 0.6839378238341969,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.29404145077720206,
+    "lower95": 0.2499676165803109,
+    "upper95": 0.34132124352331605,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.4065507031828275,
+    "lower95": 0.35213267949666915,
+    "upper95": 0.4593125462620281,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.5080680977054034,
+    "lower95": 0.44653034789045154,
+    "upper95": 0.5657290895632865,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.5906735751295337,
+    "lower95": 0.5233160621761658,
+    "upper95": 0.6528497409326425,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.6981865284974094,
+    "lower95": 0.6457253886010362,
+    "upper95": 0.7487208549222798,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.7890451517394522,
+    "lower95": 0.7403728719467061,
+    "upper95": 0.8351360103626942,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.8507772020725388,
+    "lower95": 0.8025166543301259,
+    "upper95": 0.8923168023686159,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.8860103626943006,
+    "lower95": 0.8393782383419689,
+    "upper95": 0.927461139896373,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.36917098445595853,
+    "lower95": 0.3179889896373057,
+    "upper95": 0.4177461139896373,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.4907475943745374,
+    "lower95": 0.4326378608438194,
+    "upper95": 0.5442357512953367,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.5979274611398964,
+    "lower95": 0.532618430792006,
+    "upper95": 0.6564859363434493,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.6787564766839378,
+    "lower95": 0.6112694300518134,
+    "upper95": 0.7409326424870466,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "guru",
+    "k": 1,
+    "estimate": 0.31865284974093266,
+    "lower95": 0.26748704663212436,
+    "upper95": 0.36727655440414503,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "guru",
+    "k": 2,
+    "estimate": 0.4209844559585492,
+    "lower95": 0.3602747964470763,
+    "upper95": 0.4796493338267949,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "guru",
+    "k": 4,
+    "estimate": 0.5033308660251666,
+    "lower95": 0.4387102146558105,
+    "upper95": 0.5685492227979274,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "guru",
+    "k": 8,
+    "estimate": 0.5647668393782384,
+    "lower95": 0.49222797927461137,
+    "upper95": 0.6321243523316062,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.925,
+    "lower95": 0.90224375,
+    "upper95": 0.94450625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.9427857142857142,
+    "lower95": 0.9219982142857144,
+    "upper95": 0.961075,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9509428571428572,
+    "lower95": 0.9302778571428572,
+    "upper95": 0.96826,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.956,
+    "lower95": 0.936,
+    "upper95": 0.972,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.894,
+    "lower95": 0.8724875000000001,
+    "upper95": 0.9165249999999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.9316428571428571,
+    "lower95": 0.9115,
+    "upper95": 0.9512196428571429,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9478857142857143,
+    "lower95": 0.9282,
+    "upper95": 0.9662307142857143,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.958,
+    "lower95": 0.93995,
+    "upper95": 0.976,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.80025,
+    "lower95": 0.77348125,
+    "upper95": 0.82825625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.8718571428571429,
+    "lower95": 0.8494875000000001,
+    "upper95": 0.8952160714285713,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9184285714285715,
+    "lower95": 0.8995414285714285,
+    "upper95": 0.9381471428571427,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.95,
+    "lower95": 0.932,
+    "upper95": 0.97,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.92425,
+    "lower95": 0.902,
+    "upper95": 0.94375,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.9425714285714285,
+    "lower95": 0.9228553571428573,
+    "upper95": 0.9605089285714286,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9531428571428571,
+    "lower95": 0.93503,
+    "upper95": 0.9701435714285713,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.962,
+    "lower95": 0.944,
+    "upper95": 0.978,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.89125,
+    "lower95": 0.86774375,
+    "upper95": 0.91375,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.9275,
+    "lower95": 0.9067125000000001,
+    "upper95": 0.9464339285714284,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9460857142857143,
+    "lower95": 0.9269985714285714,
+    "upper95": 0.9638864285714286,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.956,
+    "lower95": 0.938,
+    "upper95": 0.972,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.81325,
+    "lower95": 0.7875,
+    "upper95": 0.83850625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.8883571428571428,
+    "lower95": 0.8661392857142857,
+    "upper95": 0.9090767857142856,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9330857142857143,
+    "lower95": 0.9139421428571429,
+    "upper95": 0.9502021428571429,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.96,
+    "lower95": 0.942,
+    "upper95": 0.976,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.92375,
+    "lower95": 0.90275,
+    "upper95": 0.94525,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.9421428571428571,
+    "lower95": 0.9229267857142858,
+    "upper95": 0.9612178571428572,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9523428571428572,
+    "lower95": 0.9344571428571429,
+    "upper95": 0.970375,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.96,
+    "lower95": 0.942,
+    "upper95": 0.978,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.88875,
+    "lower95": 0.8674812500000001,
+    "upper95": 0.9087562499999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.9283571428571429,
+    "lower95": 0.9092107142857142,
+    "upper95": 0.9472910714285713,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9454285714285713,
+    "lower95": 0.9270707142857143,
+    "upper95": 0.9632628571428571,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.956,
+    "lower95": 0.938,
+    "upper95": 0.97205,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.82,
+    "lower95": 0.79449375,
+    "upper95": 0.84475625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.89,
+    "lower95": 0.867569642857143,
+    "upper95": 0.9104339285714287,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9340571428571429,
+    "lower95": 0.9157992857142857,
+    "upper95": 0.9513721428571429,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.958,
+    "lower95": 0.94,
+    "upper95": 0.976,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.9225,
+    "lower95": 0.90023125,
+    "upper95": 0.9415,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.9411428571428571,
+    "lower95": 0.9200553571428571,
+    "upper95": 0.9585785714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9523714285714286,
+    "lower95": 0.9334549999999999,
+    "upper95": 0.9692285714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.958,
+    "lower95": 0.94,
+    "upper95": 0.974,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.889,
+    "lower95": 0.86699375,
+    "upper95": 0.91075,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.9282142857142857,
+    "lower95": 0.9077857142857142,
+    "upper95": 0.9471535714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9455428571428572,
+    "lower95": 0.9266785714285715,
+    "upper95": 0.9631742857142858,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.956,
+    "lower95": 0.936,
+    "upper95": 0.972,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.815,
+    "lower95": 0.78699375,
+    "upper95": 0.84075625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.883,
+    "lower95": 0.8585696428571429,
+    "upper95": 0.9052160714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9219714285714286,
+    "lower95": 0.9003142857142857,
+    "upper95": 0.9421785714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.942,
+    "lower95": 0.92,
+    "upper95": 0.962,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.92925,
+    "lower95": 0.91024375,
+    "upper95": 0.9465,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.9468571428571428,
+    "lower95": 0.9285678571428572,
+    "upper95": 0.9629410714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9563714285714287,
+    "lower95": 0.93765,
+    "upper95": 0.9713435714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.962,
+    "lower95": 0.942,
+    "upper95": 0.978,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.88625,
+    "lower95": 0.86274375,
+    "upper95": 0.90925,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.9251428571428572,
+    "lower95": 0.9034982142857143,
+    "upper95": 0.9439374999999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9424571428571428,
+    "lower95": 0.9218214285714286,
+    "upper95": 0.9590985714285715,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.952,
+    "lower95": 0.932,
+    "upper95": 0.97,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.93025,
+    "lower95": 0.909,
+    "upper95": 0.9480062499999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.9453571428571429,
+    "lower95": 0.9254285714285715,
+    "upper95": 0.9618607142857143,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9518571428571428,
+    "lower95": 0.9325121428571429,
+    "upper95": 0.967805,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.956,
+    "lower95": 0.938,
+    "upper95": 0.972,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.88675,
+    "lower95": 0.86399375,
+    "upper95": 0.9087562499999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.9255000000000001,
+    "lower95": 0.9044982142857143,
+    "upper95": 0.9455732142857142,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9433142857142857,
+    "lower95": 0.9235071428571429,
+    "upper95": 0.9621464285714285,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.952,
+    "lower95": 0.932,
+    "upper95": 0.97,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.7865,
+    "lower95": 0.758,
+    "upper95": 0.8152625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.8646428571428572,
+    "lower95": 0.8412107142857143,
+    "upper95": 0.8880732142857143,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9148,
+    "lower95": 0.8944857142857142,
+    "upper95": 0.936057857142857,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.94,
+    "lower95": 0.92,
+    "upper95": 0.96,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.93075,
+    "lower95": 0.90975,
+    "upper95": 0.9495,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.9483571428571429,
+    "lower95": 0.9296410714285714,
+    "upper95": 0.965,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9592,
+    "lower95": 0.9428835714285715,
+    "upper95": 0.9750300000000001,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.968,
+    "lower95": 0.952,
+    "upper95": 0.984,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.894,
+    "lower95": 0.87274375,
+    "upper95": 0.91450625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.9301428571428572,
+    "lower95": 0.9112803571428572,
+    "upper95": 0.9490017857142856,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9484571428571429,
+    "lower95": 0.9297385714285714,
+    "upper95": 0.9651714285714286,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.96,
+    "lower95": 0.942,
+    "upper95": 0.976,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.79975,
+    "lower95": 0.7717375000000001,
+    "upper95": 0.8257687499999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.8748571428571429,
+    "lower95": 0.8504892857142857,
+    "upper95": 0.8980071428571429,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9215428571428572,
+    "lower95": 0.8995971428571429,
+    "upper95": 0.94203,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.946,
+    "lower95": 0.926,
+    "upper95": 0.966,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.92475,
+    "lower95": 0.9029875,
+    "upper95": 0.9430062499999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.9454285714285714,
+    "lower95": 0.9253571428571429,
+    "upper95": 0.9610035714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9576285714285714,
+    "lower95": 0.9396785714285715,
+    "upper95": 0.9727457142857144,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.966,
+    "lower95": 0.95,
+    "upper95": 0.98,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.89975,
+    "lower95": 0.8765,
+    "upper95": 0.9207562499999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.934,
+    "lower95": 0.9118553571428573,
+    "upper95": 0.9522267857142857,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.9501142857142857,
+    "lower95": 0.9299642857142857,
+    "upper95": 0.9666899999999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.96,
+    "lower95": 0.94195,
+    "upper95": 0.976,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "math500",
+    "k": 1,
+    "estimate": 0.81425,
+    "lower95": 0.78675,
+    "upper95": 0.8395,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "math500",
+    "k": 2,
+    "estimate": 0.8808571428571429,
+    "lower95": 0.8564982142857144,
+    "upper95": 0.9030732142857142,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "math500",
+    "k": 4,
+    "estimate": 0.921257142857143,
+    "lower95": 0.8988414285714286,
+    "upper95": 0.9414871428571429,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "math500",
+    "k": 8,
+    "estimate": 0.944,
+    "lower95": 0.922,
+    "upper95": 0.964,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.5498737373737373,
+    "lower95": 0.4943181818181818,
+    "upper95": 0.6060763888888889,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.6406926406926408,
+    "lower95": 0.5833333333333334,
+    "upper95": 0.696649531024531,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7108946608946609,
+    "lower95": 0.6512085137085136,
+    "upper95": 0.7670328282828283,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.7676767676767676,
+    "lower95": 0.7070707070707071,
+    "upper95": 0.8232323232323232,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.42613636363636365,
+    "lower95": 0.37687815656565654,
+    "upper95": 0.472238005050505,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.5624098124098125,
+    "lower95": 0.5080853174603175,
+    "upper95": 0.612748015873016,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.6836940836940837,
+    "lower95": 0.6270328282828284,
+    "upper95": 0.7357882395382396,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.7777777777777778,
+    "lower95": 0.7220959595959596,
+    "upper95": 0.8333333333333334,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.442550505050505,
+    "lower95": 0.39518623737373737,
+    "upper95": 0.48863636363636365,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.5995670995670996,
+    "lower95": 0.5485073953823953,
+    "upper95": 0.6489989177489177,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7362193362193363,
+    "lower95": 0.6844859307359307,
+    "upper95": 0.7866035353535352,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.8333333333333334,
+    "lower95": 0.7777777777777778,
+    "upper95": 0.8838383838383839,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.5549242424242424,
+    "lower95": 0.4936710858585858,
+    "upper95": 0.6136363636363636,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.6394300144300143,
+    "lower95": 0.5780979437229438,
+    "upper95": 0.6985930735930735,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7037518037518038,
+    "lower95": 0.6423268398268398,
+    "upper95": 0.7620508658008658,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.7575757575757576,
+    "lower95": 0.6919191919191919,
+    "upper95": 0.8181818181818182,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.43308080808080807,
+    "lower95": 0.3869949494949495,
+    "upper95": 0.47853535353535354,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.5856782106782107,
+    "lower95": 0.5360705266955268,
+    "upper95": 0.6329410173160174,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7244588744588745,
+    "lower95": 0.6748196248196248,
+    "upper95": 0.7715061327561328,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.8383838383838383,
+    "lower95": 0.7878787878787878,
+    "upper95": 0.8888888888888888,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.43434343434343436,
+    "lower95": 0.3857165404040404,
+    "upper95": 0.4791666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.5844155844155845,
+    "lower95": 0.5284947691197691,
+    "upper95": 0.6329410173160174,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7169552669552669,
+    "lower95": 0.6579310966810966,
+    "upper95": 0.7671031746031747,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.8131313131313131,
+    "lower95": 0.7575757575757576,
+    "upper95": 0.8636363636363636,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.5252525252525253,
+    "lower95": 0.4684185606060606,
+    "upper95": 0.5795612373737374,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.6266233766233766,
+    "lower95": 0.5688852813852814,
+    "upper95": 0.6825441919191917,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7175324675324675,
+    "lower95": 0.6604599567099566,
+    "upper95": 0.7715746753246752,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.803030303030303,
+    "lower95": 0.7474747474747475,
+    "upper95": 0.8535353535353535,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.40404040404040403,
+    "lower95": 0.3579387626262626,
+    "upper95": 0.45391414141414144,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.5416666666666666,
+    "lower95": 0.4884289321789322,
+    "upper95": 0.5952426046176046,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.6656565656565657,
+    "lower95": 0.6092983405483405,
+    "upper95": 0.7220093795093795,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.7575757575757576,
+    "lower95": 0.696969696969697,
+    "upper95": 0.8131313131313131,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.4318181818181818,
+    "lower95": 0.38506944444444446,
+    "upper95": 0.47474747474747475,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.5826118326118326,
+    "lower95": 0.5308396464646465,
+    "upper95": 0.6300595238095238,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7202741702741702,
+    "lower95": 0.6656565656565657,
+    "upper95": 0.7650126262626263,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.8232323232323232,
+    "lower95": 0.7676767676767676,
+    "upper95": 0.8737373737373737,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.547979797979798,
+    "lower95": 0.4923926767676768,
+    "upper95": 0.6048137626262626,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.6314935064935064,
+    "lower95": 0.5725018037518038,
+    "upper95": 0.689592352092352,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.6971861471861472,
+    "lower95": 0.6401136363636365,
+    "upper95": 0.7568560606060606,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.7474747474747475,
+    "lower95": 0.6868686868686869,
+    "upper95": 0.8080808080808081,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.44065656565656564,
+    "lower95": 0.3964488636363636,
+    "upper95": 0.4880208333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.5975829725829725,
+    "lower95": 0.5486697330447331,
+    "upper95": 0.6498962842712843,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7430014430014431,
+    "lower95": 0.6948611111111112,
+    "upper95": 0.7919209956709957,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.8585858585858586,
+    "lower95": 0.803030303030303,
+    "upper95": 0.9040404040404041,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.42297979797979796,
+    "lower95": 0.380050505050505,
+    "upper95": 0.46654040404040403,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.5757575757575758,
+    "lower95": 0.5248872655122655,
+    "upper95": 0.6251984126984128,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7103174603174605,
+    "lower95": 0.6559126984126984,
+    "upper95": 0.7596771284271285,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.797979797979798,
+    "lower95": 0.7424242424242424,
+    "upper95": 0.8484848484848485,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.5410353535353535,
+    "lower95": 0.47913510101010104,
+    "upper95": 0.6022885101010101,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.623015873015873,
+    "lower95": 0.5620490620490621,
+    "upper95": 0.6854301948051948,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.6885281385281385,
+    "lower95": 0.63116341991342,
+    "upper95": 0.748270202020202,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.7424242424242424,
+    "lower95": 0.6818181818181818,
+    "upper95": 0.803030303030303,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.4059343434343434,
+    "lower95": 0.3623579545454545,
+    "upper95": 0.45392992424242423,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.5553751803751804,
+    "lower95": 0.5048520923520923,
+    "upper95": 0.6051632395382396,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7041847041847042,
+    "lower95": 0.6520147907647907,
+    "upper95": 0.756084054834055,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.8181818181818182,
+    "lower95": 0.7626262626262627,
+    "upper95": 0.8737373737373737,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.5366161616161617,
+    "lower95": 0.47725694444444444,
+    "upper95": 0.5972537878787878,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.6167027417027418,
+    "lower95": 0.5578823953823954,
+    "upper95": 0.678030303030303,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.6809523809523811,
+    "lower95": 0.620479797979798,
+    "upper95": 0.7423755411255412,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.7323232323232324,
+    "lower95": 0.6666666666666666,
+    "upper95": 0.7929292929292929,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.4008838383838384,
+    "lower95": 0.3592171717171717,
+    "upper95": 0.4451073232323232,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.5553751803751804,
+    "lower95": 0.507187950937951,
+    "upper95": 0.6041080447330447,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7043290043290045,
+    "lower95": 0.6527976190476191,
+    "upper95": 0.7538275613275613,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.8080808080808081,
+    "lower95": 0.7523989898989899,
+    "upper95": 0.858712121212121,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.42297979797979796,
+    "lower95": 0.37626262626262624,
+    "upper95": 0.4671717171717172,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.5795454545454546,
+    "lower95": 0.5297393578643579,
+    "upper95": 0.6284316378066378,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7175324675324675,
+    "lower95": 0.6652922077922077,
+    "upper95": 0.7704202741702741,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.8080808080808081,
+    "lower95": 0.7474747474747475,
+    "upper95": 0.8636363636363636,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.5517676767676768,
+    "lower95": 0.49558080808080807,
+    "upper95": 0.610479797979798,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.6397907647907647,
+    "lower95": 0.5831304112554113,
+    "upper95": 0.6989673520923523,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7012265512265513,
+    "lower95": 0.6434343434343435,
+    "upper95": 0.7595328282828283,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.7424242424242424,
+    "lower95": 0.6818181818181818,
+    "upper95": 0.803030303030303,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.4292929292929293,
+    "lower95": 0.38446969696969696,
+    "upper95": 0.4741161616161616,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.5772005772005772,
+    "lower95": 0.526330266955267,
+    "upper95": 0.6246392496392498,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7037518037518038,
+    "lower95": 0.6497781385281385,
+    "upper95": 0.7544751082251082,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.7929292929292929,
+    "lower95": 0.7373737373737373,
+    "upper95": 0.8484848484848485,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.42676767676767674,
+    "lower95": 0.3806660353535353,
+    "upper95": 0.4703282828282828,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.5761183261183261,
+    "lower95": 0.5246978715728715,
+    "upper95": 0.6242784992784993,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7056277056277057,
+    "lower95": 0.6502164502164501,
+    "upper95": 0.7592388167388169,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.8131313131313131,
+    "lower95": 0.7575757575757576,
+    "upper95": 0.8686868686868687,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.5334595959595959,
+    "lower95": 0.4766256313131313,
+    "upper95": 0.5858585858585859,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.6304112554112554,
+    "lower95": 0.5757305194805196,
+    "upper95": 0.6823638167388166,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7152236652236651,
+    "lower95": 0.6589880952380952,
+    "upper95": 0.7695580808080807,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.7777777777777778,
+    "lower95": 0.7171717171717171,
+    "upper95": 0.8333333333333334,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.4255050505050505,
+    "lower95": 0.37877209595959593,
+    "upper95": 0.4747790404040404,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.5773809523809524,
+    "lower95": 0.5277732683982684,
+    "upper95": 0.6304383116883117,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7141414141414143,
+    "lower95": 0.6590710678210678,
+    "upper95": 0.7690512265512267,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.8080808080808081,
+    "lower95": 0.7525252525252525,
+    "upper95": 0.8636363636363636,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "gpqa_diamond",
+    "k": 1,
+    "estimate": 0.4286616161616162,
+    "lower95": 0.3838383838383838,
+    "upper95": 0.4716066919191919,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "gpqa_diamond",
+    "k": 2,
+    "estimate": 0.5809884559884559,
+    "lower95": 0.5277732683982684,
+    "upper95": 0.6323998917748918,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "gpqa_diamond",
+    "k": 4,
+    "estimate": 0.7107503607503609,
+    "lower95": 0.6560497835497836,
+    "upper95": 0.7644390331890333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "gpqa_diamond",
+    "k": 8,
+    "estimate": 0.7929292929292929,
+    "lower95": 0.7373737373737373,
+    "upper95": 0.8484848484848485,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.12625,
+    "lower95": 0.085609375,
+    "upper95": 0.170625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.15517857142857142,
+    "lower95": 0.10981696428571429,
+    "upper95": 0.20465178571428572,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.18171428571428572,
+    "lower95": 0.13270892857142857,
+    "upper95": 0.2373589285714286,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.215,
+    "lower95": 0.16,
+    "upper95": 0.275,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.00125,
+    "lower95": 0.0,
+    "upper95": 0.003125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.0025,
+    "lower95": 0.0,
+    "upper95": 0.00625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.005,
+    "lower95": 0.0,
+    "upper95": 0.0125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.01,
+    "lower95": 0.0,
+    "upper95": 0.025,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.0,
+    "lower95": 0.0,
+    "upper95": 0.0,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.0,
+    "lower95": 0.0,
+    "upper95": 0.0,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.0,
+    "lower95": 0.0,
+    "upper95": 0.0,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.0,
+    "lower95": 0.0,
+    "upper95": 0.0,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.1125,
+    "lower95": 0.0775,
+    "upper95": 0.151265625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.14910714285714285,
+    "lower95": 0.10696428571428573,
+    "upper95": 0.19609374999999998,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.1824285714285714,
+    "lower95": 0.13270357142857145,
+    "upper95": 0.2373589285714286,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.215,
+    "lower95": 0.16,
+    "upper95": 0.28,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.00125,
+    "lower95": 0.0,
+    "upper95": 0.003125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.0025,
+    "lower95": 0.0,
+    "upper95": 0.00625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.005,
+    "lower95": 0.0,
+    "upper95": 0.0125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.01,
+    "lower95": 0.0,
+    "upper95": 0.025,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.000625,
+    "lower95": 0.0,
+    "upper95": 0.001875,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.00125,
+    "lower95": 0.0,
+    "upper95": 0.00375,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.0025,
+    "lower95": 0.0,
+    "upper95": 0.0075,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.005,
+    "lower95": 0.0,
+    "upper95": 0.015,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.135,
+    "lower95": 0.095,
+    "upper95": 0.17626562499999998,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.17660714285714288,
+    "lower95": 0.12873660714285715,
+    "upper95": 0.22732589285714283,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.2099285714285714,
+    "lower95": 0.1558392857142857,
+    "upper95": 0.26644464285714287,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.235,
+    "lower95": 0.175,
+    "upper95": 0.295,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.001875,
+    "lower95": 0.0,
+    "upper95": 0.004375,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.00375,
+    "lower95": 0.0,
+    "upper95": 0.00875,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.0075,
+    "lower95": 0.0,
+    "upper95": 0.0175,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.015,
+    "lower95": 0.0,
+    "upper95": 0.035,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.00375,
+    "lower95": 0.000625,
+    "upper95": 0.0075,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.0073214285714285725,
+    "lower95": 0.00125,
+    "upper95": 0.014821428571428572,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.013928571428571427,
+    "lower95": 0.0025,
+    "upper95": 0.027866071428571417,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.025,
+    "lower95": 0.005,
+    "upper95": 0.05,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.118125,
+    "lower95": 0.083109375,
+    "upper95": 0.155640625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.15196428571428572,
+    "lower95": 0.107125,
+    "upper95": 0.19732589285714286,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.1734285714285714,
+    "lower95": 0.12141964285714285,
+    "upper95": 0.22393392857142852,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.18,
+    "lower95": 0.125,
+    "upper95": 0.23,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.0,
+    "lower95": 0.0,
+    "upper95": 0.0,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.0,
+    "lower95": 0.0,
+    "upper95": 0.0,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.0,
+    "lower95": 0.0,
+    "upper95": 0.0,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.0,
+    "lower95": 0.0,
+    "upper95": 0.0,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.001875,
+    "lower95": 0.0,
+    "upper95": 0.005,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.0035714285714285713,
+    "lower95": 0.0,
+    "upper95": 0.009464285714285713,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.006428571428571428,
+    "lower95": 0.0,
+    "upper95": 0.016785714285714282,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.01,
+    "lower95": 0.0,
+    "upper95": 0.025,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.1425,
+    "lower95": 0.1025,
+    "upper95": 0.1875,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.17517857142857146,
+    "lower95": 0.12945535714285714,
+    "upper95": 0.22609375,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.2024285714285714,
+    "lower95": 0.15113571428571432,
+    "upper95": 0.25682321428571425,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.23,
+    "lower95": 0.175,
+    "upper95": 0.29,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.00125,
+    "lower95": 0.0,
+    "upper95": 0.00375,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.0023214285714285715,
+    "lower95": 0.0,
+    "upper95": 0.006964285714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.003928571428571429,
+    "lower95": 0.0,
+    "upper95": 0.011785714285714287,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.005,
+    "lower95": 0.0,
+    "upper95": 0.015,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.143125,
+    "lower95": 0.10435937499999999,
+    "upper95": 0.186265625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.18214285714285716,
+    "lower95": 0.1365892857142857,
+    "upper95": 0.23286160714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.21857142857142858,
+    "lower95": 0.16685535714285715,
+    "upper95": 0.2741160714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.25,
+    "lower95": 0.195,
+    "upper95": 0.315,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.0,
+    "lower95": 0.0,
+    "upper95": 0.0,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.0,
+    "lower95": 0.0,
+    "upper95": 0.0,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.0,
+    "lower95": 0.0,
+    "upper95": 0.0,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.0,
+    "lower95": 0.0,
+    "upper95": 0.0,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.0,
+    "lower95": 0.0,
+    "upper95": 0.0,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.0,
+    "lower95": 0.0,
+    "upper95": 0.0,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.0,
+    "lower95": 0.0,
+    "upper95": 0.0,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.0,
+    "lower95": 0.0,
+    "upper95": 0.0,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.104375,
+    "lower95": 0.07375,
+    "upper95": 0.1425,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.13535714285714287,
+    "lower95": 0.09766964285714284,
+    "upper95": 0.17983035714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.16271428571428573,
+    "lower95": 0.11777678571428571,
+    "upper95": 0.21435892857142855,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.19,
+    "lower95": 0.14,
+    "upper95": 0.24512499999999987,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.00125,
+    "lower95": 0.0,
+    "upper95": 0.003125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.0025,
+    "lower95": 0.0,
+    "upper95": 0.00625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.005,
+    "lower95": 0.0,
+    "upper95": 0.0125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.01,
+    "lower95": 0.0,
+    "upper95": 0.025,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.000625,
+    "lower95": 0.0,
+    "upper95": 0.001875,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.00125,
+    "lower95": 0.0,
+    "upper95": 0.00375,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.0025,
+    "lower95": 0.0,
+    "upper95": 0.0075,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.005,
+    "lower95": 0.0,
+    "upper95": 0.015,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.08125,
+    "lower95": 0.058125,
+    "upper95": 0.10939062499999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.12464285714285715,
+    "lower95": 0.09140625,
+    "upper95": 0.16629464285714282,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.16714285714285715,
+    "lower95": 0.12335,
+    "upper95": 0.21953571428571428,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.2,
+    "lower95": 0.15,
+    "upper95": 0.26,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.00375,
+    "lower95": 0.000625,
+    "upper95": 0.0075,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.0073214285714285725,
+    "lower95": 0.00125,
+    "upper95": 0.014821428571428572,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.013928571428571427,
+    "lower95": 0.0025,
+    "upper95": 0.028214285714285713,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.025,
+    "lower95": 0.005,
+    "upper95": 0.05,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "zebra",
+    "k": 1,
+    "estimate": 0.00125,
+    "lower95": 0.0,
+    "upper95": 0.003125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "zebra",
+    "k": 2,
+    "estimate": 0.0025,
+    "lower95": 0.0,
+    "upper95": 0.00625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "zebra",
+    "k": 4,
+    "estimate": 0.005,
+    "lower95": 0.0,
+    "upper95": 0.0125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "zebra",
+    "k": 8,
+    "estimate": 0.01,
+    "lower95": 0.0,
+    "upper95": 0.025,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.6333333333333333,
+    "lower95": 0.49166666666666664,
+    "upper95": 0.775,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.7130952380952381,
+    "lower95": 0.5702083333333332,
+    "upper95": 0.8524404761904761,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.7633333333333333,
+    "lower95": 0.6152380952380951,
+    "upper95": 0.8981071428571428,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.8,
+    "lower95": 0.6666666666666666,
+    "upper95": 0.9333333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.4166666666666667,
+    "lower95": 0.275,
+    "upper95": 0.5501041666666666,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.5285714285714285,
+    "lower95": 0.3856845238095237,
+    "upper95": 0.6714285714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.6333333333333333,
+    "lower95": 0.48571428571428577,
+    "upper95": 0.7786309523809524,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.7,
+    "lower95": 0.5333333333333333,
+    "upper95": 0.8666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.23333333333333334,
+    "lower95": 0.12083333333333333,
+    "upper95": 0.36666666666666664,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.3071428571428571,
+    "lower95": 0.18452380952380956,
+    "upper95": 0.4452678571428571,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.4047619047619048,
+    "lower95": 0.25946428571428576,
+    "upper95": 0.5547619047619048,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.5,
+    "lower95": 0.3333333333333333,
+    "upper95": 0.6666666666666666,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.575,
+    "lower95": 0.42916666666666664,
+    "upper95": 0.7251041666666665,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.6571428571428571,
+    "lower95": 0.5047321428571429,
+    "upper95": 0.8060119047619048,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.728095238095238,
+    "lower95": 0.5852261904761905,
+    "upper95": 0.8619404761904762,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.8,
+    "lower95": 0.6658333333333334,
+    "upper95": 0.9333333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.45416666666666666,
+    "lower95": 0.3207291666666667,
+    "upper95": 0.6041666666666666,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.5666666666666667,
+    "lower95": 0.41422619047619047,
+    "upper95": 0.7142857142857141,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.6628571428571429,
+    "lower95": 0.5038095238095238,
+    "upper95": 0.8057142857142857,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.7333333333333333,
+    "lower95": 0.5666666666666667,
+    "upper95": 0.8666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.26666666666666666,
+    "lower95": 0.15406250000000002,
+    "upper95": 0.3875,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.35714285714285715,
+    "lower95": 0.22020833333333337,
+    "upper95": 0.5000297619047619,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.4514285714285714,
+    "lower95": 0.2923809523809524,
+    "upper95": 0.6004761904761904,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.5666666666666667,
+    "lower95": 0.36666666666666664,
+    "upper95": 0.7333333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.5541666666666667,
+    "lower95": 0.4125,
+    "upper95": 0.6875,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.669047619047619,
+    "lower95": 0.5226190476190475,
+    "upper95": 0.8000297619047619,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.7628571428571429,
+    "lower95": 0.6113690476190478,
+    "upper95": 0.8843214285714287,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.8333333333333334,
+    "lower95": 0.6666666666666666,
+    "upper95": 0.9666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.39166666666666666,
+    "lower95": 0.2708333333333333,
+    "upper95": 0.5209374999999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.5202380952380952,
+    "lower95": 0.3808630952380953,
+    "upper95": 0.6702678571428572,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.6338095238095237,
+    "lower95": 0.47951190476190475,
+    "upper95": 0.7800357142857142,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.7333333333333333,
+    "lower95": 0.5666666666666667,
+    "upper95": 0.8666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.30416666666666664,
+    "lower95": 0.18739583333333334,
+    "upper95": 0.43333333333333335,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.41071428571428564,
+    "lower95": 0.26904761904761904,
+    "upper95": 0.5488392857142858,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.5228571428571429,
+    "lower95": 0.35945238095238097,
+    "upper95": 0.6799999999999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.6,
+    "lower95": 0.43333333333333335,
+    "upper95": 0.7666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.6291666666666667,
+    "lower95": 0.48333333333333334,
+    "upper95": 0.7666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.7071428571428572,
+    "lower95": 0.5488095238095239,
+    "upper95": 0.8476785714285715,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.7428571428571428,
+    "lower95": 0.5832142857142858,
+    "upper95": 0.8833928571428571,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.7666666666666667,
+    "lower95": 0.6,
+    "upper95": 0.9,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.42916666666666664,
+    "lower95": 0.3125,
+    "upper95": 0.5541666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.5702380952380952,
+    "lower95": 0.4345238095238094,
+    "upper95": 0.7047619047619047,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.6914285714285712,
+    "lower95": 0.5423333333333333,
+    "upper95": 0.8257142857142856,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.7666666666666667,
+    "lower95": 0.6,
+    "upper95": 0.9,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.32083333333333336,
+    "lower95": 0.20833333333333334,
+    "upper95": 0.45427083333333323,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.42976190476190473,
+    "lower95": 0.30238095238095236,
+    "upper95": 0.5785714285714286,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.5476190476190477,
+    "lower95": 0.40238095238095245,
+    "upper95": 0.6928571428571428,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.7,
+    "lower95": 0.5333333333333333,
+    "upper95": 0.8666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.5541666666666667,
+    "lower95": 0.4083333333333333,
+    "upper95": 0.6916666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.6321428571428572,
+    "lower95": 0.4832738095238095,
+    "upper95": 0.7714880952380953,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.7052380952380953,
+    "lower95": 0.55375,
+    "upper95": 0.8448095238095237,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.7666666666666667,
+    "lower95": 0.6,
+    "upper95": 0.9,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.44166666666666665,
+    "lower95": 0.3125,
+    "upper95": 0.575,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.5607142857142857,
+    "lower95": 0.4177976190476191,
+    "upper95": 0.7059821428571429,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.6657142857142857,
+    "lower95": 0.5061071428571429,
+    "upper95": 0.8128690476190474,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.7333333333333333,
+    "lower95": 0.5666666666666667,
+    "upper95": 0.8666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.6083333333333333,
+    "lower95": 0.4708333333333333,
+    "upper95": 0.7458333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.694047619047619,
+    "lower95": 0.5439880952380953,
+    "upper95": 0.8297916666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.7519047619047619,
+    "lower95": 0.5928571428571429,
+    "upper95": 0.8833333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.8,
+    "lower95": 0.6658333333333334,
+    "upper95": 0.9333333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.44166666666666665,
+    "lower95": 0.30406249999999996,
+    "upper95": 0.5875,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.5535714285714286,
+    "lower95": 0.40235119047619045,
+    "upper95": 0.7095238095238094,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.6447619047619048,
+    "lower95": 0.47844047619047614,
+    "upper95": 0.8019047619047619,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.7,
+    "lower95": 0.5333333333333333,
+    "upper95": 0.8666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.25,
+    "lower95": 0.1375,
+    "upper95": 0.37916666666666665,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.3333333333333333,
+    "lower95": 0.19758928571428575,
+    "upper95": 0.4822023809523808,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.42000000000000004,
+    "lower95": 0.26328571428571435,
+    "upper95": 0.5800119047619047,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.5,
+    "lower95": 0.3333333333333333,
+    "upper95": 0.6666666666666666,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.5916666666666667,
+    "lower95": 0.44583333333333336,
+    "upper95": 0.7458333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.6523809523809523,
+    "lower95": 0.5070833333333333,
+    "upper95": 0.8083333333333332,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.6966666666666667,
+    "lower95": 0.5471428571428572,
+    "upper95": 0.8476309523809524,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.7333333333333333,
+    "lower95": 0.5666666666666667,
+    "upper95": 0.9,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.42916666666666664,
+    "lower95": 0.29583333333333334,
+    "upper95": 0.5791666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.5392857142857144,
+    "lower95": 0.39761904761904765,
+    "upper95": 0.6892857142857143,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.6557142857142857,
+    "lower95": 0.5080952380952382,
+    "upper95": 0.8019047619047619,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.7666666666666667,
+    "lower95": 0.6333333333333333,
+    "upper95": 0.9,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.2791666666666667,
+    "lower95": 0.1625,
+    "upper95": 0.4041666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.380952380952381,
+    "lower95": 0.23565476190476187,
+    "upper95": 0.5285714285714286,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.4761904761904762,
+    "lower95": 0.3114047619047619,
+    "upper95": 0.6395357142857144,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.5666666666666667,
+    "lower95": 0.36666666666666664,
+    "upper95": 0.7333333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.6,
+    "lower95": 0.47072916666666664,
+    "upper95": 0.7375,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.7142857142857143,
+    "lower95": 0.5785714285714286,
+    "upper95": 0.8452678571428571,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.7852380952380951,
+    "lower95": 0.6489999999999999,
+    "upper95": 0.9133333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.8333333333333334,
+    "lower95": 0.7,
+    "upper95": 0.9666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.43333333333333335,
+    "lower95": 0.29572916666666665,
+    "upper95": 0.575,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.5369047619047619,
+    "lower95": 0.37732142857142853,
+    "upper95": 0.6797619047619048,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.6257142857142858,
+    "lower95": 0.45952380952380956,
+    "upper95": 0.7690833333333332,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.7,
+    "lower95": 0.5333333333333333,
+    "upper95": 0.8333333333333334,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "aime2024",
+    "k": 1,
+    "estimate": 0.3375,
+    "lower95": 0.2125,
+    "upper95": 0.4625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "aime2024",
+    "k": 2,
+    "estimate": 0.45238095238095233,
+    "lower95": 0.30238095238095236,
+    "upper95": 0.5976488095238095,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "aime2024",
+    "k": 4,
+    "estimate": 0.5442857142857143,
+    "lower95": 0.37284523809523806,
+    "upper95": 0.7086309523809523,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "aime2024",
+    "k": 8,
+    "estimate": 0.6,
+    "lower95": 0.43333333333333335,
+    "upper95": 0.7666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.5041666666666667,
+    "lower95": 0.3541666666666667,
+    "upper95": 0.6541666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.5797619047619047,
+    "lower95": 0.4226190476190476,
+    "upper95": 0.7393154761904761,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.6300000000000001,
+    "lower95": 0.4661428571428572,
+    "upper95": 0.7828571428571429,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.6666666666666666,
+    "lower95": 0.5,
+    "upper95": 0.8333333333333334,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.32083333333333336,
+    "lower95": 0.1875,
+    "upper95": 0.4583333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.3988095238095238,
+    "lower95": 0.25473214285714285,
+    "upper95": 0.5476785714285715,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.47761904761904767,
+    "lower95": 0.3156785714285714,
+    "upper95": 0.6395714285714287,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.5666666666666667,
+    "lower95": 0.4,
+    "upper95": 0.7333333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.19166666666666668,
+    "lower95": 0.08333333333333333,
+    "upper95": 0.3251041666666666,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.2392857142857143,
+    "lower95": 0.1142857142857143,
+    "upper95": 0.3964583333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.27619047619047615,
+    "lower95": 0.14982142857142858,
+    "upper95": 0.4357142857142857,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.3333333333333333,
+    "lower95": 0.2,
+    "upper95": 0.5008333333333326,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.5083333333333333,
+    "lower95": 0.3625,
+    "upper95": 0.6583333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.5928571428571429,
+    "lower95": 0.4392559523809524,
+    "upper95": 0.7369345238095238,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.660952380952381,
+    "lower95": 0.5090357142857144,
+    "upper95": 0.8071547619047618,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.7333333333333333,
+    "lower95": 0.5666666666666667,
+    "upper95": 0.8666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.32916666666666666,
+    "lower95": 0.20416666666666666,
+    "upper95": 0.475,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.425,
+    "lower95": 0.2773511904761905,
+    "upper95": 0.5845833333333332,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.5071428571428571,
+    "lower95": 0.34523809523809523,
+    "upper95": 0.6667857142857141,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.5666666666666667,
+    "lower95": 0.4,
+    "upper95": 0.7333333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.225,
+    "lower95": 0.12072916666666668,
+    "upper95": 0.3458333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.29880952380952386,
+    "lower95": 0.16779761904761903,
+    "upper95": 0.44288690476190473,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.3661904761904762,
+    "lower95": 0.21904761904761905,
+    "upper95": 0.5257261904761904,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.43333333333333335,
+    "lower95": 0.26666666666666666,
+    "upper95": 0.6,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.44166666666666665,
+    "lower95": 0.2873958333333333,
+    "upper95": 0.5791666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.5380952380952381,
+    "lower95": 0.3749702380952381,
+    "upper95": 0.6940773809523809,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.5995238095238095,
+    "lower95": 0.4333214285714286,
+    "upper95": 0.7681190476190477,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.6333333333333333,
+    "lower95": 0.4666666666666667,
+    "upper95": 0.8,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.3416666666666667,
+    "lower95": 0.21656250000000002,
+    "upper95": 0.4708333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.42857142857142855,
+    "lower95": 0.2833333333333333,
+    "upper95": 0.5821428571428572,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.5085714285714286,
+    "lower95": 0.34997619047619044,
+    "upper95": 0.674297619047619,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.5666666666666667,
+    "lower95": 0.4,
+    "upper95": 0.7333333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.24583333333333332,
+    "lower95": 0.12916666666666668,
+    "upper95": 0.38343749999999993,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.31785714285714284,
+    "lower95": 0.18092261904761905,
+    "upper95": 0.47619047619047616,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.38047619047619047,
+    "lower95": 0.2309404761904762,
+    "upper95": 0.5335595238095237,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.4666666666666667,
+    "lower95": 0.2991666666666667,
+    "upper95": 0.6333333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.4875,
+    "lower95": 0.3333333333333333,
+    "upper95": 0.6333333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.5845238095238094,
+    "lower95": 0.42258928571428567,
+    "upper95": 0.7298214285714285,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.6728571428571428,
+    "lower95": 0.5037857142857143,
+    "upper95": 0.8166904761904762,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.7333333333333333,
+    "lower95": 0.5666666666666667,
+    "upper95": 0.8666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.32083333333333336,
+    "lower95": 0.19166666666666668,
+    "upper95": 0.475,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.3976190476190476,
+    "lower95": 0.2535714285714286,
+    "upper95": 0.5619345238095237,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.4776190476190477,
+    "lower95": 0.3085357142857143,
+    "upper95": 0.643345238095238,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.5333333333333333,
+    "lower95": 0.36666666666666664,
+    "upper95": 0.7,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.2375,
+    "lower95": 0.12906250000000002,
+    "upper95": 0.3541666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.33095238095238094,
+    "lower95": 0.19285714285714287,
+    "upper95": 0.47857142857142854,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.4114285714285714,
+    "lower95": 0.2523809523809524,
+    "upper95": 0.5643333333333334,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.5,
+    "lower95": 0.3333333333333333,
+    "upper95": 0.6666666666666666,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.44583333333333336,
+    "lower95": 0.2873958333333333,
+    "upper95": 0.6001041666666665,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.5107142857142857,
+    "lower95": 0.3416071428571429,
+    "upper95": 0.669077380952381,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.5428571428571428,
+    "lower95": 0.3689880952380952,
+    "upper95": 0.7023809523809523,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.5666666666666667,
+    "lower95": 0.4,
+    "upper95": 0.7333333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.3458333333333333,
+    "lower95": 0.2125,
+    "upper95": 0.49166666666666664,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.4321428571428571,
+    "lower95": 0.2820535714285714,
+    "upper95": 0.5809821428571429,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.5233333333333333,
+    "lower95": 0.35904761904761906,
+    "upper95": 0.6857619047619046,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.6,
+    "lower95": 0.43333333333333335,
+    "upper95": 0.7666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.5125,
+    "lower95": 0.35833333333333334,
+    "upper95": 0.6584374999999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.5845238095238096,
+    "lower95": 0.42375000000000007,
+    "upper95": 0.7416964285714286,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.6328571428571429,
+    "lower95": 0.45951190476190473,
+    "upper95": 0.7886071428571428,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.6666666666666666,
+    "lower95": 0.5,
+    "upper95": 0.8333333333333334,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.31666666666666665,
+    "lower95": 0.17916666666666667,
+    "upper95": 0.4583333333333333,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.4047619047619047,
+    "lower95": 0.25116071428571424,
+    "upper95": 0.5583630952380952,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.49904761904761913,
+    "lower95": 0.33272619047619045,
+    "upper95": 0.6562023809523809,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.6,
+    "lower95": 0.43333333333333335,
+    "upper95": 0.7666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.24166666666666667,
+    "lower95": 0.12489583333333334,
+    "upper95": 0.37083333333333335,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.3142857142857143,
+    "lower95": 0.18687500000000004,
+    "upper95": 0.4595535714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.4023809523809524,
+    "lower95": 0.2642261904761905,
+    "upper95": 0.5595238095238095,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.5,
+    "lower95": 0.3333333333333333,
+    "upper95": 0.6666666666666666,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.4666666666666667,
+    "lower95": 0.3123958333333333,
+    "upper95": 0.6126041666666666,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.5488095238095239,
+    "lower95": 0.38687499999999997,
+    "upper95": 0.7071428571428571,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.6038095238095237,
+    "lower95": 0.42571428571428577,
+    "upper95": 0.7683214285714284,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.6333333333333333,
+    "lower95": 0.4666666666666667,
+    "upper95": 0.8,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.3416666666666667,
+    "lower95": 0.21656250000000002,
+    "upper95": 0.4834374999999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.42857142857142855,
+    "lower95": 0.28684523809523815,
+    "upper95": 0.5809821428571428,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.5228571428571429,
+    "lower95": 0.36094047619047614,
+    "upper95": 0.6866785714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.6,
+    "lower95": 0.4,
+    "upper95": 0.7666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.2375,
+    "lower95": 0.12916666666666668,
+    "upper95": 0.35010416666666655,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.325,
+    "lower95": 0.1963690476190476,
+    "upper95": 0.46547619047619043,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.41666666666666674,
+    "lower95": 0.26904761904761904,
+    "upper95": 0.5714880952380953,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.5333333333333333,
+    "lower95": 0.36666666666666664,
+    "upper95": 0.7,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.4791666666666667,
+    "lower95": 0.3333333333333333,
+    "upper95": 0.6251041666666666,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.5785714285714286,
+    "lower95": 0.4202083333333333,
+    "upper95": 0.7274404761904762,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.6638095238095237,
+    "lower95": 0.5023571428571427,
+    "upper95": 0.8109761904761905,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.7333333333333333,
+    "lower95": 0.5666666666666667,
+    "upper95": 0.8666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.3625,
+    "lower95": 0.225,
+    "upper95": 0.5125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.45,
+    "lower95": 0.30476190476190473,
+    "upper95": 0.6047916666666666,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.5304761904761905,
+    "lower95": 0.369047619047619,
+    "upper95": 0.698595238095238,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.6,
+    "lower95": 0.43333333333333335,
+    "upper95": 0.7666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "aime2025",
+    "k": 1,
+    "estimate": 0.24166666666666667,
+    "lower95": 0.11666666666666667,
+    "upper95": 0.375,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "aime2025",
+    "k": 2,
+    "estimate": 0.3059523809523809,
+    "lower95": 0.15833333333333333,
+    "upper95": 0.4666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "aime2025",
+    "k": 4,
+    "estimate": 0.34904761904761905,
+    "lower95": 0.1981904761904762,
+    "upper95": 0.5157261904761904,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "aime2025",
+    "k": 8,
+    "estimate": 0.4,
+    "lower95": 0.23250000000000004,
+    "upper95": 0.5666666666666667,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.65625,
+    "lower95": 0.62974375,
+    "upper95": 0.680753125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.7118214285714286,
+    "lower95": 0.6865294642857143,
+    "upper95": 0.7367187500000001,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.7539714285714286,
+    "lower95": 0.7283817857142856,
+    "upper95": 0.7784899999999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.788,
+    "lower95": 0.763,
+    "upper95": 0.813,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.38325,
+    "lower95": 0.361246875,
+    "upper95": 0.40525,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.5037142857142857,
+    "lower95": 0.47849910714285715,
+    "upper95": 0.5295053571428571,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.6072857142857143,
+    "lower95": 0.5795389285714286,
+    "upper95": 0.6356592857142856,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.69,
+    "lower95": 0.66,
+    "upper95": 0.7190249999999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.357375,
+    "lower95": 0.333871875,
+    "upper95": 0.38125312499999997,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.46267857142857144,
+    "lower95": 0.43746250000000003,
+    "upper95": 0.48960714285714285,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.5615,
+    "lower95": 0.5336346428571428,
+    "upper95": 0.5888996428571428,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.646,
+    "lower95": 0.614,
+    "upper95": 0.675,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.6975,
+    "lower95": 0.67024375,
+    "upper95": 0.72363125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.7378928571428571,
+    "lower95": 0.7105696428571427,
+    "upper95": 0.7632526785714285,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.7662571428571429,
+    "lower95": 0.7394703571428571,
+    "upper95": 0.7906928571428572,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.79,
+    "lower95": 0.764,
+    "upper95": 0.814,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.3955,
+    "lower95": 0.3728625,
+    "upper95": 0.417875,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.5098928571428571,
+    "lower95": 0.48585267857142855,
+    "upper95": 0.5351866071428572,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.6106428571428572,
+    "lower95": 0.5842710714285714,
+    "upper95": 0.6379914285714285,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.697,
+    "lower95": 0.667,
+    "upper95": 0.724,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.370625,
+    "lower95": 0.348625,
+    "upper95": 0.39225937499999997,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.47375,
+    "lower95": 0.44878392857142857,
+    "upper95": 0.4974044642857143,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.5708,
+    "lower95": 0.5448210714285715,
+    "upper95": 0.596914642857143,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.657,
+    "lower95": 0.627,
+    "upper95": 0.685025,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.679,
+    "lower95": 0.65299375,
+    "upper95": 0.7046281249999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.7284285714285714,
+    "lower95": 0.7028553571428572,
+    "upper95": 0.7530107142857143,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.7632000000000001,
+    "lower95": 0.7379946428571429,
+    "upper95": 0.7876578571428571,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.79,
+    "lower95": 0.765,
+    "upper95": 0.815,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.383625,
+    "lower95": 0.36049375,
+    "upper95": 0.40825625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.49696428571428575,
+    "lower95": 0.47290535714285714,
+    "upper95": 0.52439375,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.597057142857143,
+    "lower95": 0.5710978571428572,
+    "upper95": 0.6248510714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.686,
+    "lower95": 0.658,
+    "upper95": 0.713,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.41025,
+    "lower95": 0.38437187500000003,
+    "upper95": 0.435625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.51175,
+    "lower95": 0.4846348214285714,
+    "upper95": 0.5388330357142856,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.6071571428571428,
+    "lower95": 0.5804057142857142,
+    "upper95": 0.6353825,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.689,
+    "lower95": 0.66,
+    "upper95": 0.7180249999999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.672875,
+    "lower95": 0.6472375,
+    "upper95": 0.6983874999999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.72375,
+    "lower95": 0.6976419642857142,
+    "upper95": 0.7489303571428572,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.7595428571428572,
+    "lower95": 0.7339889285714286,
+    "upper95": 0.7839589285714286,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.785,
+    "lower95": 0.756,
+    "upper95": 0.809,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.37075,
+    "lower95": 0.348121875,
+    "upper95": 0.39313125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.48703571428571435,
+    "lower95": 0.46160625000000005,
+    "upper95": 0.5130749999999998,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.5895571428571429,
+    "lower95": 0.5629103571428571,
+    "upper95": 0.6166057142857143,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.677,
+    "lower95": 0.648,
+    "upper95": 0.706,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.362,
+    "lower95": 0.341371875,
+    "upper95": 0.387253125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.46821428571428575,
+    "lower95": 0.4452455357142857,
+    "upper95": 0.49621517857142855,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.5682714285714285,
+    "lower95": 0.5442775,
+    "upper95": 0.5968171428571429,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.653,
+    "lower95": 0.625,
+    "upper95": 0.684,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.6695,
+    "lower95": 0.6417437500000001,
+    "upper95": 0.69725625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.7212142857142857,
+    "lower95": 0.6953901785714286,
+    "upper95": 0.7481446428571428,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.7583428571428572,
+    "lower95": 0.7330700000000001,
+    "upper95": 0.7844007142857143,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.785,
+    "lower95": 0.759,
+    "upper95": 0.809,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.349125,
+    "lower95": 0.326125,
+    "upper95": 0.37075625,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.46432142857142855,
+    "lower95": 0.43823839285714283,
+    "upper95": 0.48917857142857146,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.5671999999999999,
+    "lower95": 0.5402053571428571,
+    "upper95": 0.5937485714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.656,
+    "lower95": 0.627,
+    "upper95": 0.684,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.6715,
+    "lower95": 0.6467437500000001,
+    "upper95": 0.696253125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.7240714285714286,
+    "lower95": 0.6991776785714285,
+    "upper95": 0.7482526785714285,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.7621142857142857,
+    "lower95": 0.7370560714285715,
+    "upper95": 0.7846717857142858,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.79,
+    "lower95": 0.766,
+    "upper95": 0.813,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.393875,
+    "lower95": 0.370871875,
+    "upper95": 0.418128125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.5079285714285714,
+    "lower95": 0.4807133928571429,
+    "upper95": 0.5334035714285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.6077714285714286,
+    "lower95": 0.5789996428571428,
+    "upper95": 0.63566,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.692,
+    "lower95": 0.661975,
+    "upper95": 0.721,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.379125,
+    "lower95": 0.356,
+    "upper95": 0.40213125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.4841071428571429,
+    "lower95": 0.45878482142857147,
+    "upper95": 0.5078964285714286,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.584,
+    "lower95": 0.5574978571428572,
+    "upper95": 0.6100464285714287,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.677,
+    "lower95": 0.648,
+    "upper95": 0.705,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.676875,
+    "lower95": 0.652375,
+    "upper95": 0.70438125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.7268214285714285,
+    "lower95": 0.7031071428571429,
+    "upper95": 0.7529669642857142,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.7660428571428572,
+    "lower95": 0.7429792857142857,
+    "upper95": 0.7914742857142857,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.795,
+    "lower95": 0.771,
+    "upper95": 0.82,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.37875,
+    "lower95": 0.3555,
+    "upper95": 0.400753125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.49385714285714283,
+    "lower95": 0.46809464285714286,
+    "upper95": 0.5178223214285714,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.5966571428571429,
+    "lower95": 0.5693546428571429,
+    "upper95": 0.6228003571428571,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.679,
+    "lower95": 0.651,
+    "upper95": 0.706,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.36925,
+    "lower95": 0.347365625,
+    "upper95": 0.39237812499999997,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.47717857142857145,
+    "lower95": 0.4537428571428571,
+    "upper95": 0.502325,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.5793285714285714,
+    "lower95": 0.5539403571428572,
+    "upper95": 0.6059310714285716,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.671,
+    "lower95": 0.643,
+    "upper95": 0.6990249999999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.683375,
+    "lower95": 0.657375,
+    "upper95": 0.708253125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.7327857142857143,
+    "lower95": 0.7076044642857143,
+    "upper95": 0.7570357142857143,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.7700857142857143,
+    "lower95": 0.7466339285714286,
+    "upper95": 0.7942632142857143,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.798,
+    "lower95": 0.774,
+    "upper95": 0.8220249999999999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.3795,
+    "lower95": 0.35748749999999996,
+    "upper95": 0.401378125,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.49560714285714286,
+    "lower95": 0.4714633928571429,
+    "upper95": 0.5203223214285716,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.5949714285714285,
+    "lower95": 0.5689517857142857,
+    "upper95": 0.6219721428571428,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.677,
+    "lower95": 0.648,
+    "upper95": 0.705,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "hitab",
+    "k": 1,
+    "estimate": 0.4105,
+    "lower95": 0.387115625,
+    "upper95": 0.433375,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "hitab",
+    "k": 2,
+    "estimate": 0.5119285714285714,
+    "lower95": 0.48782053571428574,
+    "upper95": 0.535075,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "hitab",
+    "k": 4,
+    "estimate": 0.6058714285714286,
+    "lower95": 0.5804285714285715,
+    "upper95": 0.6319003571428573,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "hitab",
+    "k": 8,
+    "estimate": 0.685,
+    "lower95": 0.659975,
+    "upper95": 0.713,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.8220887245841035,
+    "lower95": 0.7941312384473198,
+    "upper95": 0.85006353974122,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.8687615526802218,
+    "lower95": 0.8418240031687351,
+    "upper95": 0.8939249405862161,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8913916028518616,
+    "lower95": 0.866358595194085,
+    "upper95": 0.9150059413783999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--base",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.9057301293900185,
+    "lower95": 0.8816543438077633,
+    "upper95": 0.9297597042513863,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.6381700554528651,
+    "lower95": 0.6065157116451017,
+    "upper95": 0.6700727818853974,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.736730921573805,
+    "lower95": 0.7045814628993927,
+    "upper95": 0.7671095194085028,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8035648270398732,
+    "lower95": 0.7748316609453392,
+    "upper95": 0.8329357010826512,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--base",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8410351201478743,
+    "lower95": 0.8132624768946395,
+    "upper95": 0.8706561922365988,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.783271719038817,
+    "lower95": 0.7543900184842883,
+    "upper95": 0.8114660351201478,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.8331792975970426,
+    "lower95": 0.805715275944019,
+    "upper95": 0.8605178901505149,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8673092157380511,
+    "lower95": 0.8417111169791391,
+    "upper95": 0.8936367837338264,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--base",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8946395563770795,
+    "lower95": 0.8687615526802218,
+    "upper95": 0.9205175600739371,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.8135397412199631,
+    "lower95": 0.7860385859519409,
+    "upper95": 0.8417340573012939,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.8582651175072616,
+    "lower95": 0.831989371534196,
+    "upper95": 0.8853330472669659,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8832057037232639,
+    "lower95": 0.8574511486664905,
+    "upper95": 0.9093226828624241,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--mean",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8983364140480592,
+    "lower95": 0.8724584103512015,
+    "upper95": 0.9224121996303142,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.6490295748613678,
+    "lower95": 0.6155152495378928,
+    "upper95": 0.6797654805914972,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.7391074729337207,
+    "lower95": 0.7048389226300502,
+    "upper95": 0.7690784261948772,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.7976498547663058,
+    "lower95": 0.7649273831528914,
+    "upper95": 0.8268702138896223,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--mean",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8410351201478743,
+    "lower95": 0.8077634011090573,
+    "upper95": 0.8706099815157117,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.7758780036968577,
+    "lower95": 0.7469905268022181,
+    "upper95": 0.8040723197781885,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.8302746237127013,
+    "lower95": 0.8017477554792711,
+    "upper95": 0.8571445075257459,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8648798521256932,
+    "lower95": 0.8378399788750991,
+    "upper95": 0.8901782413519936,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--mean",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8853974121996303,
+    "lower95": 0.8594731977818854,
+    "upper95": 0.911275415896488,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.8079944547134935,
+    "lower95": 0.7795690850277265,
+    "upper95": 0.8355013863216266,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.8581330868761553,
+    "lower95": 0.8311988381304463,
+    "upper95": 0.884080406654344,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8859519408502773,
+    "lower95": 0.8595973065751255,
+    "upper95": 0.9119897016107738,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--individual_advantages",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.9020332717190388,
+    "lower95": 0.8761552680221811,
+    "upper95": 0.9279112754158965,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.6384011090573013,
+    "lower95": 0.6058225508317929,
+    "upper95": 0.6700554528650647,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.73765513599155,
+    "lower95": 0.7064926062846579,
+    "upper95": 0.7679561658304727,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8071032479535252,
+    "lower95": 0.7763104040137311,
+    "upper95": 0.8342573277000264,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--individual_advantages",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8558225508317929,
+    "lower95": 0.8262476894639557,
+    "upper95": 0.8835489833641405,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.780268022181146,
+    "lower95": 0.7504563308687615,
+    "upper95": 0.811702865064695,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.8323210984948508,
+    "lower95": 0.8037348164774227,
+    "upper95": 0.8616484024293637,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.864959070504357,
+    "lower95": 0.8376221283337736,
+    "upper95": 0.8921785054132558,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--individual_advantages",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8872458410351202,
+    "lower95": 0.8595194085027726,
+    "upper95": 0.9131238447319778,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.8130776340110906,
+    "lower95": 0.7837280499075786,
+    "upper95": 0.8398971811460259,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.862160021124901,
+    "lower95": 0.8343675732770003,
+    "upper95": 0.8881056905202007,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8877739635595459,
+    "lower95": 0.8614959070504357,
+    "upper95": 0.9127020068655929,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--final",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.9020332717190388,
+    "lower95": 0.8761552680221811,
+    "upper95": 0.9260628465804066,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.6247689463955638,
+    "lower95": 0.5945009242144177,
+    "upper95": 0.6561980129390018,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.7309215738051228,
+    "lower95": 0.7021372458410352,
+    "upper95": 0.7628762872986534,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8016899920781622,
+    "lower95": 0.7742527066279377,
+    "upper95": 0.8317698706099815,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--final",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8465804066543438,
+    "lower95": 0.8169593345656192,
+    "upper95": 0.8761552680221811,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.7830406654343808,
+    "lower95": 0.7518484288354899,
+    "upper95": 0.8137765711645102,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.8352917876947451,
+    "lower95": 0.8063110641668867,
+    "upper95": 0.8641487325059414,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8712173224188011,
+    "lower95": 0.8451775811988381,
+    "upper95": 0.8968074993398468,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--final",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8946395563770795,
+    "lower95": 0.8687615526802218,
+    "upper95": 0.9186691312384473,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.8061460258780037,
+    "lower95": 0.7781654343807763,
+    "upper95": 0.8343345656192237,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.8551623976762608,
+    "lower95": 0.8284261948772116,
+    "upper95": 0.8820388830208609,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8817797729073146,
+    "lower95": 0.8555043570108265,
+    "upper95": 0.9080294428307367,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--full_critic",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8964879852125693,
+    "lower95": 0.8706099815157117,
+    "upper95": 0.922365988909427,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.6289279112754159,
+    "lower95": 0.5956561922365989,
+    "upper95": 0.6617779574861368,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.7276868233430156,
+    "lower95": 0.6940190124108794,
+    "upper95": 0.761489965672036,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.7952468972801691,
+    "lower95": 0.7638407710588857,
+    "upper95": 0.8280525481911803,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--full_critic",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8354898336414048,
+    "lower95": 0.8059149722735675,
+    "upper95": 0.8687615526802218,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.8128465804066544,
+    "lower95": 0.7834912199630314,
+    "upper95": 0.8403419593345656,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.8595854238183259,
+    "lower95": 0.8311278716662265,
+    "upper95": 0.8866533535780301,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.883020860839715,
+    "lower95": 0.8549181410087141,
+    "upper95": 0.908692236598891,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--grpo",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8946395563770795,
+    "lower95": 0.866913123844732,
+    "upper95": 0.9205175600739371,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.6511090573012939,
+    "lower95": 0.6212915896487985,
+    "upper95": 0.6830175600739371,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.751584367573277,
+    "lower95": 0.7216035120147875,
+    "upper95": 0.7828162133614999,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8185635067335623,
+    "lower95": 0.7889582783205704,
+    "upper95": 0.847120411935569,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--grpo",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8595194085027726,
+    "lower95": 0.8299445471349353,
+    "upper95": 0.8872458410351202,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.7737985212569316,
+    "lower95": 0.7446799907578558,
+    "upper95": 0.8079944547134935,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.8291523633482968,
+    "lower95": 0.8028040005281224,
+    "upper95": 0.8600574333245313,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8683918669131239,
+    "lower95": 0.8430650911011355,
+    "upper95": 0.8958568787958806,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--grpo",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8964879852125693,
+    "lower95": 0.8724584103512015,
+    "upper95": 0.9242144177449169,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.8116913123844732,
+    "lower95": 0.7848890942698706,
+    "upper95": 0.8384993068391867,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.8625561130182203,
+    "lower95": 0.8370692500660154,
+    "upper95": 0.8888351597570637,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8862688143649325,
+    "lower95": 0.8618405069976235,
+    "upper95": 0.9121230525481913,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--rloo",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8983364140480592,
+    "lower95": 0.8743068391866913,
+    "upper95": 0.922365988909427,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.6476432532347505,
+    "lower95": 0.614827865064695,
+    "upper95": 0.6776802218114603,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.7468972801689991,
+    "lower95": 0.7138615658832849,
+    "upper95": 0.7779954449432268,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8106416688671773,
+    "lower95": 0.7787939001848428,
+    "upper95": 0.8406733562186428,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--rloo",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8539741219963032,
+    "lower95": 0.8243992606284658,
+    "upper95": 0.8835489833641405,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.774260628465804,
+    "lower95": 0.7451478743068392,
+    "upper95": 0.8031423290203327,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.8296804858727226,
+    "lower95": 0.8021405466068128,
+    "upper95": 0.8563572748877739,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8661209400580935,
+    "lower95": 0.8384195933456562,
+    "upper95": 0.8908945075257461,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--rloo",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.88909426987061,
+    "lower95": 0.8613678373382625,
+    "upper95": 0.9149722735674677,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.8137707948243993,
+    "lower95": 0.7867259704251387,
+    "upper95": 0.8440503696857671,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.8606416688671772,
+    "lower95": 0.833435106944811,
+    "upper95": 0.88790929495643,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8843939794032216,
+    "lower95": 0.857768022181146,
+    "upper95": 0.9107552152099286,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "qwen4b--poise",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8946395563770795,
+    "lower95": 0.8687153419593345,
+    "upper95": 0.9205175600739371,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.6478743068391867,
+    "lower95": 0.6182936691312385,
+    "upper95": 0.6809265249537892,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.7423422233958279,
+    "lower95": 0.712364668603116,
+    "upper95": 0.7726515051491946,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8075257459730657,
+    "lower95": 0.7765493794560339,
+    "upper95": 0.836523633482968,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "smollm3--poise",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8539741219963032,
+    "lower95": 0.8243992606284658,
+    "upper95": 0.8835489833641405,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "ifeval",
+    "k": 1,
+    "estimate": 0.7751848428835489,
+    "lower95": 0.7451363216266174,
+    "upper95": 0.8049907578558225,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "ifeval",
+    "k": 2,
+    "estimate": 0.8330472669659361,
+    "lower95": 0.8033354238183259,
+    "upper95": 0.8605096382360709,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "ifeval",
+    "k": 4,
+    "estimate": 0.8700026406126221,
+    "lower95": 0.8426168471085291,
+    "upper95": 0.896000132030631,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  },
+  {
+    "policy": "olmo3--poise",
+    "benchmark": "ifeval",
+    "k": 8,
+    "estimate": 0.8909426987060998,
+    "lower95": 0.8650646950092421,
+    "upper95": 0.9168207024029574,
+    "resampling": "problems; conditional on fixed trained checkpoint"
+  }
+]
