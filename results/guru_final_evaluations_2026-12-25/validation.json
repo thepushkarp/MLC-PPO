@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "complete_checkpoint_benchmark_pairs": 184,
+  "sampled_responses": 495328,
+  "sampled_question_checkpoint_pairs": 61916,
+  "greedy_question_checkpoint_pairs": 61916,
+  "sampled_aggregate_scores_recomputed_from_outcomes": true,
+  "greedy_exact_scores_recomputed_from_outcomes": true,
+  "greedy_and_sampled_checkpoint_steps_match": true,
+  "published_record_fields_exclude_prompts_golds_and_generated_text": true
+}

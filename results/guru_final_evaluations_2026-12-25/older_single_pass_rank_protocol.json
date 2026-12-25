@@ -1,0 +1,23 @@
+{
+  "benchmarks": [
+    "guru",
+    "math500",
+    "aime2024",
+    "aime2025",
+    "gpqa_diamond",
+    "zebra",
+    "hitab",
+    "ifeval"
+  ],
+  "protocol": "greedy only; historical final checkpoints",
+  "score": "mean verifier reward (accuracy for binary tasks, partial reward where supported)",
+  "ranking": "descending score; average ranks for ties after rounding scores to 12 decimals",
+  "aggregation": "equal benchmark weights; lower average rank is better",
+  "token_average": "pooled across all evaluated responses; output tokens only, including truncations",
+  "question_identity_and_score_checks": "passed for every model/method/benchmark",
+  "notes": [
+    "OLMo has seven competitors; Qwen and SmolLM3 have eight. Average ranks are not directly comparable across model families.",
+    "Not the current eight-sample evaluation.",
+    "Single training seed; ranks alone do not establish significance."
+  ]
+}

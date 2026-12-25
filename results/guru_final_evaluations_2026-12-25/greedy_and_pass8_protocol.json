@@ -1,0 +1,18 @@
+{
+  "created": "2026-12-24T21:26:55.854575-05:00",
+  "notes": [
+    "Each displayed pair is greedy exact accuracy / sampled pass@8, in percent.",
+    "Greedy is one response at temperature 0. Sampling uses eight responses at temperature 0.6, top-p 0.95; Qwen top-k 20, others unrestricted.",
+    "Completion caps: Qwen and SmolLM3 16,384 tokens; OLMo 32,768 tokens.",
+    "Greedy and sampled evaluations use the same starting models and retained final GURU-trained checkpoints, approximately 10M generated training tokens, one training seed.",
+    "GURU excludes science (193 questions). Other counts: MATH-500 500, AIME24 30, AIME25 30, GPQA 198, Zebra 200, HiTab 1000, IFEval 541.",
+    "Exact accuracy and pass@8 require reward exactly 1. Partial-credit mean reward is preserved separately; prior reward-rank tables use that score.",
+    "Pass@8 is success in at least one of eight sampled attempts; its inference budget is larger than greedy.",
+    "Ranks are within model family, equally weighted across eight benchmarks, with average tied ranks.",
+    "OLMo has no full-critic checkpoint. POISE denotes the matched local adaptation.",
+    "No statistical significance is implied by the displayed score or rank differences."
+  ],
+  "historical_sha256": "9e0ac20d1044d6398dbed1ca0aeaa94179f4c173c8c6fc73065897dc06f04c87",
+  "campaign_csv_sha256": "e9d41796cb50a2eaf303c8e7200fa2a69e08f3e8983ad12961542fc5c62a3016",
+  "complete_checkpoint_benchmark_pairs": 184
+}

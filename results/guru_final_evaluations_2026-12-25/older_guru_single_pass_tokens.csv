@@ -1,0 +1,13 @@
+model,method,protocol,responses,total_output_tokens,average_output_tokens,exact_correct,average_output_tokens_correct_responses,source
+allenai/Olmo-3-7B-Instruct-DPO,base,greedy,193,789858,4092.5284974093265,45,1904.5777777777778,runs/olmo3_7b/evaluation_greedy/base/step-0/results.jsonl
+allenai/Olmo-3-7B-Instruct-DPO,individual_advantages,greedy,193,804214,4166.911917098446,62,2555.7258064516127,runs/olmo3_7b/evaluation_greedy/individual_advantages/step-388/results.jsonl
+allenai/Olmo-3-7B-Instruct-DPO,mean,greedy,193,832830,4315.181347150259,54,1852.3333333333333,runs/olmo3_7b/evaluation_greedy/mean/step-339/results.jsonl
+allenai/Olmo-3-7B-Instruct-DPO,base,recommended,193,625534,3241.1088082901556,41,1608.5121951219512,runs/olmo3_7b/evaluation/base/step-0/results.jsonl
+allenai/Olmo-3-7B-Instruct-DPO,individual_advantages,recommended,193,702141,3638.036269430052,67,2755.865671641791,runs/olmo3_7b/evaluation/individual_advantages/step-388/results.jsonl
+allenai/Olmo-3-7B-Instruct-DPO,mean,recommended,193,667901,3460.626943005181,74,2866.2567567567567,runs/olmo3_7b/evaluation/mean/step-339/results.jsonl
+Qwen/Qwen3-4B,base,greedy,193,1363434,7064.424870466321,114,4951.736842105263,runs/guru_4b/evaluation/base/results.jsonl
+Qwen/Qwen3-4B,individual_advantages,greedy,193,1267417,6566.927461139896,134,4821.679104477612,runs/guru_4b/evaluation/individual_advantages/step-211/results.jsonl
+Qwen/Qwen3-4B,mean,greedy,193,1129592,5852.808290155441,141,4755.078014184397,runs/guru_4b/evaluation/mean/step-220/results.jsonl
+HuggingFaceTB/SmolLM3-3B,base,greedy,193,2024337,10488.79274611399,53,3776.6603773584907,runs/smollm3/evaluation/base/step-0/results.jsonl
+HuggingFaceTB/SmolLM3-3B,individual_advantages,greedy,193,1790393,9276.647668393782,69,3570.463768115942,runs/smollm3/evaluation/individual_advantages/step-185/results.jsonl
+HuggingFaceTB/SmolLM3-3B,mean,greedy,193,1947706,10091.740932642488,61,4097.393442622951,runs/smollm3/evaluation/mean/step-184/results.jsonl
