@@ -2,9 +2,11 @@
 
 An experimental RLVR codebase for testing whether lightweight value heads attached to a language model's transformer layers can replace a separate full-transformer PPO critic. The project compares all-layer MLC-PPO with a final-layer head, a separate full critic, GRPO, and a simple leave-one-out batch baseline.
 
-**Status: research prototype; results updated December 15, 2026.** Collected experiments cover GURU across five model families, DAPO-Math-17K, DeepMath, IF-RLVR, DeepScaleR and POLARIS. MLC improves several GURU settings, but results are mixed across models and datasets. Most comparisons use one training seed.
+**Status: research prototype; results updated December 25, 2026.** The complete greedy and eight-sample evaluation of GURU-trained Qwen3-4B, SmolLM3-3B and OLMo3-7B checkpoints is available: 184 checkpoint–benchmark comparisons and 495,328 sampled responses. Historical experiments also cover two other model families, DAPO-Math-17K, DeepMath, IF-RLVR, DeepScaleR and POLARIS. Results are mixed across models, datasets and decoding protocols. Most comparisons use one training seed.
 
-**[Current results report](docs/RESULTS_CURRENT.md) · [Complete results workbook](results/consolidated_2026-12-15/all_results.xlsx) · [All evaluation tables](results/consolidated_2026-12-15/TABLES.md) · [CSV and source evidence](results/consolidated_2026-12-15/README.md)**
+**[Final greedy + pass@8 tables](results/guru_final_evaluations_2026-12-25/greedy_and_pass8_full_results.md) · [Final workbook](results/guru_final_evaluations_2026-12-25/greedy_and_pass8_full_results.xlsx) · [Average ranks](results/guru_final_evaluations_2026-12-25/AVERAGE_RANKS.md) · [Protocol and score-level evidence](results/guru_final_evaluations_2026-12-25/README.md)**
+
+[Current results report](docs/RESULTS_CURRENT.md) · [Historical cross-dataset workbook](results/consolidated_2026-12-15/all_results.xlsx) · [Earlier evaluation tables](results/consolidated_2026-12-15/TABLES.md)
 
 The [frozen GURU pass@8 replication kit](replication/guru_passk/README.md) provides a Modal/B200 launcher for the current Qwen3-4B, SmolLM3-3B and OLMo3-7B evaluation matrix. Twenty inference adapters and exact benchmark inputs are available in a private Hugging Face bundle for authorized collaborators; the [release record](replication/guru_passk/release_info.json) pins its commit and confirms remote checkpoint hash verification. No private benchmark questions or model weights are committed here.
 
