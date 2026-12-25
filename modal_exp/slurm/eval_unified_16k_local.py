@@ -19,11 +19,17 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from modal_exp.common import QWEN3_4B_REV, detect_repetition_loop
+from modal_exp.common import detect_repetition_loop
+from modal_exp.slurm.models import (
+    MODEL_SPECS,
+    get_model_spec,
+    load_model_tokenizer,
+    render_thinking_prompt,
+    resolve_stop_token_ids,
+)
 from modal_exp.slurm.paths import (
     DATA_ROOT,
     EVALS_DIR,
-    MODELS_DIR,
     U16K_DATA_DIR,
     atomic_write_json,
 )
@@ -38,8 +44,6 @@ from modal_exp.slurm.verifiers import (
 UNIFIED_MAX_TOKENS = 16384
 UNIFIED_TEMP = 0.6
 UNIFIED_TOP_P = 0.95
-UNIFIED_TOP_K = 20
-QWEN3_EOS_ID = 151645
 
 BENCHMARK_SPECS: dict[str, dict[str, Any]] = {
     "aime_24": {"n_samples": 16, "num_shards": 1, "kind": "math"},
@@ -56,14 +60,16 @@ def generate_benchmarks(
     method: str,
     adapter_rel_path: str | None,
     bench_shards: list[tuple[str, int, int]],
+    model_key: str = "qwen3_4b",
 ) -> str:
     """Generate one or more (benchmark, shard_idx, num_shards) in a single warm vLLM instance."""
     import torch
     import vllm
     from peft import PeftModel
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoModelForCausalLM
     from vllm import LLM, SamplingParams
 
+    spec = get_model_spec(model_key)
     pending: list[tuple[str, int, int, Path]] = []
     for bname, si, ns in bench_shards:
         out_file = EVALS_DIR / "unified_16k" / method / bname / f"shard_{si}_of_{ns}.jsonl"
@@ -75,8 +81,10 @@ def generate_benchmarks(
     if not pending:
         return vllm.__version__
 
-    model_dir = MODELS_DIR / f"qwen3_4b_{QWEN3_4B_REV[:12]}"
-    tokenizer = AutoTokenizer.from_pretrained(str(model_dir), trust_remote_code=True)
+    model_dir = spec.local_dir
+    assert (model_dir / "config.json").is_file(), f"Missing model snapshot {model_dir}; run prep_all.py --models {spec.key}"
+    tokenizer = load_model_tokenizer(spec)
+    stop_ids = resolve_stop_token_ids(spec, tokenizer)
 
     merged_dir: Path | None = None
     serve_model_path = str(model_dir)
@@ -106,12 +114,12 @@ def generate_benchmarks(
             max_model_len=20544,
             enable_prefix_caching=True,
             gpu_memory_utilization=0.90,
-            max_num_seqs=256,
+            max_num_seqs=spec.eval_max_num_seqs,
             disable_log_stats=True,
         )
         for bname, si, ns, out_file in pending:
-            spec = BENCHMARK_SPECS[bname]
-            n_samples = spec["n_samples"]
+            b_spec = BENCHMARK_SPECS[bname]
+            n_samples = b_spec["n_samples"]
             t0 = time.monotonic()
             data_file = U16K_DATA_DIR / f"{bname}.jsonl"
             all_rows = [json.loads(l) for l in data_file.read_text().splitlines() if l.strip()]
@@ -119,24 +127,25 @@ def generate_benchmarks(
 
             prompt_ids_list: list[list[int]] = []
             for r in shard_rows:
-                p_txt = tokenizer.apply_chat_template(
-                    r["messages"], tokenize=False, add_generation_prompt=True, enable_thinking=True
-                )
+                p_txt = render_thinking_prompt(tokenizer, r["messages"])
                 prompt_ids_list.append(tokenizer.encode(p_txt, add_special_tokens=False)[:4096])
 
             print(
-                f"[u16k-gen {method}/{bname} s{si}/{ns}] prompts={len(shard_rows)} x n={n_samples} ({len(shard_rows)*n_samples} seqs)",
+                f"[u16k-gen {method}/{bname} s{si}/{ns}] ({spec.key}, top_k={spec.eval_top_k}) "
+                f"prompts={len(shard_rows)} x n={n_samples} ({len(shard_rows)*n_samples} seqs)",
                 flush=True,
             )
-            sp = SamplingParams(
-                n=n_samples,
-                temperature=UNIFIED_TEMP,
-                top_p=UNIFIED_TOP_P,
-                top_k=UNIFIED_TOP_K,
-                max_tokens=UNIFIED_MAX_TOKENS,
-                seed=42,
-                stop_token_ids=[QWEN3_EOS_ID],
-            )
+            sp_kwargs: dict[str, Any] = {
+                "n": n_samples,
+                "temperature": UNIFIED_TEMP,
+                "top_p": UNIFIED_TOP_P,
+                "max_tokens": UNIFIED_MAX_TOKENS,
+                "seed": 42,
+                "stop_token_ids": stop_ids,
+            }
+            if spec.eval_top_k > 0:
+                sp_kwargs["top_k"] = spec.eval_top_k
+            sp = SamplingParams(**sp_kwargs)
             outputs = llm.generate([{"prompt_token_ids": p} for p in prompt_ids_list], sampling_params=sp, use_tqdm=False)
 
             out_file.parent.mkdir(parents=True, exist_ok=True)
@@ -176,7 +185,14 @@ def generate_benchmarks(
     return vllm.__version__
 
 
-def score_benchmark(method: str, benchmark: str, max_workers: int = 12, vllm_version: str = "0.17.1") -> dict[str, Any]:
+def score_benchmark(
+    method: str,
+    benchmark: str,
+    max_workers: int = 12,
+    vllm_version: str = "0.17.1",
+    model_key: str = "qwen3_4b",
+) -> dict[str, Any]:
+    mspec = get_model_spec(model_key)
     spec = BENCHMARK_SPECS[benchmark]
     b_dir = EVALS_DIR / "unified_16k" / method / benchmark
     summ_file = b_dir / "summary.json"
@@ -320,10 +336,12 @@ def score_benchmark(method: str, benchmark: str, max_workers: int = 12, vllm_ver
         "domains": {d: round(100.0 * statistics.mean(vs), 2) for d, vs in sorted(domain_buckets.items())},
         "meta": {
             "git_sha": git_sha,
+            "model_key": mspec.key,
+            "model_id": f"{mspec.hf_repo}@{mspec.revision[:12]}",
             "vllm_version": vllm_version,
             "temperature": UNIFIED_TEMP,
             "top_p": UNIFIED_TOP_P,
-            "top_k": UNIFIED_TOP_K,
+            "top_k": mspec.eval_top_k,
             "max_tokens": UNIFIED_MAX_TOKENS,
             "benchmark_ids_sha256": manifest["hashes"].get(benchmark),
         },
@@ -342,6 +360,7 @@ def score_benchmark(method: str, benchmark: str, max_workers: int = 12, vllm_ver
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--mode", choices=["gen", "score", "all"], default="all")
+    p.add_argument("--model", default="qwen3_4b", choices=sorted(MODEL_SPECS.keys()))
     p.add_argument("--method", required=True)
     p.add_argument("--adapter-rel-path", default="")
     p.add_argument(
@@ -367,12 +386,12 @@ def main() -> None:
             else:
                 for si in range(ns):
                     bench_shards.append((b, si, ns))
-        vllm_ver = generate_benchmarks(args.method, args.adapter_rel_path or None, bench_shards)
+        vllm_ver = generate_benchmarks(args.method, args.adapter_rel_path or None, bench_shards, model_key=args.model)
 
     if args.mode in {"score", "all"}:
         results = {}
         for b in benches:
-            results[b] = score_benchmark(args.method, b, max_workers=args.verify_workers, vllm_version=vllm_ver)
+            results[b] = score_benchmark(args.method, b, max_workers=args.verify_workers, vllm_version=vllm_ver, model_key=args.model)
         print(f"\n=== U16K SUMMARY ({args.method}) ===", flush=True)
         for b, s in results.items():
             print(f"  {b:<16} avg@{s['n_samples']}={s['avg_at_k_exact']:6.2f}% | pass={s['pass_at_k']} | err={s['errors']}", flush=True)

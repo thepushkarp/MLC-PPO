@@ -17,18 +17,23 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from modal_exp.common import QWEN3_4B_MODEL, QWEN3_4B_REV, detect_repetition_loop
+from modal_exp.common import detect_repetition_loop
+from modal_exp.slurm.models import (
+    MODEL_SPECS,
+    build_vllm_speculative_config,
+    get_model_spec,
+    load_model_tokenizer,
+    render_thinking_prompt,
+    resolve_stop_token_ids,
+)
 from modal_exp.slurm.paths import (
     DAPO_DATA_DIR,
-    MODELS_DIR,
     POISE_OPT_DIR,
     RUNS_DIR,
     PreemptionMonitor,
     atomic_write_json,
 )
 from modal_exp.slurm.verifiers import score_dapo_math_items
-
-QWEN3_EOS_ID = 151645
 
 
 def format_thinking_math_messages(problem: str) -> list[dict[str, str]]:
@@ -320,7 +325,8 @@ def train_dapo(args: argparse.Namespace) -> int:
 
     from mlcppo import MultiLayerCritic
 
-    critic = args.critic
+    critic = "poise_l19" if args.critic == "poise" else args.critic
+    spec = get_model_spec(args.model)
     batch_size = args.batch_size
     mini_batch_size = args.mini_batch_size if args.mini_batch_size > 0 else batch_size
     valid_critics = {"mean_mcpo", "prompt_v0", "final_head", "l19_mlp", "l19_v0", "poise_l19", "batch_loo", "dr_grpo"}
@@ -332,9 +338,9 @@ def train_dapo(args: argparse.Namespace) -> int:
         assert batch_size % 2 == 0
 
     preempt = PreemptionMonitor()
-    model_dir = str(MODELS_DIR / f"qwen3_4b_{QWEN3_4B_REV[:12]}")
+    model_dir = str(spec.local_dir)
     train_path = DAPO_DATA_DIR / "train.jsonl"
-    assert (Path(model_dir) / "config.json").is_file(), f"Missing model snapshot {model_dir}"
+    assert (Path(model_dir) / "config.json").is_file(), f"Missing model snapshot {model_dir}; run prep_all.py --models {spec.key}"
     assert train_path.is_file(), f"Missing {train_path}"
 
     out_dir = RUNS_DIR / args.run_name
@@ -355,11 +361,9 @@ def train_dapo(args: argparse.Namespace) -> int:
     torch.cuda.manual_seed_all(args.seed)
 
     rows = [json.loads(line) for line in train_path.open("r", encoding="utf-8") if line.strip()]
-    tokenizer = AutoTokenizer.from_pretrained(model_dir, use_fast=True, trust_remote_code=True)
-    if tokenizer.pad_token_id is None:
-        tokenizer.pad_token = tokenizer.eos_token
+    tokenizer = load_model_tokenizer(spec)
     tokenizer.padding_side = "left"
-    stop_token_ids = [QWEN3_EOS_ID]
+    stop_token_ids = resolve_stop_token_ids(spec, tokenizer)
     think_end_ids = tokenizer.encode("</think>", add_special_tokens=False)
     think_end_id = think_end_ids[-1] if think_end_ids else None
 
@@ -395,7 +399,27 @@ def train_dapo(args: argparse.Namespace) -> int:
     cfg = getattr(model.config, "text_config", model.config)
     hidden_size = int(cfg.hidden_size)
     num_layers = int(cfg.num_hidden_layers)
-    assert num_layers == 36
+    assert num_layers == spec.num_layers, f"Expected {spec.num_layers} layers for {spec.key}, got {num_layers}"
+
+    poise_layer_0idx = spec.poise_layer_0idx
+    poise_hs_idx = spec.poise_hidden_state_idx
+    with torch.no_grad():
+        hook_out = {}
+        h = model.base_model.model.model.layers[poise_layer_0idx].register_forward_hook(
+            lambda _m, _inp, out: hook_out.__setitem__("mid", (out[0] if isinstance(out, tuple) else out).detach())
+        )
+        dummy = torch.tensor([[stop_token_ids[0], stop_token_ids[0]]], device=device)
+        with torch.autocast(device_type="cuda", dtype=torch.bfloat16, cache_enabled=False):
+            d_out = model(input_ids=dummy, output_hidden_states=True, use_cache=False)
+        h.remove()
+        mid_err = (d_out.hidden_states[poise_hs_idx].float() - hook_out["mid"].float()).abs().max().item()
+        assert mid_err < 1e-4, f"Middle-layer indexing mismatch for {spec.key}: {mid_err}"
+        print(
+            f"[unit-test {spec.key}] Verified hidden_states[{poise_hs_idx}] == model.layers[{poise_layer_0idx}] "
+            f"(max_err={mid_err:.2e}, stop_ids={stop_token_ids})",
+            flush=True,
+        )
+        del d_out, hook_out, dummy
 
     critic_net = None
     critic_layers: list[int] = []
@@ -407,10 +431,10 @@ def train_dapo(args: argparse.Namespace) -> int:
         critic_layers = [num_layers]
         critic_net = MultiLayerCritic(hidden_size, critic_layers, head_size=256, aggregation="mean").to(device=device, dtype=torch.float32)
     elif critic in {"l19_mlp", "l19_v0"}:
-        critic_layers = [20]
+        critic_layers = [poise_hs_idx]
         critic_net = MultiLayerCritic(hidden_size, critic_layers, head_size=256, aggregation="mean").to(device=device, dtype=torch.float32)
     elif critic == "poise_l19":
-        critic_layers = [20]
+        critic_layers = [poise_hs_idx]
         poise_bank = OnlineOfficialPOISEMath(bootstrap_steps=16, refit_every=1, min_fit_rows=16, seed=args.seed)
 
     policy_optimizer = torch.optim.AdamW(trainable, lr=args.learning_rate, weight_decay=0.0)
@@ -461,23 +485,25 @@ def train_dapo(args: argparse.Namespace) -> int:
         "enable_prefix_caching": True,
         "disable_log_stats": True,
     }
-    eagle_dir = MODELS_DIR / "qwen3_4b_eagle3"
-    if (eagle_dir / "config.json").is_file():
-        vllm_kwargs["speculative_config"] = {
-            "method": "eagle3",
-            "model": str(eagle_dir),
-            "num_speculative_tokens": 3,
-        }
+    spec_cfg = build_vllm_speculative_config(spec, args.spec_method)
+    if spec_cfg is not None:
+        vllm_kwargs["speculative_config"] = spec_cfg
 
     t_vllm = time.monotonic()
     llm = LLM(**vllm_kwargs)
-    print(f"[dapo-train {args.run_name}] Warm vLLM initialized on {torch.cuda.get_device_name(0)} in {time.monotonic()-t_vllm:.1f}s", flush=True)
+    print(f"[dapo-train {args.run_name}] Warm vLLM ({spec.key}, spec={spec_cfg}) initialized on {torch.cuda.get_device_name(0)} in {time.monotonic()-t_vllm:.1f}s", flush=True)
 
     atomic_write_json(
         out_dir / "run_config.json",
         {
             "run_name": args.run_name,
-            "model_id": f"{QWEN3_4B_MODEL}@{QWEN3_4B_REV[:12]}",
+            "model_key": spec.key,
+            "model_id": f"{spec.hf_repo}@{spec.revision[:12]}",
+            "hf_variant_name": spec.hf_variant_name,
+            "num_layers": num_layers,
+            "poise_layer_0idx": poise_layer_0idx,
+            "stop_token_ids": stop_token_ids,
+            "spec_config": spec_cfg,
             "thinking": True,
             "critic": critic,
             "token_budget": args.token_budget,
@@ -575,12 +601,7 @@ def train_dapo(args: argparse.Namespace) -> int:
 
             prompt_ids_list: list[list[int]] = []
             for r in batch_prompts:
-                p_txt = tokenizer.apply_chat_template(
-                    format_thinking_math_messages(r["problem"]),
-                    tokenize=False,
-                    add_generation_prompt=True,
-                    enable_thinking=True,
-                )
+                p_txt = render_thinking_prompt(tokenizer, format_thinking_math_messages(r["problem"]))
                 p_ids = tokenizer.encode(p_txt, add_special_tokens=False)
                 if len(p_ids) > args.max_prompt_length:
                     p_ids = p_ids[: args.max_prompt_length]
@@ -665,9 +686,9 @@ def train_dapo(args: argparse.Namespace) -> int:
                     comp_t = torch.tensor([c_ids], dtype=torch.long, device=device)
                     if poise_bank is not None:
                         old_lp, ent_t = sequence_log_probs(logits, comp_t, temperature=1.0, need_entropy=True)
-                        h19 = out.hidden_states[20][0]
-                        poise_p_vecs.append(pool_last_n(h19[: len(p_ids)], n=10))
-                        poise_r_vecs.append(pool_last_n(h19[len(p_ids) : len(p_ids) + len(c_ids)], n=10))
+                        h_mid = out.hidden_states[poise_hs_idx][0]
+                        poise_p_vecs.append(pool_last_n(h_mid[: len(p_ids)], n=10))
+                        poise_r_vecs.append(pool_last_n(h_mid[len(p_ids) : len(p_ids) + len(c_ids)], n=10))
                         out_e, reas_e, ans_e = split_entropy_by_think(ent_t[0], c_ids, think_end_id)
                         poise_scalars.append({
                             "output_mean_token_entropy": out_e,
@@ -924,7 +945,9 @@ def train_dapo(args: argparse.Namespace) -> int:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--run-name", required=True)
-    p.add_argument("--critic", required=True, choices=["mean_mcpo", "prompt_v0", "final_head", "l19_mlp", "l19_v0", "poise_l19", "batch_loo", "dr_grpo"])
+    p.add_argument("--model", default="qwen3_4b", choices=sorted(MODEL_SPECS.keys()))
+    p.add_argument("--critic", required=True, choices=["mean_mcpo", "prompt_v0", "final_head", "l19_mlp", "l19_v0", "poise_l19", "poise", "batch_loo", "dr_grpo"])
+    p.add_argument("--spec-method", default="auto", choices=["auto", "eagle3", "ngram", "none"])
     p.add_argument("--token-budget", type=int, default=10_000_000)
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--mini-batch-size", type=int, default=8)

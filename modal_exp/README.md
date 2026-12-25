@@ -76,7 +76,10 @@ hf upload thepushkarp/MLC-PPO-DAPO-GURU-checkpoints \
 
 ## Key Files
 
-- [`DAPO_HANDOFF.md`](./DAPO_HANDOFF.md) — Full execution runbook & quick-start agent prompt for Part A (GURU `dr_grpo` `16k` add-on) + Part B (`DAPO-Math-17K` 6-arm `16k` thinking-ON suite).
+- [`CROSS_MODEL_HANDOFF.md`](./CROSS_MODEL_HANDOFF.md) — Cross-model Slurm B200 runbook & quick-start prompt for `SmolLM3-3B` + `OLMo-3-7B` across `GURU` and `DAPO-Math-17K` (`16k`, thinking ON, Core 6 arms).
+- [`DAPO_RESULTS.md`](./DAPO_RESULTS.md) — Completed `Qwen3-4B` `16k` thinking-ON results across `GURU` (10 arms) and `DAPO-Math-17K` (6 arms + Base).
+- [`DAPO_HANDOFF.md`](./DAPO_HANDOFF.md) — Original `Qwen3-4B` execution runbook & quick-start prompt.
+- [`slurm/models.py`](./slurm/models.py) — Pinned multi-model registry (`qwen3_4b`, `smollm3_3b`, `olmo3_7b`), stop-token resolver, and chat-template sanitizer.
 - [`train_dapo.py`](./train_dapo.py) — `DAPO-Math-17K` trainer (`mean_mcpo`, `prompt_v0`, `batch_loo`, `dr_grpo`, `final_head`, `poise_l19`), `greedy4` (`1M/5M/10M`) + `mature_eval` (`16k`, unbiased `pass@k`).
 - [`train_guru.py`](./train_guru.py) — `GURU` trainer supporting all critics including `--critic dr_grpo` (`G=4`) and `--critic l19_v0`.
 - [`eval_unified_16k.py`](./eval_unified_16k.py) — Unified 7-benchmark `16k` evaluator (`GURU-193`, `Olympiad-674`, `AIME '24/'25/'26`, `LCB v6`, `GPQA-198`) with unbiased combinatorial `pass@k`.

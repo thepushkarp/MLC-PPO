@@ -18,9 +18,16 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from modal_exp.common import QWEN3_4B_MODEL, QWEN3_4B_REV, detect_repetition_loop
+from modal_exp.common import detect_repetition_loop
+from modal_exp.slurm.models import (
+    MODEL_SPECS,
+    build_vllm_speculative_config,
+    get_model_spec,
+    load_model_tokenizer,
+    render_thinking_prompt,
+    resolve_stop_token_ids,
+)
 from modal_exp.slurm.paths import (
-    MODELS_DIR,
     POISE_OPT_DIR,
     RUNS_DIR,
     WORK_DIR,
@@ -382,7 +389,8 @@ def train_guru(args: argparse.Namespace) -> int:
 
     from mlcppo import MultiLayerCritic
 
-    critic = args.critic
+    critic = "poise_l19" if args.critic == "poise" else args.critic
+    spec = get_model_spec(args.model)
     batch_size = args.batch_size
     mini_batch_size = args.mini_batch_size if args.mini_batch_size > 0 else batch_size
     assert critic in {"mean_mcpo", "final_head", "l19_mlp", "l19_v0", "prompt_v0", "poise_l19", "batch_loo", "dr_grpo"}
@@ -394,7 +402,8 @@ def train_guru(args: argparse.Namespace) -> int:
     assert batch_size % mini_batch_size == 0
 
     preempt = PreemptionMonitor()
-    model_dir = str(MODELS_DIR / f"qwen3_4b_{QWEN3_4B_REV[:12]}")
+    model_dir = str(spec.local_dir)
+    assert (Path(model_dir) / "config.json").is_file(), f"Missing model snapshot {model_dir}; run prep_all.py --models {spec.key}"
     train_path = WORK_DIR / "runs/guru_4b/train_noscience.jsonl"
     out_dir = RUNS_DIR / args.run_name
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -417,10 +426,10 @@ def train_guru(args: argparse.Namespace) -> int:
     rows = [json.loads(line) for line in train_path.open("r", encoding="utf-8") if line.strip()]
     assert len(rows) == 1448, f"Expected 1448 GURU train rows, got {len(rows)}"
 
-    tokenizer = AutoTokenizer.from_pretrained(model_dir, use_fast=True)
-    if tokenizer.pad_token_id is None:
-        tokenizer.pad_token = tokenizer.eos_token
+    tokenizer = load_model_tokenizer(spec)
     tokenizer.padding_side = "left"
+    stop_token_ids = resolve_stop_token_ids(spec, tokenizer)
+    stop_token_set = set(stop_token_ids)
     think_end_ids = tokenizer.encode("</think>", add_special_tokens=False)
     think_end_id = think_end_ids[-1] if think_end_ids else None
 
@@ -456,20 +465,26 @@ def train_guru(args: argparse.Namespace) -> int:
     cfg = getattr(model.config, "text_config", model.config)
     hidden_size = int(cfg.hidden_size)
     num_layers = int(cfg.num_hidden_layers)
-    assert num_layers == 36
+    assert num_layers == spec.num_layers, f"Expected {spec.num_layers} layers for {spec.key}, got {num_layers}"
 
+    poise_layer_0idx = spec.poise_layer_0idx
+    poise_hs_idx = spec.poise_hidden_state_idx
     with torch.no_grad():
         hook_out = {}
-        h = model.base_model.model.model.layers[19].register_forward_hook(
-            lambda _m, _inp, out: hook_out.__setitem__("l19", (out[0] if isinstance(out, tuple) else out).detach())
+        h = model.base_model.model.model.layers[poise_layer_0idx].register_forward_hook(
+            lambda _m, _inp, out: hook_out.__setitem__("mid", (out[0] if isinstance(out, tuple) else out).detach())
         )
-        dummy = torch.tensor([[tokenizer.eos_token_id, tokenizer.eos_token_id]], device=device)
+        dummy = torch.tensor([[stop_token_ids[0], stop_token_ids[0]]], device=device)
         with torch.autocast(device_type="cuda", dtype=torch.bfloat16, cache_enabled=False):
             d_out = model(input_ids=dummy, output_hidden_states=True, use_cache=False)
         h.remove()
-        l19_err = (d_out.hidden_states[20].float() - hook_out["l19"].float()).abs().max().item()
-        assert l19_err < 1e-4, f"Layer-19 mismatch: {l19_err}"
-        print(f"[unit-test] Verified hidden_states[20] == model.layers[19] (max_err={l19_err:.2e})", flush=True)
+        mid_err = (d_out.hidden_states[poise_hs_idx].float() - hook_out["mid"].float()).abs().max().item()
+        assert mid_err < 1e-4, f"Middle-layer mismatch for {spec.key}: {mid_err}"
+        print(
+            f"[unit-test {spec.key}] Verified hidden_states[{poise_hs_idx}] == model.layers[{poise_layer_0idx}] "
+            f"(max_err={mid_err:.2e}, stop_ids={stop_token_ids})",
+            flush=True,
+        )
         del d_out, hook_out, dummy
 
     critic_net = None
@@ -482,13 +497,13 @@ def train_guru(args: argparse.Namespace) -> int:
         critic_layers = [num_layers]
         critic_net = MultiLayerCritic(hidden_size, critic_layers, head_size=256, aggregation="mean").to(device=device, dtype=torch.float32)
     elif critic in {"l19_mlp", "l19_v0"}:
-        critic_layers = [20]
+        critic_layers = [poise_hs_idx]
         critic_net = MultiLayerCritic(hidden_size, critic_layers, head_size=256, aggregation="mean").to(device=device, dtype=torch.float32)
     elif critic == "prompt_v0":
         critic_layers = list(range(1, num_layers + 1))
         critic_net = MultiLayerCritic(hidden_size, critic_layers, head_size=256, aggregation="mean").to(device=device, dtype=torch.float32)
     elif critic == "poise_l19":
-        critic_layers = [20]
+        critic_layers = [poise_hs_idx]
         poise_bank = OnlineOfficialPOISE(bootstrap_steps=args.poise_bootstrap_steps, refit_every=1, min_fit_rows=args.poise_min_fit_rows, seed=args.seed)
 
     policy_optimizer = torch.optim.AdamW(trainable, lr=args.learning_rate, weight_decay=0.0)
@@ -534,24 +549,24 @@ def train_guru(args: argparse.Namespace) -> int:
         skip_tokenizer_init=True,
         seed=args.seed,
     )
-    if args.spec_method == "eagle3":
-        eagle3_dir = MODELS_DIR / "qwen3_4b_eagle3"
-        assert (eagle3_dir / "config.json").is_file(), f"Missing cached EAGLE-3 head: {eagle3_dir}"
-        vllm_kwargs["speculative_config"] = {
-            "method": "eagle3",
-            "model": str(eagle3_dir),
-            "num_speculative_tokens": 3,
-        }
+    spec_cfg = build_vllm_speculative_config(spec, args.spec_method)
+    if spec_cfg is not None:
+        vllm_kwargs["speculative_config"] = spec_cfg
 
     gpu_device_name = torch.cuda.get_device_name(0)
     t_vllm = time.monotonic()
     llm = LLM(**vllm_kwargs)
-    print(f"[guru-train {args.run_name}] Warm vLLM initialized on {gpu_device_name} in {time.monotonic()-t_vllm:.1f}s (spec={args.spec_method})", flush=True)
+    print(f"[guru-train {args.run_name}] Warm vLLM ({spec.key}, spec={spec_cfg}) initialized on {gpu_device_name} in {time.monotonic()-t_vllm:.1f}s", flush=True)
 
     atomic_write_json(
         out_dir / "run_config.json",
         {
             "run_name": args.run_name,
+            "model_key": spec.key,
+            "hf_variant_name": spec.hf_variant_name,
+            "num_layers": num_layers,
+            "poise_layer_0idx": poise_layer_0idx,
+            "stop_token_ids": stop_token_ids,
             "critic": critic,
             "critic_layers": critic_layers,
             "critic_reduction": args.critic_reduction,
@@ -568,7 +583,8 @@ def train_guru(args: argparse.Namespace) -> int:
             "max_completion_length": args.max_completion_length,
             "seed": args.seed,
             "spec_method": args.spec_method,
-            "model": f"{QWEN3_4B_MODEL}@{QWEN3_4B_REV[:12]}",
+            "spec_config": spec_cfg,
+            "model": f"{spec.hf_repo}@{spec.revision[:12]}",
             "gpu_device_name": gpu_device_name,
         },
     )
@@ -624,17 +640,11 @@ def train_guru(args: argparse.Namespace) -> int:
 
                 prompt_ids_list = [
                     tokenizer(
-                        tokenizer.apply_chat_template(
-                            [{"role": "user", "content": r["prompt"]}],
-                            tokenize=False,
-                            add_generation_prompt=True,
-                            enable_thinking=True,
-                        ),
+                        render_thinking_prompt(tokenizer, [{"role": "user", "content": r["prompt"]}]),
                         add_special_tokens=False,
-                    )["input_ids"]
+                    )["input_ids"][: args.max_prompt_length]
                     for r in batch_rows
                 ]
-                assert max(len(p) for p in prompt_ids_list) <= args.max_prompt_length
 
                 t_sync = time.monotonic()
                 step_lora_dir = sync_root / f"step_{step}"
@@ -657,7 +667,7 @@ def train_guru(args: argparse.Namespace) -> int:
                         seed=args.seed + step * 1000 + i,
                         detokenize=False,
                         ignore_eos=True,
-                        stop_token_ids=[tokenizer.eos_token_id],
+                        stop_token_ids=stop_token_ids,
                         include_stop_str_in_output=True,
                     )
                     for i in range(len(batch_rows))
@@ -675,9 +685,9 @@ def train_guru(args: argparse.Namespace) -> int:
                     o = out.outputs[0]
                     tok_ids = list(o.token_ids)
                     assert list(out.prompt_token_ids) == p_ids and len(tok_ids) == len(o.logprobs) and len(tok_ids) > 0
-                    if o.finish_reason == "stop" and tok_ids[-1] != tokenizer.eos_token_id:
-                        raise RuntimeError("Missing terminal EOS on stop")
-                    if tokenizer.eos_token_id in tok_ids[:-1]:
+                    if o.finish_reason == "stop" and tok_ids[-1] not in stop_token_set:
+                        raise RuntimeError(f"Missing terminal EOS on stop (last={tok_ids[-1]}, stop_ids={stop_token_ids})")
+                    if any(t in stop_token_set for t in tok_ids[:-1]):
                         raise RuntimeError("Tokens generated after EOS")
                     gen_records.append({
                         "tokens": tok_ids,
@@ -765,9 +775,9 @@ def train_guru(args: argparse.Namespace) -> int:
                             head_disagreement = float(hv0.float().std(dim=-1, unbiased=False).mean().item())
                             features_cpu = [f.cpu() for f in feats_0]
                         elif critic == "poise_l19":
-                            h19 = out.hidden_states[20][0].detach()
-                            poise_p_vecs.append(pool_last_n(h19[:width], n=10))
-                            poise_r_vecs.append(pool_last_n(h19[width : width + length], n=10))
+                            h_mid = out.hidden_states[poise_hs_idx][0].detach()
+                            poise_p_vecs.append(pool_last_n(h_mid[:width], n=10))
+                            poise_r_vecs.append(pool_last_n(h_mid[width : width + length], n=10))
                             om, rm, am = split_reasoning_answer_entropy(ent[0], t_ids, think_end_id)
                             poise_scalars.append({
                                 "output_mean_token_entropy": om,
@@ -1041,7 +1051,8 @@ def train_guru(args: argparse.Namespace) -> int:
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--run-name", required=True)
-    p.add_argument("--critic", required=True, choices=["mean_mcpo", "final_head", "l19_mlp", "l19_v0", "prompt_v0", "poise_l19", "batch_loo", "dr_grpo"])
+    p.add_argument("--model", default="qwen3_4b", choices=sorted(MODEL_SPECS.keys()))
+    p.add_argument("--critic", required=True, choices=["mean_mcpo", "final_head", "l19_mlp", "l19_v0", "prompt_v0", "poise_l19", "poise", "batch_loo", "dr_grpo"])
     p.add_argument("--token-budget", type=int, default=10_000_000)
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--mini-batch-size", type=int, default=8)
@@ -1061,7 +1072,7 @@ def main() -> None:
     p.add_argument("--max-steps", type=int, default=0)
     p.add_argument("--poise-bootstrap-steps", type=int, default=16)
     p.add_argument("--poise-min-fit-rows", type=int, default=16)
-    p.add_argument("--spec-method", default="eagle3")
+    p.add_argument("--spec-method", default="auto", choices=["auto", "eagle3", "ngram", "none"])
     p.add_argument("--ratio-tolerance", type=float, default=0.01)
     p.add_argument("--max-sync-median-dev", type=float, default=0.05)
     p.add_argument("--verify-workers", type=int, default=12)

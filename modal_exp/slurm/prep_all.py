@@ -28,7 +28,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from modal_exp.common import GURU_DATASET, GURU_REV, QWEN3_4B_MODEL, QWEN3_4B_REV
+from modal_exp.common import GURU_DATASET, GURU_REV
+from modal_exp.slurm.models import MODEL_SPECS, QWEN3_EAGLE3_MODEL, get_model_spec
 from modal_exp.slurm.paths import (
     DAPO_DATA_DIR,
     DATA_ROOT,
@@ -42,7 +43,6 @@ from modal_exp.slurm.paths import (
 
 DAPO_DATASET = "BytedTsinghua-SIA/DAPO-Math-17k"
 DAPO_DATASET_REV = "65877096c24ffa7abc4e4fa5edb95cf3413a5674"
-QWEN3_EAGLE3_MODEL = "AngelSlim/Qwen3-4B_eagle3"
 SHARED_HF_HUB = Path("/scratch/shared/hf_home/hub")
 
 
@@ -109,34 +109,39 @@ def _build_lcb_prompt(row: dict[str, Any]) -> str:
     )
 
 
-def prep_models() -> dict[str, str]:
+def prep_models(model_keys: list[str] | None = None) -> dict[str, str]:
     from huggingface_hub import snapshot_download
 
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
-    # 1. Qwen/Qwen3-4B @ 1cfa9a720891 (prefer shared cluster snapshot symlink!)
-    qwen_target = MODELS_DIR / f"qwen3_4b_{QWEN3_4B_REV[:12]}"
-    shared_snap = SHARED_HF_HUB / "models--Qwen--Qwen3-4B" / "snapshots" / QWEN3_4B_REV
-    if not (qwen_target / "config.json").is_file():
-        if (shared_snap / "config.json").is_file():
-            if qwen_target.is_symlink():
-                qwen_target.unlink()
-            qwen_target.symlink_to(shared_snap)
-            print(f"[models] Symlinked shared {shared_snap} -> {qwen_target}", flush=True)
+    keys = model_keys or ["qwen3_4b"]
+    ready: dict[str, str] = {}
+    for mk in keys:
+        spec = get_model_spec(mk)
+        target = spec.local_dir
+        shared_snap = SHARED_HF_HUB / spec.shared_hub_dirname / "snapshots" / spec.revision
+        if not (target / "config.json").is_file():
+            if (shared_snap / "config.json").is_file():
+                if target.is_symlink():
+                    target.unlink()
+                target.symlink_to(shared_snap)
+                print(f"[models] Symlinked shared {shared_snap} -> {target}", flush=True)
+            else:
+                print(f"[models] Downloading {spec.hf_repo}@{spec.revision[:12]} -> {target}...", flush=True)
+                snapshot_download(spec.hf_repo, revision=spec.revision, local_dir=str(target))
         else:
-            print(f"[models] Downloading {QWEN3_4B_MODEL}@{QWEN3_4B_REV[:12]}...", flush=True)
-            snapshot_download(QWEN3_4B_MODEL, revision=QWEN3_4B_REV, local_dir=str(qwen_target))
-    else:
-        print(f"[models] Ready: {qwen_target}", flush=True)
+            print(f"[models] Ready: {target}", flush=True)
+        ready[mk] = str(target)
 
-    # 2. AngelSlim/Qwen3-4B_eagle3
-    eagle_target = MODELS_DIR / "qwen3_4b_eagle3"
-    if not (eagle_target / "config.json").is_file():
-        print(f"[models] Downloading {QWEN3_EAGLE3_MODEL} -> {eagle_target}...", flush=True)
-        snapshot_download(QWEN3_EAGLE3_MODEL, local_dir=str(eagle_target))
-    else:
-        print(f"[models] Ready: {eagle_target}", flush=True)
+        if mk == "qwen3_4b":
+            eagle_target = MODELS_DIR / "qwen3_4b_eagle3"
+            if not (eagle_target / "config.json").is_file():
+                print(f"[models] Downloading {QWEN3_EAGLE3_MODEL} -> {eagle_target}...", flush=True)
+                snapshot_download(QWEN3_EAGLE3_MODEL, local_dir=str(eagle_target))
+            else:
+                print(f"[models] Ready: {eagle_target}", flush=True)
+            ready["eagle3"] = str(eagle_target)
 
-    return {"qwen3_4b": str(qwen_target), "eagle3": str(eagle_target)}
+    return ready
 
 
 def prep_guru_splits() -> dict[str, Any]:
@@ -590,7 +595,14 @@ def prep_dapo(force_rebuild: bool = False) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--force-rebuild", action="store_true")
+    parser.add_argument(
+        "--models",
+        default="qwen3_4b",
+        help="Comma-separated model keys (qwen3_4b,smollm3_3b,olmo3_7b) or 'all'",
+    )
     args = parser.parse_args()
+
+    model_keys = list(MODEL_SPECS.keys()) if args.models.strip() == "all" else [m.strip() for m in args.models.split(",") if m.strip()]
 
     # Keep all HF downloads strictly local under DATA_ROOT with NO Sarvam token!
     HF_CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -601,8 +613,8 @@ def main() -> None:
     os.environ["HF_TOKEN_PATH"] = str(HF_CACHE_DIR / "no_token")
     os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "0"
 
-    print(f"=== Prep All Assets into {DATA_ROOT} ===", flush=True)
-    m_res = prep_models()
+    print(f"=== Prep All Assets into {DATA_ROOT} (models={model_keys}) ===", flush=True)
+    m_res = prep_models(model_keys=model_keys)
     g_res = prep_guru_splits()
     u_res = prep_unified_16k(force_rebuild=args.force_rebuild)
     d_res = prep_dapo(force_rebuild=args.force_rebuild)

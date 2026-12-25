@@ -18,18 +18,22 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from modal_exp.common import QWEN3_4B_REV, detect_repetition_loop
+from modal_exp.common import detect_repetition_loop
+from modal_exp.slurm.models import (
+    MODEL_SPECS,
+    get_model_spec,
+    load_model_tokenizer,
+    render_thinking_prompt,
+    resolve_stop_token_ids,
+)
 from modal_exp.slurm.paths import (
     DAPO_DATA_DIR,
     DATA_ROOT,
     EVALS_DIR,
-    MODELS_DIR,
     U16K_DATA_DIR,
     atomic_write_json,
 )
 from modal_exp.slurm.verifiers import score_dapo_math_items
-
-QWEN3_EOS_ID = 151645
 
 SUITE_PLANS: dict[str, list[tuple[str, int, float, float, int]]] = {
     "greedy4": [
@@ -129,9 +133,11 @@ def eval_dapo(args: argparse.Namespace) -> None:
             print(f"[dapo-eval] Assembled {out_dir / 'summary.json'}", flush=True)
         return
 
-    base_model_dir = MODELS_DIR / f"qwen3_4b_{QWEN3_4B_REV[:12]}"
-    stop_ids = [QWEN3_EOS_ID]
-    tokenizer = AutoTokenizer.from_pretrained(str(base_model_dir), use_fast=True, trust_remote_code=True)
+    spec = get_model_spec(args.model)
+    base_model_dir = spec.local_dir
+    assert (base_model_dir / "config.json").is_file(), f"Missing model snapshot {base_model_dir}; run prep_all.py --models {spec.key}"
+    tokenizer = load_model_tokenizer(spec)
+    stop_ids = resolve_stop_token_ids(spec, tokenizer)
 
     merged_dir: Path | None = None
     serve_path = str(base_model_dir)
@@ -161,10 +167,11 @@ def eval_dapo(args: argparse.Namespace) -> None:
             max_model_len=20480,
             enable_prefix_caching=True,
             gpu_memory_utilization=0.90,
-            max_num_seqs=256,
+            max_num_seqs=spec.eval_max_num_seqs,
             disable_log_stats=True,
         )
-        for bname, n_samples, temp, top_p, top_k in pending_plan:
+        for bname, n_samples, temp, top_p, _plan_top_k in pending_plan:
+            top_k = -1 if temp == 0.0 else spec.eval_top_k
             u16k_path = U16K_DATA_DIR / f"{bname}.jsonl"
             dapo_path = DAPO_DATA_DIR / f"{bname}.jsonl"
             src_path = u16k_path if (bname in {"olympiad_math", "gpqa_diamond"} and u16k_path.is_file()) else dapo_path
@@ -174,17 +181,8 @@ def eval_dapo(args: argparse.Namespace) -> None:
 
             p_ids_list = []
             for r in b_rows:
-                if "messages" in r:
-                    p_txt = tokenizer.apply_chat_template(
-                        r["messages"], tokenize=False, add_generation_prompt=True, enable_thinking=True
-                    )
-                else:
-                    p_txt = tokenizer.apply_chat_template(
-                        format_thinking_math_messages(r["problem"]),
-                        tokenize=False,
-                        add_generation_prompt=True,
-                        enable_thinking=True,
-                    )
+                msgs = r["messages"] if "messages" in r else format_thinking_math_messages(r["problem"])
+                p_txt = render_thinking_prompt(tokenizer, msgs)
                 p_ids_list.append(tokenizer.encode(p_txt, add_special_tokens=False)[:4096])
 
             sp_kwargs: dict[str, Any] = {
@@ -302,6 +300,7 @@ def eval_dapo(args: argparse.Namespace) -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser()
+    p.add_argument("--model", default="qwen3_4b", choices=sorted(MODEL_SPECS.keys()))
     p.add_argument("--label", required=True)
     p.add_argument("--adapter-rel-path", default="")
     p.add_argument("--suite", required=True, choices=list(SUITE_PLANS.keys()))
