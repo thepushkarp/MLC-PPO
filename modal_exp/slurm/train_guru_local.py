@@ -551,7 +551,7 @@ def train_guru(args: argparse.Namespace) -> int:
     )
     spec_cfg = build_vllm_speculative_config(spec, args.spec_method)
     if spec_cfg is not None:
-        vllm_kwargs["speculative_config"] = spec_cfg
+        vllm_kwargs["speculative_config"] = dict(spec_cfg)
 
     gpu_device_name = torch.cuda.get_device_name(0)
     t_vllm = time.monotonic()

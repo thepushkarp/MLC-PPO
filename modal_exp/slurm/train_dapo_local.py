@@ -487,7 +487,7 @@ def train_dapo(args: argparse.Namespace) -> int:
     }
     spec_cfg = build_vllm_speculative_config(spec, args.spec_method)
     if spec_cfg is not None:
-        vllm_kwargs["speculative_config"] = spec_cfg
+        vllm_kwargs["speculative_config"] = dict(spec_cfg)
 
     t_vllm = time.monotonic()
     llm = LLM(**vllm_kwargs)
