@@ -98,6 +98,10 @@ def generate_benchmarks(
         print(f"[u16k-gen {method}] Merging LoRA {adapter_dir} -> {merged_dir}...", flush=True)
         base_m = AutoModelForCausalLM.from_pretrained(str(model_dir), torch_dtype=torch.bfloat16, low_cpu_mem_usage=True)
         merged_m = PeftModel.from_pretrained(base_m, str(adapter_dir)).merge_and_unload()
+        if getattr(merged_m, "generation_config", None) is not None and not getattr(merged_m.generation_config, "do_sample", False):
+            merged_m.generation_config.temperature = None
+            merged_m.generation_config.top_p = None
+            merged_m.generation_config.top_k = None
         merged_m.save_pretrained(str(merged_dir))
         tokenizer.save_pretrained(str(merged_dir))
         del merged_m, base_m

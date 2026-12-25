@@ -150,6 +150,10 @@ def eval_dapo(args: argparse.Namespace) -> None:
         t_m = time.monotonic()
         bm = AutoModelForCausalLM.from_pretrained(str(base_model_dir), torch_dtype=torch.bfloat16, low_cpu_mem_usage=True)
         mm = PeftModel.from_pretrained(bm, str(adapter_dir)).merge_and_unload()
+        if getattr(mm, "generation_config", None) is not None and not getattr(mm.generation_config, "do_sample", False):
+            mm.generation_config.temperature = None
+            mm.generation_config.top_p = None
+            mm.generation_config.top_k = None
         mm.save_pretrained(str(merged_dir))
         tokenizer.save_pretrained(str(merged_dir))
         del mm, bm
