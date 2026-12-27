@@ -180,7 +180,7 @@ def test_compile_all_scripts_and_notebook() -> None:
     ):
         py_compile.compile(str(REPO_ROOT / rel), doraise=True)
     nb = json.loads((REPO_ROOT / "modal_exp/colab/run_residual_mcpo.ipynb").read_text(encoding="utf-8"))
-    assert nb["nbformat"] == 4 and len(nb["cells"]) == 7
+    assert nb["nbformat"] == 4 and len(nb["cells"]) == 6
 
 
 if __name__ == "__main__":
