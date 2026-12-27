@@ -32,6 +32,7 @@ from modal_exp.slurm.paths import (
     EVALS_DIR,
     U16K_DATA_DIR,
     atomic_write_json,
+    resolve_adapter_dir,
 )
 from modal_exp.slurm.verifiers import score_dapo_math_items
 
@@ -142,7 +143,7 @@ def eval_dapo(args: argparse.Namespace) -> None:
     merged_dir: Path | None = None
     serve_path = str(base_model_dir)
     if args.adapter_rel_path:
-        adapter_dir = DATA_ROOT / args.adapter_rel_path
+        adapter_dir = resolve_adapter_dir(args.adapter_rel_path)
         assert (adapter_dir / "adapter_config.json").is_file(), f"Missing adapter at {adapter_dir}"
         merged_dir = Path(f"/tmp/dapo_merged_{args.label}_{args.suite}_{os.getpid()}")
         if merged_dir.exists():

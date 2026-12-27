@@ -32,6 +32,7 @@ from modal_exp.slurm.paths import (
     EVALS_DIR,
     U16K_DATA_DIR,
     atomic_write_json,
+    resolve_adapter_dir,
 )
 from modal_exp.slurm.verifiers import (
     extract_python_code,
@@ -89,7 +90,7 @@ def generate_benchmarks(
     merged_dir: Path | None = None
     serve_model_path = str(model_dir)
     if adapter_rel_path:
-        adapter_dir = DATA_ROOT / adapter_rel_path
+        adapter_dir = resolve_adapter_dir(adapter_rel_path)
         assert (adapter_dir / "adapter_config.json").is_file(), f"Missing LoRA adapter at {adapter_dir}"
         merged_dir = Path(f"/tmp/u16k_merged_{method}_{os.getpid()}")
         if merged_dir.exists():

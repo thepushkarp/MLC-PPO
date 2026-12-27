@@ -19,6 +19,15 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from modal_exp.common import detect_repetition_loop
+from modal_exp.slurm.critic_heads import (
+    NEW_CRITIC_NAMES,
+    StreamingLayerTap,
+    build_new_critic,
+    compute_rich_critic_diagnostics,
+    critic_tap_mode,
+    forward_new_critic,
+    token_weighted_bce_with_logits,
+)
 from modal_exp.slurm.models import (
     MODEL_SPECS,
     build_vllm_speculative_config,
@@ -393,7 +402,9 @@ def train_guru(args: argparse.Namespace) -> int:
     spec = get_model_spec(args.model)
     batch_size = args.batch_size
     mini_batch_size = args.mini_batch_size if args.mini_batch_size > 0 else batch_size
-    assert critic in {"mean_mcpo", "final_head", "l19_mlp", "l19_v0", "prompt_v0", "poise_l19", "batch_loo", "dr_grpo"}
+    valid_critics = {"mean_mcpo", "final_head", "l19_mlp", "l19_v0", "prompt_v0", "poise_l19", "batch_loo", "dr_grpo"} | set(NEW_CRITIC_NAMES)
+    assert critic in valid_critics
+    is_new_critic = critic in NEW_CRITIC_NAMES
     assert args.critic_reduction in {"seq_mean", "token_sum", "vosb_sum"}
     if critic == "poise_l19":
         assert batch_size % 2 == 0
@@ -490,24 +501,38 @@ def train_guru(args: argparse.Namespace) -> int:
     critic_net = None
     critic_layers: list[int] = []
     poise_bank = None
-    if critic == "mean_mcpo":
+    policy_optimizer = torch.optim.AdamW(trainable, lr=args.learning_rate, weight_decay=0.0)
+    critic_optimizer = None
+    if is_new_critic:
+        critic_net, critic_optimizer = build_new_critic(
+            critic,
+            hidden_size=hidden_size,
+            num_layers=num_layers,
+            head_size=256,
+            mlp_lr=args.critic_mlp_lr,
+            depth_lr=args.critic_depth_lr,
+            weight_decay=0.01,
+            device=device,
+        )
+    elif critic == "mean_mcpo":
         critic_layers = list(range(1, num_layers + 1))
         critic_net = MultiLayerCritic(hidden_size, critic_layers, head_size=256, aggregation="mean").to(device=device, dtype=torch.float32)
+        critic_optimizer = torch.optim.AdamW(critic_net.parameters(), lr=args.critic_learning_rate)
     elif critic == "final_head":
         critic_layers = [num_layers]
         critic_net = MultiLayerCritic(hidden_size, critic_layers, head_size=256, aggregation="mean").to(device=device, dtype=torch.float32)
+        critic_optimizer = torch.optim.AdamW(critic_net.parameters(), lr=args.critic_learning_rate)
     elif critic in {"l19_mlp", "l19_v0"}:
         critic_layers = [poise_hs_idx]
         critic_net = MultiLayerCritic(hidden_size, critic_layers, head_size=256, aggregation="mean").to(device=device, dtype=torch.float32)
+        critic_optimizer = torch.optim.AdamW(critic_net.parameters(), lr=args.critic_learning_rate)
     elif critic == "prompt_v0":
         critic_layers = list(range(1, num_layers + 1))
         critic_net = MultiLayerCritic(hidden_size, critic_layers, head_size=256, aggregation="mean").to(device=device, dtype=torch.float32)
+        critic_optimizer = torch.optim.AdamW(critic_net.parameters(), lr=args.critic_learning_rate)
     elif critic == "poise_l19":
         critic_layers = [poise_hs_idx]
         poise_bank = OnlineOfficialPOISE(bootstrap_steps=args.poise_bootstrap_steps, refit_every=1, min_fit_rows=args.poise_min_fit_rows, seed=args.seed)
-
-    policy_optimizer = torch.optim.AdamW(trainable, lr=args.learning_rate, weight_decay=0.0)
-    critic_optimizer = torch.optim.AdamW(critic_net.parameters(), lr=args.critic_learning_rate) if critic_net is not None else None
 
     # Exact Tanmay convention: reset RNG after critic init
     random.seed(args.seed)
@@ -528,6 +553,8 @@ def train_guru(args: argparse.Namespace) -> int:
         if critic_net is not None and st.get("critic_state") is not None:
             critic_net.load_state_dict(st["critic_state"], strict=True)
             critic_optimizer.load_state_dict(st["critic_optimizer"])
+            if is_new_critic:
+                critic_net.bias_calibrated = bool(st.get("critic_bias_calibrated", True))
         if poise_bank is not None and st.get("poise_state") is not None:
             poise_bank.load_state_dict(st["poise_state"])
         random.setstate(st["python_rng"])
@@ -543,8 +570,8 @@ def train_guru(args: argparse.Namespace) -> int:
         max_lora_rank=32,
         max_loras=1,
         max_model_len=args.max_prompt_length + args.max_completion_length,
-        max_num_seqs=max(batch_size, 32),
-        gpu_memory_utilization=0.45,
+        max_num_seqs=int(args.vllm_max_num_seqs) if args.vllm_max_num_seqs > 0 else max(batch_size, 32),
+        gpu_memory_utilization=float(args.vllm_gpu_mem_util),
         enable_prefix_caching=False,
         skip_tokenizer_init=True,
         seed=args.seed,
@@ -577,6 +604,10 @@ def train_guru(args: argparse.Namespace) -> int:
             "critic_epochs": args.critic_epochs,
             "learning_rate": args.learning_rate,
             "critic_learning_rate": args.critic_learning_rate,
+            "critic_mlp_lr": args.critic_mlp_lr,
+            "critic_depth_lr": args.critic_depth_lr,
+            "vllm_gpu_mem_util": args.vllm_gpu_mem_util,
+            "vllm_max_num_seqs": args.vllm_max_num_seqs,
             "clip_epsilon": args.clip_epsilon,
             "critic_aux_weight": args.critic_aux_weight,
             "max_prompt_length": args.max_prompt_length,
@@ -610,6 +641,7 @@ def train_guru(args: argparse.Namespace) -> int:
                 "policy_optimizer": policy_optimizer.state_dict(),
                 "critic_state": critic_net.state_dict() if critic_net is not None else None,
                 "critic_optimizer": critic_optimizer.state_dict() if critic_optimizer is not None else None,
+                "critic_bias_calibrated": bool(getattr(critic_net, "bias_calibrated", False)) if is_new_critic else False,
                 "poise_state": poise_bank.state_dict() if poise_bank is not None else None,
                 "python_rng": random.getstate(),
                 "torch_rng": torch.get_rng_state(),
@@ -729,7 +761,9 @@ def train_guru(args: argparse.Namespace) -> int:
                 all_abs_dlps = []
                 poise_p_vecs, poise_r_vecs, poise_scalars = [], [], []
 
-                with torch.no_grad():
+                from contextlib import nullcontext
+                tap_ctx = StreamingLayerTap(model, mode=critic_tap_mode(critic)) if is_new_critic else nullcontext()
+                with torch.no_grad(), tap_ctx as tap:
                     for idx in range(len(batch_rows)):
                         p_ids = prompt_ids_list[idx]
                         rec = gen_records[idx]
@@ -743,6 +777,8 @@ def train_guru(args: argparse.Namespace) -> int:
                         mask = torch.ones((1, length), dtype=torch.bool, device=device)
                         beh_lp = torch.tensor([rec["log_probs"]], dtype=torch.float32, device=device)
 
+                        if tap is not None:
+                            tap.prepare(width - 1, length)
                         out = model(
                             input_ids=inp,
                             attention_mask=attn,
@@ -759,11 +795,20 @@ def train_guru(args: argparse.Namespace) -> int:
                         all_abs_dlps.append(dlp.abs().squeeze(0).cpu())
                         all_ratio_devs.append(dlp.exp().sub(1.0).abs().squeeze(0).cpu())
 
-                        features_cpu = []
+                        features_cpu: Any = []
                         baseline = torch.zeros((1, length), dtype=torch.float32, device=device)
                         head_disagreement = 0.0
+                        z_final_cpu = None
+                        z_depth_cpu = None
 
-                        if critic in {"mean_mcpo", "final_head", "l19_mlp"}:
+                        if tap is not None:
+                            features_cpu = tap.pop_features()
+                            if not (step == 1 and not critic_net.bias_calibrated):
+                                c_out = forward_new_critic(critic, critic_net, features_cpu, device)
+                                baseline = c_out.baseline.detach()
+                                z_final_cpu = c_out.final_logit.detach().cpu()
+                                z_depth_cpu = c_out.depth_logit.detach().cpu()
+                        elif critic in {"mean_mcpo", "final_head", "l19_mlp"}:
                             feats = [out.hidden_states[ly][:, width - 1 : width - 1 + length].detach() for ly in critic_layers]
                             baseline, head_vals, _ = critic_net(feats)
                             head_disagreement = float(head_vals.float().std(dim=-1, unbiased=False).mean().item())
@@ -796,6 +841,8 @@ def train_guru(args: argparse.Namespace) -> int:
                             "behavior_log_probs": beh_lp.detach(),
                             "vosb_weights": vosb_w.detach().cpu() if vosb_w is not None else None,
                             "baseline": baseline.detach(),
+                            "z_final": z_final_cpu,
+                            "z_depth": z_depth_cpu,
                             "critic_features": features_cpu,
                             "reward": rewards_list[idx],
                             "disagreement": head_disagreement,
@@ -838,6 +885,10 @@ def train_guru(args: argparse.Namespace) -> int:
                     extra_diag["dr_grpo/zero_group_frac"] = float(dr_zero_grp)
                     for ro, bval in zip(rollouts, dr_b):
                         ro["baseline"] = torch.full((1, ro["length"]), float(bval), dtype=torch.float32, device=device)
+                elif is_new_critic and step == 1 and not critic_net.bias_calibrated:
+                    loo_b = compute_batch_loo_baselines(rewards_list)
+                    for ro, bval in zip(rollouts, loo_b):
+                        ro["baseline"] = torch.full((1, ro["length"]), float(bval), dtype=torch.float32, device=device)
 
                 tis_gt2_count = 0
                 tis_tok_count = 0
@@ -852,6 +903,10 @@ def train_guru(args: argparse.Namespace) -> int:
 
                 sync_tis_frac_gt2 = tis_gt2_count / max(1, tis_tok_count)
                 ev_early, ev_mid, ev_late = compute_segment_explained_variance(rollouts)
+                extra_diag.update(compute_rich_critic_diagnostics(rollouts))
+                for ro in rollouts:
+                    ro.pop("z_final", None)
+                    ro.pop("z_depth", None)
 
                 t_upd = time.monotonic()
                 critic_loss_sum = 0.0
@@ -859,30 +914,44 @@ def train_guru(args: argparse.Namespace) -> int:
                 bf16_sat_count = 0
                 bf16_total_count = 0
                 if critic_net is not None:
+                    if is_new_critic and not critic_net.bias_calibrated:
+                        rew_mean_s1 = sum(rewards_list) / max(1, len(rewards_list))
+                        b0_val = critic_net.init_bias_from_rate(rew_mean_s1)
+                        print(f"[guru-train {args.run_name}] Step-1 batch_loo baseline + calibrated b0={b0_val:.3f} (rew={rew_mean_s1:.3f})", flush=True)
                     critic_net.train()
                     for _ in range(args.critic_epochs):
                         for mb_start in range(0, len(rollouts), mini_batch_size):
                             mb = rollouts[mb_start : mb_start + mini_batch_size]
                             critic_optimizer.zero_grad(set_to_none=True)
                             mb_loss_acc = 0.0
-                            for ro in mb:
-                                feats = [f.to(device) for f in ro["critic_features"]]
-                                b_pred, hv_pred, _ = critic_net(feats)
-                                bf16_sat_count += int(((hv_pred <= 1e-4) | (hv_pred >= 1.0 - 1e-4)).sum().item())
-                                bf16_total_count += int(hv_pred.numel())
-                                ret_t = torch.tensor([ro["reward"]], dtype=torch.float32, device=device)
-                                if critic in {"prompt_v0", "l19_v0"}:
-                                    c_mask = torch.ones((1, 1), dtype=torch.bool, device=device)
-                                    c_red = "seq_mean"
-                                else:
-                                    c_mask = ro["mask"]
-                                    c_red = args.critic_reduction
-                                c_w = 1.0 / len(mb)
-                                loss_v = critic_loss_variant(
-                                    b_pred, hv_pred, ret_t, c_mask, args.critic_aux_weight, reduction=c_red
-                                )
-                                (c_w * loss_v).backward()
-                                mb_loss_acc += c_w * float(loss_v.item())
+                            if is_new_critic:
+                                divisor = float(len(mb) * args.max_completion_length)
+                                for ro in mb:
+                                    c_out = forward_new_critic(critic, critic_net, ro["critic_features"], device)
+                                    bf16_sat_count += int(((c_out.baseline <= 1e-4) | (c_out.baseline >= 1.0 - 1e-4)).sum().item())
+                                    bf16_total_count += int(c_out.baseline.numel())
+                                    loss_v = token_weighted_bce_with_logits(c_out.total_logit, ro["reward"], divisor=divisor)
+                                    loss_v.backward()
+                                    mb_loss_acc += float(loss_v.item())
+                            else:
+                                for ro in mb:
+                                    feats = [f.to(device) for f in ro["critic_features"]]
+                                    b_pred, hv_pred, _ = critic_net(feats)
+                                    bf16_sat_count += int(((hv_pred <= 1e-4) | (hv_pred >= 1.0 - 1e-4)).sum().item())
+                                    bf16_total_count += int(hv_pred.numel())
+                                    ret_t = torch.tensor([ro["reward"]], dtype=torch.float32, device=device)
+                                    if critic in {"prompt_v0", "l19_v0"}:
+                                        c_mask = torch.ones((1, 1), dtype=torch.bool, device=device)
+                                        c_red = "seq_mean"
+                                    else:
+                                        c_mask = ro["mask"]
+                                        c_red = args.critic_reduction
+                                    c_w = 1.0 / len(mb)
+                                    loss_v = critic_loss_variant(
+                                        b_pred, hv_pred, ret_t, c_mask, args.critic_aux_weight, reduction=c_red
+                                    )
+                                    (c_w * loss_v).backward()
+                                    mb_loss_acc += c_w * float(loss_v.item())
                             clip_grad_norm_(critic_net.parameters(), 1.0, error_if_nonfinite=True)
                             critic_optimizer.step()
                             critic_loss_sum += mb_loss_acc
@@ -891,7 +960,7 @@ def train_guru(args: argparse.Namespace) -> int:
                 critic_bf16_sat_frac = bf16_sat_count / max(1, bf16_total_count)
 
                 for ro in rollouts:
-                    ro["critic_features"] = []
+                    ro["critic_features"] = None
 
                 model.train()
                 actor_loss_sum = 0.0
@@ -1052,7 +1121,11 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--run-name", required=True)
     p.add_argument("--model", default="qwen3_4b", choices=sorted(MODEL_SPECS.keys()))
-    p.add_argument("--critic", required=True, choices=["mean_mcpo", "final_head", "l19_mlp", "l19_v0", "prompt_v0", "poise_l19", "poise", "batch_loo", "dr_grpo"])
+    p.add_argument(
+        "--critic",
+        required=True,
+        choices=["mean_mcpo", "final_head", "l19_mlp", "l19_v0", "prompt_v0", "poise_l19", "poise", "batch_loo", "dr_grpo"] + sorted(NEW_CRITIC_NAMES),
+    )
     p.add_argument("--token-budget", type=int, default=10_000_000)
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--mini-batch-size", type=int, default=8)
@@ -1060,6 +1133,10 @@ def main() -> None:
     p.add_argument("--critic-epochs", type=int, default=1)
     p.add_argument("--learning-rate", type=float, default=1e-5)
     p.add_argument("--critic-learning-rate", type=float, default=1e-4)
+    p.add_argument("--critic-mlp-lr", type=float, default=3e-4)
+    p.add_argument("--critic-depth-lr", type=float, default=3e-5)
+    p.add_argument("--vllm-gpu-mem-util", type=float, default=0.45)
+    p.add_argument("--vllm-max-num-seqs", type=int, default=0)
     p.add_argument("--clip-epsilon", type=float, default=0.2)
     p.add_argument("--critic-aux-weight", type=float, default=0.25)
     p.add_argument("--critic-reduction", default="seq_mean")

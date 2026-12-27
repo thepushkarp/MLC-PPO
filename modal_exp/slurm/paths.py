@@ -17,9 +17,9 @@ WORK_DIR = DATA_ROOT / "work"
 DAPO_DATA_DIR = DATA_ROOT / "dapo_17k_data"
 U16K_DATA_DIR = DATA_ROOT / "unified_16k_data"
 POISE_DATA_DIR = DATA_ROOT / "poise_eval_data" / "offline_eval"
-RUNS_DIR = DATA_ROOT / "runs"
-EVALS_DIR = DATA_ROOT / "evals"
-LOGS_DIR = DATA_ROOT / "logs"
+RUNS_DIR = Path(os.environ.get("MLC_PPO_RUNS_DIR", str(DATA_ROOT / "runs")))
+EVALS_DIR = Path(os.environ.get("MLC_PPO_EVALS_DIR", str(DATA_ROOT / "evals")))
+LOGS_DIR = Path(os.environ.get("MLC_PPO_LOGS_DIR", str(DATA_ROOT / "logs")))
 
 POISE_OPT_DIR = Path(os.environ.get("POISE_OPT_DIR", "/opt/poise"))
 LCB_OPT_DIR = Path(os.environ.get("LCB_OPT_DIR", "/opt/lcb"))
@@ -34,6 +34,21 @@ def atomic_write_text(path: Path, text: str) -> None:
 
 def atomic_write_json(path: Path, obj: Any) -> None:
     atomic_write_text(path, json.dumps(obj, indent=2, ensure_ascii=False))
+
+
+def resolve_adapter_dir(adapter_rel_path: str) -> Path:
+    """Resolve an adapter path cleanly across DATA_ROOT and split RUNS_DIR (e.g. Colab Drive)."""
+    p = Path(adapter_rel_path)
+    if p.is_absolute() and p.exists():
+        return p
+    if adapter_rel_path.startswith("runs/"):
+        cand = RUNS_DIR / adapter_rel_path[len("runs/") :]
+        if cand.exists():
+            return cand
+    cand = DATA_ROOT / adapter_rel_path
+    if cand.exists():
+        return cand
+    return RUNS_DIR / adapter_rel_path
 
 
 class PreemptionMonitor:
