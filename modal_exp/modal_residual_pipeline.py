@@ -64,10 +64,11 @@ gpu_image = (
         "git clone --depth 1 https://github.com/LiveCodeBench/LiveCodeBench.git /opt/lcb",
         "pip install --no-cache-dir vllm==0.17.1",
         "pip install --no-cache-dir "
-        "peft>=0.14.0 accelerate>=1.2.0 scikit-learn>=1.5.0 joblib>=1.4.0 "
-        "huggingface-hub>=0.29.0 datasets>=3.0.0 pyarrow>=18.0.0 "
-        "sympy>=1.13 math-verify==0.9.0 latex2sympy2-extended==1.11.0 "
-        "antlr4-python3-runtime==4.13.2 pydantic>=2.0 requests>=2.31 tqdm>=4.66",
+        "'transformers>=4.56.0,<5.0.0' 'peft>=0.14.0' 'accelerate>=1.2.0' 'scikit-learn>=1.5.0' 'joblib>=1.4.0' "
+        "'huggingface-hub>=0.29.0,<1.0.0' 'datasets>=3.0.0' 'pyarrow>=18.0.0' "
+        "'sympy>=1.13' 'math-verify==0.9.0' 'latex2sympy2-extended==1.11.0' "
+        "'antlr4-python3-runtime==4.13.2' 'pydantic>=2.0' 'requests>=2.31' 'tqdm>=4.66'",
+        "python3 -c \"import vllm, transformers, peft, math_verify; assert transformers.__version__.startswith('4.'), transformers.__version__; print('GPU IMAGE VERIFIED:', vllm.__version__, transformers.__version__)\"",
     )
     .add_local_dir(str(REPO_ROOT / "modal_exp"), remote_path="/opt/repo/modal_exp", copy=True)
     .add_local_file(str(REPO_ROOT / "mlcppo.py"), remote_path="/opt/repo/mlcppo.py", copy=True)
@@ -584,10 +585,10 @@ def main(
         f"(include_patched_control={include_patched_control}, skip_stage0={skip_stage0}, skip_stage2={skip_stage2}, seed={seed})...",
         flush=True,
     )
-    res = orchestrate_all.remote(
+    call = orchestrate_all.spawn(
         include_patched_control=include_patched_control,
         skip_stage0=skip_stage0,
         skip_stage2=skip_stage2,
         seed=seed,
     )
-    print("[modal_residual_pipeline] Final status:", res.get("status"), flush=True)
+    print(f"[modal_residual_pipeline] Detached server-side orchestrator spawned! call_id={call.object_id}", flush=True)
