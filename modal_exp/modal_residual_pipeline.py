@@ -635,6 +635,62 @@ def orchestrate_olmo_and_ridge(
     return out
 
 
+@app.function(
+    image=cpu_image,
+    cpu=2,
+    memory=4096,
+    timeout=36000,
+    volumes={"/vol": vol},
+    secrets=[hf_secret],
+)
+def orchestrate_qwen_dapo_head2head(
+    mlp_lr: float = 3e-4,
+    depth_lr: float = 3e-5,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Run Qwen3-4B DAPO head-to-head: residual_mcpo vs logit_sum_ridge on 2 parallel H100s."""
+    t_start = time.monotonic()
+    jobs = [
+        ("run5_qwen3_dapo_residual", "qwen3_4b", "dapo", "residual_mcpo",   mlp_lr, depth_lr, 0.45, 32),
+        ("run5b_qwen3_dapo_ridge",   "qwen3_4b", "dapo", "logit_sum_ridge", mlp_lr, depth_lr, 0.45, 32),
+    ]
+    print("=== LAUNCHING 2 PARALLEL H100s: Qwen3-4B DAPO (residual_mcpo vs logit_sum_ridge) ===", flush=True)
+    handles = [(j[0], run_rl_and_eval.spawn(*j, seed)) for j in jobs]
+    results: dict[str, Any] = {}
+    for preset, h in handles:
+        try:
+            results[preset] = h.get()
+        except Exception as exc:
+            traceback.print_exc()
+            results[preset] = {"preset": preset, "status": f"FAILED: {exc}"}
+
+    out = {
+        "campaign": "qwen_dapo_head2head",
+        "seed": seed,
+        "total_hrs": round((time.monotonic() - t_start) / 3600.0, 2),
+        "results": results,
+    }
+    out_dir = Path("/vol/evals/residual_mcpo_campaign")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_file = out_dir / "QWEN_DAPO_HEAD2HEAD_SUMMARY.json"
+    out_file.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    vol.commit()
+    token = os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_HUB_TOKEN")
+    if token:
+        try:
+            from huggingface_hub import HfApi
+            HfApi(token=token).upload_file(
+                repo_id=HF_ARCHIVE_REPO,
+                repo_type="model",
+                path_or_fileobj=str(out_file),
+                path_in_repo="evals/residual_mcpo_campaign/QWEN_DAPO_HEAD2HEAD_SUMMARY.json",
+            )
+        except Exception as exc:
+            print(f"[qwen_dapo_head2head] HF upload warning: {exc}", flush=True)
+    print(json.dumps(out, indent=2), flush=True)
+    return out
+
+
 @app.local_entrypoint()
 def main(
     mode: str = "all",
@@ -643,6 +699,11 @@ def main(
     skip_stage2: bool = False,
     seed: int = 42,
 ) -> None:
+    if mode == "qwen_dapo_head2head":
+        print(f"[modal_residual_pipeline] Launching Qwen3-4B DAPO head-to-head: residual_mcpo vs logit_sum_ridge (seed={seed})...", flush=True)
+        call = orchestrate_qwen_dapo_head2head.spawn(seed=seed)
+        print(f"[modal_residual_pipeline] Detached qwen_dapo_head2head spawned! call_id={call.object_id}", flush=True)
+        return
     if mode == "single_ridge":
         print(f"[modal_residual_pipeline] Launching single SmolLM3-3B DAPO logit_sum_ridge run (seed={seed})...", flush=True)
         call = run_rl_and_eval.spawn(
