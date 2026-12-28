@@ -753,6 +753,152 @@ def orchestrate_phase2(
     return out
 
 
+@app.function(
+    image=cpu_image,
+    cpu=2,
+    memory=4096,
+    timeout=3600,
+    volumes={"/vol": vol},
+    secrets=[hf_secret],
+)
+def sync_stage1_to_hf(seed: int = 42) -> dict[str, Any]:
+    """Cheap CPU-only sync (~$0.01) of Stage-1 runs (`mean_mcpo_patched` + `residual_mcpo`) to HF."""
+    vol.reload()
+    targets = [
+        ("smollm3_3b", "dapo", "mean_mcpo_patched"),
+        ("smollm3_3b", "dapo", "residual_mcpo"),
+        ("qwen3_4b", "dapo", "mean_mcpo_patched"),
+        ("qwen3_4b", "dapo", "residual_mcpo"),
+    ]
+    status: dict[str, Any] = {}
+    for model_key, dataset, critic in targets:
+        run_name = f"{dataset}_{model_key}_{critic}_bs32_s{seed}"
+        eval_label = f"{run_name}_final"
+        try:
+            ok = _upload_run_artifacts_to_hf(run_name, dataset, model_key, critic, seed, eval_label)
+            status[run_name] = "UPLOADED" if ok else "SKIPPED"
+            print(f"[hf-sync] {run_name}: {status[run_name]}", flush=True)
+        except Exception as exc:
+            status[run_name] = f"FAILED: {exc}"
+            print(f"[hf-sync] {run_name}: {status[run_name]}", flush=True)
+    return status
+
+
+@app.function(
+    image=gpu_image,
+    gpu="H100",
+    cpu=4,
+    memory=32768,
+    timeout=7200,  # 2 hours max for single split or resume (~$4.40/hr)
+    volumes={"/vol": vol},
+)
+def run_eval_only(
+    model_key: str,
+    dataset: str,
+    critic: str,
+    seed: int = 42,
+    benchmarks: str = "",
+    trigger_hf_sync: bool = False,
+) -> dict[str, Any]:
+    """Lean eval-only H100 worker (4 CPU / 32 GiB RAM): runs requested split(s), skips cached ones, commits `/vol`."""
+    vol.reload()
+    t0 = time.monotonic()
+    run_name = f"{dataset}_{model_key}_{critic}_bs32_s{seed}"
+    eval_label = f"{run_name}_final"
+    if dataset == "dapo":
+        eval_cmd = [
+            "python3", "/opt/repo/modal_exp/slurm/eval_dapo_local.py",
+            "--model", model_key,
+            "--label", eval_label,
+            "--adapter-rel-path", f"runs/{run_name}/final",
+            "--suite", "mature_eval",
+        ]
+        if benchmarks:
+            eval_cmd += ["--benchmarks", benchmarks]
+    else:
+        eval_cmd = [
+            "python3", "/opt/repo/modal_exp/slurm/eval_unified_16k_local.py",
+            "--model", model_key,
+            "--method", eval_label,
+            "--adapter-rel-path", f"runs/{run_name}/final",
+            "--mode", "all",
+        ]
+    print(f"[eval-only {run_name} {benchmarks or 'all'}] CMD: {' '.join(eval_cmd)}", flush=True)
+    subprocess.run(eval_cmd, check=True, cwd="/opt/repo")
+    vol.commit()
+    eval_info = _extract_eval_headline(dataset, eval_label)
+    if trigger_hf_sync:
+        sync_stage1_to_hf.spawn(seed=seed)
+    res = {
+        "run_name": run_name,
+        "benchmarks": benchmarks or "all",
+        "eval_hrs": round((time.monotonic() - t0) / 3600.0, 2),
+        **eval_info,
+    }
+    print(f"[eval-only {run_name} {benchmarks or 'all'}] DONE in {res['eval_hrs']}h", flush=True)
+    return res
+
+
+@app.function(
+    image=cpu_image,
+    cpu=2,
+    memory=4096,
+    timeout=10800,
+    volumes={"/vol": vol},
+    secrets=[hf_secret],
+)
+def orchestrate_parallel_dapo_eval(
+    model_key: str = "qwen3_4b",
+    critic: str = "mean_mcpo_patched",
+    splits: str = "aime24,aime25,aime26,gpqa_diamond",
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Fan out remaining DAPO mature_eval splits in parallel on lean H100s, assemble summary.json, and sync HF."""
+    t0 = time.monotonic()
+    split_list = [s.strip() for s in splits.split(",") if s.strip()]
+    print(f"[parallel-eval] Launching {len(split_list)} parallel lean H100s for {model_key}/{critic}: {split_list}", flush=True)
+    handles = [
+        (sp, run_eval_only.spawn(model_key, "dapo", critic, seed=seed, benchmarks=sp, trigger_hf_sync=False))
+        for sp in split_list
+    ]
+    results: dict[str, Any] = {}
+    for sp, h in handles:
+        results[sp] = h.get()
+        print(f"[parallel-eval] Split {sp} finished in {results[sp].get('eval_hrs')}h", flush=True)
+
+    # Reload volume after all workers commit, assemble mature_eval/summary.json on CPU!
+    vol.reload()
+    run_name = f"dapo_{model_key}_{critic}_bs32_s{seed}"
+    eval_label = f"{run_name}_final"
+    out_dir = Path("/vol/evals/dapo_17k") / eval_label / "mature_eval"
+    expected = ["dapo_val", "olympiad_math", "aime24", "aime25", "aime26", "gpqa_diamond"]
+    benchmarks_dict: dict[str, Any] = {}
+    for bname in expected:
+        bf = out_dir / f"{bname}_summary.json"
+        if not bf.is_file():
+            raise RuntimeError(f"Missing expected split summary {bf}")
+        benchmarks_dict[bname] = json.loads(bf.read_text())
+    summary = {
+        "label": eval_label,
+        "suite": "mature_eval",
+        "thinking": True,
+        "vllm_version": "0.17.1",
+        "benchmarks": benchmarks_dict,
+    }
+    (out_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    vol.commit()
+    headline = _extract_eval_headline("dapo", eval_label)
+    print(f"[parallel-eval] ASSEMBLED summary.json -> ext_avg@1={headline.get('ext_avg_at1')} in_dom@1={headline.get('in_dom_at1')} (wall={round((time.monotonic()-t0)/60.0, 1)}m)", flush=True)
+
+    hf_status = sync_stage1_to_hf.local(seed=seed)
+    return {
+        "run_name": run_name,
+        "wall_min": round((time.monotonic() - t0) / 60.0, 1),
+        "headline": headline,
+        "hf_sync": hf_status,
+    }
+
+
 @app.local_entrypoint()
 def main(
     mode: str = "all",
@@ -763,6 +909,23 @@ def main(
     skip_stage2: bool = False,
     seed: int = 42,
 ) -> None:
+    if mode == "eval_qwen_patched_parallel":
+        print(f"[modal_residual_pipeline] Launching 4x parallel lean H100s (aime24/25/26 + gpqa) for Qwen3-4B mean_mcpo_patched (seed={seed})...", flush=True)
+        call = orchestrate_parallel_dapo_eval.spawn(
+            model_key="qwen3_4b", critic="mean_mcpo_patched", splits="aime24,aime25,aime26,gpqa_diamond", seed=seed
+        )
+        print(f"[modal_residual_pipeline] Detached eval_qwen_patched_parallel spawned! call_id={call.object_id}", flush=True)
+        return
+    if mode == "eval_qwen_patched":
+        print(f"[modal_residual_pipeline] Resuming lean eval-only H100 (4 CPU / 32 GiB) for Qwen3-4B mean_mcpo_patched (seed={seed})...", flush=True)
+        call = run_eval_only.spawn("qwen3_4b", "dapo", "mean_mcpo_patched", seed=seed, trigger_hf_sync=True)
+        print(f"[modal_residual_pipeline] Detached eval_qwen_patched spawned! call_id={call.object_id}", flush=True)
+        return
+    if mode == "sync_hf":
+        print(f"[modal_residual_pipeline] Launching cheap CPU-only HF sync for all 6 Stage-1 runs (seed={seed})...", flush=True)
+        call = sync_stage1_to_hf.spawn(seed=seed)
+        print(f"[modal_residual_pipeline] Detached sync_hf spawned! call_id={call.object_id}", flush=True)
+        return
     if mode == "qwen_dapo_patched":
         print(f"[modal_residual_pipeline] Launching Qwen3-4B DAPO mean_mcpo_patched (seed={seed})...", flush=True)
         call = run_rl_and_eval.spawn(
