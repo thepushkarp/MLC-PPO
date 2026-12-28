@@ -763,6 +763,13 @@ def main(
     skip_stage2: bool = False,
     seed: int = 42,
 ) -> None:
+    if mode == "qwen_dapo_patched":
+        print(f"[modal_residual_pipeline] Launching Qwen3-4B DAPO mean_mcpo_patched (seed={seed})...", flush=True)
+        call = run_rl_and_eval.spawn(
+            "run5c_qwen3_dapo_patched", "qwen3_4b", "dapo", "mean_mcpo_patched", 3e-4, 3e-5, 0.45, 32, seed
+        )
+        print(f"[modal_residual_pipeline] Detached qwen_dapo_patched spawned! call_id={call.object_id}", flush=True)
+        return
     if mode == "phase2":
         print(f"[modal_residual_pipeline] Launching Phase 2 for winner={winner!r} (include_qwen_dapo={include_qwen_dapo}, seed={seed})...", flush=True)
         call = orchestrate_phase2.spawn(winner=winner, include_qwen_dapo=include_qwen_dapo, seed=seed)
