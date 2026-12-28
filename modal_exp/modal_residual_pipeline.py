@@ -187,7 +187,7 @@ def _upload_run_artifacts_to_hf(
                 repo_type="model",
                 folder_path=str(mdir),
                 path_in_repo=f"{hf_ckpt_base}/{milestone}",
-                ignore_patterns=["train_state.pt", "*.tmp", ".DS_Store"],
+                ignore_patterns=["train_state.pt", "*.tmp", ".DS_Store", "README.md"],
             )
 
     for fname in ("run_config.json", "metrics.jsonl", "train_summary.json"):
@@ -302,9 +302,8 @@ def run_stage0_offline(model_key: str = "smollm3_3b", num_steps: int = 24, seed:
     image=gpu_image,
     gpu="H100",
     cpu=12,
-    memory=65536,
+    memory=131072,
     timeout=36000,  # 10 hours max per single H100 run + eval
-    retries=modal.Retries(max_retries=1, initial_delay=15.0),
     volumes={"/vol": vol},
     secrets=[hf_secret],
 )
@@ -691,14 +690,84 @@ def orchestrate_qwen_dapo_head2head(
     return out
 
 
+@app.function(
+    image=cpu_image,
+    cpu=2,
+    memory=4096,
+    timeout=36000,
+    volumes={"/vol": vol},
+    secrets=[hf_secret],
+)
+def orchestrate_phase2(
+    winner: str,
+    mlp_lr: float = 3e-4,
+    depth_lr: float = 3e-5,
+    include_qwen_dapo: bool = False,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Run Phase 2 (remaining cells for full 6/6 matrix) with the Phase-1 winning critic."""
+    t_start = time.monotonic()
+    jobs = [
+        (f"p2_olmo3_dapo_{winner}",   "olmo3_7b",   "dapo", winner, mlp_lr, depth_lr, 0.40, 16),
+        (f"p2_olmo3_guru_{winner}",   "olmo3_7b",   "guru", winner, mlp_lr, depth_lr, 0.40, 16),
+        (f"p2_qwen3_guru_{winner}",   "qwen3_4b",   "guru", winner, mlp_lr, depth_lr, 0.45, 32),
+        (f"p2_smollm3_guru_{winner}", "smollm3_3b", "guru", winner, mlp_lr, depth_lr, 0.45, 32),
+    ]
+    if include_qwen_dapo:
+        jobs.append((f"p2_qwen3_dapo_{winner}", "qwen3_4b", "dapo", winner, mlp_lr, depth_lr, 0.45, 32))
+    print(f"=== PHASE 2: LAUNCHING {len(jobs)} PARALLEL H100s FOR WINNER={winner!r} ===", flush=True)
+    handles = [(j[0], run_rl_and_eval.spawn(*j, seed)) for j in jobs]
+    results: dict[str, Any] = {}
+    for preset, h in handles:
+        try:
+            results[preset] = h.get()
+        except Exception as exc:
+            traceback.print_exc()
+            results[preset] = {"preset": preset, "status": f"FAILED: {exc}"}
+
+    out = {
+        "campaign": f"phase2_{winner}",
+        "winner": winner,
+        "seed": seed,
+        "total_hrs": round((time.monotonic() - t_start) / 3600.0, 2),
+        "results": results,
+    }
+    out_dir = Path("/vol/evals/residual_mcpo_campaign")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_file = out_dir / f"PHASE2_{winner.upper()}_SUMMARY.json"
+    out_file.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    vol.commit()
+    token = os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_HUB_TOKEN")
+    if token:
+        try:
+            from huggingface_hub import HfApi
+            HfApi(token=token).upload_file(
+                repo_id=HF_ARCHIVE_REPO,
+                repo_type="model",
+                path_or_fileobj=str(out_file),
+                path_in_repo=f"evals/residual_mcpo_campaign/PHASE2_{winner.upper()}_SUMMARY.json",
+            )
+        except Exception as exc:
+            print(f"[phase2] HF upload warning: {exc}", flush=True)
+    print(json.dumps(out, indent=2), flush=True)
+    return out
+
+
 @app.local_entrypoint()
 def main(
     mode: str = "all",
+    winner: str = "logit_sum_ridge",
+    include_qwen_dapo: bool = False,
     include_patched_control: bool = True,
     skip_stage0: bool = False,
     skip_stage2: bool = False,
     seed: int = 42,
 ) -> None:
+    if mode == "phase2":
+        print(f"[modal_residual_pipeline] Launching Phase 2 for winner={winner!r} (include_qwen_dapo={include_qwen_dapo}, seed={seed})...", flush=True)
+        call = orchestrate_phase2.spawn(winner=winner, include_qwen_dapo=include_qwen_dapo, seed=seed)
+        print(f"[modal_residual_pipeline] Detached phase2 spawned! call_id={call.object_id}", flush=True)
+        return
     if mode == "qwen_dapo_head2head":
         print(f"[modal_residual_pipeline] Launching Qwen3-4B DAPO head-to-head: residual_mcpo vs logit_sum_ridge (seed={seed})...", flush=True)
         call = orchestrate_qwen_dapo_head2head.spawn(seed=seed)
