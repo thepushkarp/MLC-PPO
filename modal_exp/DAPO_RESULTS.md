@@ -45,7 +45,6 @@ Combines the 8 verified arms from `exp/modal-icml27` (PR #2) with our 2 new `exp
 | **`prompt_v0` (36L `t=0`)** | 77.25 | **72.33** | 60.83 | 48.33 | 53.54 | 54.23 | 52.65 | 57.54 | +1.55 |
 | **`dr_grpo` (`G=4`, no `/std`)** | 77.88 | 71.81 | 58.75 | 48.54 | 51.46 | 52.92 | 53.28 | 56.77 | +0.78 |
 | **`mean_mcpo_patched` (36L patched, `s42`)** | 76.12 | 70.85 | 61.25 | 48.75 | **55.21** | 55.07 | 52.78 | 57.77 | +1.78 |
-| **`residual_mcpo` (1-band res, `s42`)** | 74.12 | 70.40 | 60.42 | 43.96 | 50.21 | 51.53 | 52.90 | 55.58 | -0.41 |
 
 ### B2. Unbiased Combinatorial `pass@k` + `DAPO Val` Length / Truncation / Loop Diagnostics
 
@@ -59,7 +58,6 @@ Combines the 8 verified arms from `exp/modal-icml27` (PR #2) with our 2 new `exp
 | **`prompt_v0`** | 77.3 / 83.3 / 87.0 (8,857 / 14.0% / 2.1%) | **72.3 / 76.7** / 80.0 | 52.7 / 60.7 / 67.2 | 54.2 / 61.3 / 67.7 / **73.0 / 77.8** |
 | **`dr_grpo`** | 77.9 / **84.3 / 87.5** (9,045 / 13.0% / 0.6%) | 71.8 / 76.0 / 79.7 | 53.3 / 61.9 / 68.7 | 52.9 / 61.1 / 67.1 / 71.7 / 75.6 |
 | **`mean_mcpo_patched`** | 76.1 / 82.8 / 87.0 (8,858 / 15.5% / 1.5%) | 70.8 / 76.0 / **80.6** | 52.8 / 61.0 / 69.2 | 55.1 / 63.1 / 68.6 / 72.9 / 76.7 |
-| **`residual_mcpo`** | 74.1 / 80.5 / 84.5 (9,368 / 17.4% / 2.1%) | 70.4 / 75.3 / 79.4 | 52.9 / 62.0 / 68.7 | 51.5 / 60.3 / 67.2 / 72.0 / 74.4 |
 
 *Note on verifier split: `Table A` uses `grade_u16k_math_single` for exact parity with PR #2's GURU Table 2; `Table B` uses `grade_trl_math_single` (`math-verify==0.9.0`, `LatexExtractionConfig(boxed="all", units=True)`), which accounts for the baseline `Olympiad-674` level difference (`63.5%` vs `70.3%`). All comparisons within each table use the identical verifier.*
 
