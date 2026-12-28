@@ -155,16 +155,17 @@ def test_logit_sum_ridge_learns_separable_signal() -> None:
     torch.manual_seed(42)
     ridge = LogitSumLinearRidge(num_layers=4, hidden_size=8, lambdas=(1e-2, 1e-1), replay_steps=4, lbfgs_iters=20, device="cpu")
     true_w = torch.randn(4, 1, 8)
-    for step in range(4):
-        x = torch.randn(16, 4, 6, 8)
-        scores = (x * true_w.unsqueeze(0)).sum(dim=(1, 3)).mean(dim=1)
+    for step in range(5):
+        # Shared trajectory signal + per-token variation (mirrors real prefix rollouts)
+        latent = torch.randn(32, 4, 1, 8)
+        x = latent + 0.25 * torch.randn(32, 4, 6, 8)
+        scores = (latent * true_w.unsqueeze(0)).sum(dim=(1, 2, 3))
         rewards = (scores > 0).float().tolist()
-        lengths = [100] * 16
-        if step >= 2:
+        lengths = [100] * 32
+        if step == 4:
             preds = ridge.predict_selected(x).mean(dim=1)
             acc = ((preds > 0.5).float() == torch.tensor(rewards)).float().mean().item()
-            if step == 3:
-                assert acc >= 0.75, f"Expected Ridge probe to learn separable signal, got acc={acc:.2f}"
+            assert acc >= 0.80, f"Expected Ridge probe to learn separable signal, got acc={acc:.2f}"
         ridge.observe_and_fit(x, rewards, lengths)
 
 
