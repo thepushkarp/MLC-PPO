@@ -109,6 +109,20 @@ def _build_lcb_prompt(row: dict[str, Any]) -> str:
     )
 
 
+def _model_snapshot_complete(target: Path) -> bool:
+    """Verify config AND all safetensors weight shards exist (catches interrupted downloads)."""
+    if not (target / "config.json").is_file():
+        return False
+    idx = target / "model.safetensors.index.json"
+    if idx.is_file():
+        try:
+            wmap = json.loads(idx.read_text()).get("weight_map", {})
+            return bool(wmap) and all((target / fn).is_file() for fn in set(wmap.values()))
+        except Exception:
+            return False
+    return any(target.glob("*.safetensors"))
+
+
 def prep_models(model_keys: list[str] | None = None) -> dict[str, str]:
     from huggingface_hub import snapshot_download
 
@@ -119,8 +133,8 @@ def prep_models(model_keys: list[str] | None = None) -> dict[str, str]:
         spec = get_model_spec(mk)
         target = spec.local_dir
         shared_snap = SHARED_HF_HUB / spec.shared_hub_dirname / "snapshots" / spec.revision
-        if not (target / "config.json").is_file():
-            if (shared_snap / "config.json").is_file():
+        if not _model_snapshot_complete(target):
+            if _model_snapshot_complete(shared_snap):
                 if target.is_symlink():
                     target.unlink()
                 target.symlink_to(shared_snap)
@@ -128,13 +142,14 @@ def prep_models(model_keys: list[str] | None = None) -> dict[str, str]:
             else:
                 print(f"[models] Downloading {spec.hf_repo}@{spec.revision[:12]} -> {target}...", flush=True)
                 snapshot_download(spec.hf_repo, revision=spec.revision, local_dir=str(target))
+                assert _model_snapshot_complete(target), f"Incomplete download in {target}"
         else:
             print(f"[models] Ready: {target}", flush=True)
         ready[mk] = str(target)
 
         if mk == "qwen3_4b":
             eagle_target = MODELS_DIR / "qwen3_4b_eagle3"
-            if not (eagle_target / "config.json").is_file():
+            if not _model_snapshot_complete(eagle_target):
                 print(f"[models] Downloading {QWEN3_EAGLE3_MODEL} -> {eagle_target}...", flush=True)
                 snapshot_download(QWEN3_EAGLE3_MODEL, local_dir=str(eagle_target))
             else:

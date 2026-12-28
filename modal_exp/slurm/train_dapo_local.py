@@ -19,8 +19,10 @@ if str(REPO_ROOT) not in sys.path:
 
 from modal_exp.common import detect_repetition_loop
 from modal_exp.slurm.critic_heads import (
+    LogitSumLinearRidge,
     NEW_CRITIC_NAMES,
     StreamingLayerTap,
+    StreamingRidgeTap,
     build_new_critic,
     compute_rich_critic_diagnostics,
     critic_tap_mode,
@@ -338,9 +340,10 @@ def train_dapo(args: argparse.Namespace) -> int:
     spec = get_model_spec(args.model)
     batch_size = args.batch_size
     mini_batch_size = args.mini_batch_size if args.mini_batch_size > 0 else batch_size
-    valid_critics = {"mean_mcpo", "prompt_v0", "final_head", "l19_mlp", "l19_v0", "poise_l19", "batch_loo", "dr_grpo"} | set(NEW_CRITIC_NAMES)
+    valid_critics = {"mean_mcpo", "prompt_v0", "final_head", "l19_mlp", "l19_v0", "poise_l19", "batch_loo", "dr_grpo", "logit_sum_ridge"} | set(NEW_CRITIC_NAMES)
     assert critic in valid_critics
     is_new_critic = critic in NEW_CRITIC_NAMES
+    is_ridge_critic = critic == "logit_sum_ridge"
     assert batch_size % mini_batch_size == 0
     if critic == "dr_grpo":
         assert batch_size % args.group_size == 0
@@ -434,9 +437,19 @@ def train_dapo(args: argparse.Namespace) -> int:
     critic_net = None
     critic_layers: list[int] = []
     poise_bank = None
+    ridge_probe = None
     policy_optimizer = torch.optim.AdamW(trainable, lr=args.learning_rate, weight_decay=0.0)
     critic_optimizer = None
-    if is_new_critic:
+    if is_ridge_critic:
+        ridge_probe = LogitSumLinearRidge(
+            num_layers=num_layers,
+            hidden_size=hidden_size,
+            lambdas=(1e-3, 1e-2, 1e-1),
+            replay_steps=8,
+            lbfgs_iters=30,
+            device=device,
+        )
+    elif is_new_critic:
         critic_net, critic_optimizer = build_new_critic(
             critic,
             hidden_size=hidden_size,
@@ -491,6 +504,8 @@ def train_dapo(args: argparse.Namespace) -> int:
                 critic_net.bias_calibrated = bool(st.get("critic_bias_calibrated", True))
         if poise_bank is not None and st.get("poise_state") is not None:
             poise_bank.load_state_dict(st["poise_state"])
+        if ridge_probe is not None and st.get("ridge_state") is not None:
+            ridge_probe.load_state_dict(st["ridge_state"])
         if st.get("torch_rng") is not None:
             torch.set_rng_state(st["torch_rng"])
         if st.get("cuda_rng") is not None:
@@ -574,6 +589,7 @@ def train_dapo(args: argparse.Namespace) -> int:
             "critic_opt": critic_optimizer.state_dict() if critic_optimizer is not None else None,
             "critic_bias_calibrated": bool(getattr(critic_net, "bias_calibrated", False)) if is_new_critic else False,
             "poise_state": poise_bank.state_dict() if poise_bank is not None else None,
+            "ridge_state": ridge_probe.state_dict() if ridge_probe is not None else None,
             "torch_rng": torch.get_rng_state(),
             "cuda_rng": torch.cuda.get_rng_state_all(),
         }
@@ -703,7 +719,14 @@ def train_dapo(args: argparse.Namespace) -> int:
             poise_scalars: list[dict[str, float]] = []
 
             from contextlib import nullcontext
-            tap_ctx = StreamingLayerTap(model, mode=critic_tap_mode(critic)) if is_new_critic else nullcontext()
+            if is_ridge_critic:
+                tap_ctx = StreamingRidgeTap(model, ridge_probe, subsample_k=32)
+            elif is_new_critic:
+                tap_ctx = StreamingLayerTap(model, mode=critic_tap_mode(critic))
+            else:
+                tap_ctx = nullcontext()
+            ridge_sub_list: list[Any] = []
+            ridge_base_list: list[Any] = []
             with torch.no_grad(), tap_ctx as tap:
                 for idx_f, item in enumerate(flat_items):
                     p_ids = item["prompt_ids"]
@@ -739,7 +762,11 @@ def train_dapo(args: argparse.Namespace) -> int:
                     tis_total_count += len(c_ids)
 
                     c_feats: Any = []
-                    if tap is not None:
+                    if is_ridge_critic and tap is not None:
+                        r_base, r_sub = tap.pop_result()
+                        ridge_base_list.append(r_base)
+                        ridge_sub_list.append(r_sub)
+                    elif tap is not None:
                         c_feats = tap.pop_features()
                     elif critic_net is not None:
                         if is_prompt_only:
@@ -789,6 +816,21 @@ def train_dapo(args: argparse.Namespace) -> int:
                 for ro, bv in zip(rollouts, b_vals):
                     ro["baseline"] = torch.full((1, ro["length"]), float(bv), dtype=torch.float32)
                     ro["advantages"] = torch.full((1, ro["length"]), float(ro["reward"] - bv), dtype=torch.float32)
+            elif is_ridge_critic:
+                if not ridge_probe.fitted or any(rb is None for rb in ridge_base_list):
+                    b_vals = compute_batch_loo_baselines(rewards_list)
+                    for ro, bv in zip(rollouts, b_vals):
+                        ro["baseline"] = torch.full((1, ro["length"]), float(bv), dtype=torch.float32)
+                        ro["advantages"] = torch.full((1, ro["length"]), float(ro["reward"] - bv), dtype=torch.float32)
+                else:
+                    for ro, r_base in zip(rollouts, ridge_base_list):
+                        ro["baseline"] = r_base.float()
+                        ro["advantages"] = float(ro["reward"]) - r_base.float()
+                k_min = min(s.shape[1] for s in ridge_sub_list)
+                sub_stack = torch.stack([s[:, :k_min, :] for s in ridge_sub_list], dim=0)
+                poise_diag = ridge_probe.observe_and_fit(sub_stack, rewards_list, [ro["length"] for ro in rollouts])
+                ridge_sub_list.clear()
+                ridge_base_list.clear()
             elif is_new_critic:
                 if step == 1 and not critic_net.bias_calibrated:
                     b_vals = compute_batch_loo_baselines(rewards_list)
@@ -1019,7 +1061,7 @@ def main() -> None:
     p.add_argument(
         "--critic",
         required=True,
-        choices=["mean_mcpo", "prompt_v0", "final_head", "l19_mlp", "l19_v0", "poise_l19", "poise", "batch_loo", "dr_grpo"] + sorted(NEW_CRITIC_NAMES),
+        choices=["mean_mcpo", "prompt_v0", "final_head", "l19_mlp", "l19_v0", "poise_l19", "poise", "batch_loo", "dr_grpo", "logit_sum_ridge"] + sorted(NEW_CRITIC_NAMES),
     )
     p.add_argument("--spec-method", default="auto", choices=["auto", "eagle3", "ngram", "none"])
     p.add_argument("--token-budget", type=int, default=10_000_000)

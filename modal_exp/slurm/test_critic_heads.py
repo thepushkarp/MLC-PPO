@@ -20,6 +20,7 @@ from modal_exp.slurm.critic_heads import (
     PatchedMeanMCPO,
     ResidualMCPO,
     StreamingLayerTap,
+    StreamingRidgeTap,
     build_new_critic,
     compute_rich_critic_diagnostics,
     forward_new_critic,
@@ -167,6 +168,19 @@ def test_logit_sum_ridge_learns_separable_signal() -> None:
             acc = ((preds > 0.5).float() == torch.tensor(rewards)).float().mean().item()
             assert acc >= 0.85, f"Expected Ridge probe to learn separable signal, got acc={acc:.2f}"
         ridge.observe_and_fit(x, rewards, lengths)
+
+    # Also verify StreamingRidgeTap matches ridge.predict_selected on exact pre-action positions
+    backbone = _DummyBackbone(num_layers=2, d=4)
+    x_in = torch.randn(1, 14, 4)
+    with StreamingRidgeTap(backbone, ridge, rms_eps=1e-6, subsample_k=4, token_chunk=3) as rtap:
+        rtap.prepare(start=5, length=8)
+        backbone(x_in)
+        base_full, sub_k = rtap.pop_result()
+    assert base_full is not None and base_full.shape == (1, 8)
+    assert sub_k.shape == (2, 4, 4)
+    k_idx = [1, 3, 5, 7]
+    ref_k = ridge.predict_selected(sub_k.unsqueeze(0))
+    assert torch.allclose(base_full[:, k_idx], ref_k, atol=1e-3), f"Mismatch: {base_full[:, k_idx]} vs {ref_k}"
 
 
 def test_compile_all_scripts_and_notebook() -> None:

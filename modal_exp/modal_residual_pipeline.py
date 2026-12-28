@@ -321,6 +321,8 @@ def run_rl_and_eval(
 ) -> dict[str, Any]:
     """Run one 10M-token RL training job + its locked 16k eval on 1x H100, commit `/vol`, upload to HF."""
     vol.reload()
+    if critic == "logit_sum_ridge":
+        subprocess.run(["python3", "/opt/repo/modal_exp/slurm/test_critic_heads.py"], check=True, cwd="/opt/repo")
     t0 = time.monotonic()
     run_name = f"{dataset}_{model_key}_{critic}_bs32_s{seed}"
     eval_label = f"{run_name}_final"
@@ -573,13 +575,79 @@ def orchestrate_all(
     return report
 
 
+@app.function(
+    image=cpu_image,
+    cpu=2,
+    memory=4096,
+    timeout=54000,
+    volumes={"/vol": vol},
+    secrets=[hf_secret],
+)
+def orchestrate_olmo_and_ridge(
+    mlp_lr: float = 3e-4,
+    depth_lr: float = 3e-5,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Repair OLMo-3-7B shards on CPU, then run OLMo3 (DAPO+GURU) residual + SmolLM3 DAPO logit_sum_ridge."""
+    t_start = time.monotonic()
+    print("=== [1/2] CPU MODEL INTEGRITY REPAIR (olmo3_7b) ===", flush=True)
+    prep_assets.remote("olmo3_7b")
+
+    jobs = [
+        ("run3_olmo3_dapo_residual",   "olmo3_7b",   "dapo", "residual_mcpo",   mlp_lr, depth_lr, 0.40, 16),
+        ("run4_olmo3_guru_residual",   "olmo3_7b",   "guru", "residual_mcpo",   mlp_lr, depth_lr, 0.40, 16),
+        ("run1b_smollm3_dapo_ridge",   "smollm3_3b", "dapo", "logit_sum_ridge", mlp_lr, depth_lr, 0.45, 32),
+    ]
+    print("=== [2/2] LAUNCHING 3 PARALLEL H100s (OLMo3 DAPO/GURU residual + SmolLM3 DAPO logit_sum_ridge) ===", flush=True)
+    handles = [(j[0], run_rl_and_eval.spawn(*j, seed)) for j in jobs]
+    results: dict[str, Any] = {}
+    for preset, h in handles:
+        try:
+            results[preset] = h.get()
+        except Exception as exc:
+            traceback.print_exc()
+            results[preset] = {"preset": preset, "status": f"FAILED: {exc}"}
+
+    out = {
+        "campaign": "olmo_and_ridge",
+        "seed": seed,
+        "total_hrs": round((time.monotonic() - t_start) / 3600.0, 2),
+        "results": results,
+    }
+    out_dir = Path("/vol/evals/residual_mcpo_campaign")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_file = out_dir / "OLMO_AND_RIDGE_SUMMARY.json"
+    out_file.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    vol.commit()
+    token = os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_HUB_TOKEN")
+    if token:
+        try:
+            from huggingface_hub import HfApi
+            HfApi(token=token).upload_file(
+                repo_id=HF_ARCHIVE_REPO,
+                repo_type="model",
+                path_or_fileobj=str(out_file),
+                path_in_repo="evals/residual_mcpo_campaign/OLMO_AND_RIDGE_SUMMARY.json",
+            )
+        except Exception as exc:
+            print(f"[olmo_and_ridge] HF upload warning: {exc}", flush=True)
+    print(json.dumps(out, indent=2), flush=True)
+    return out
+
+
 @app.local_entrypoint()
 def main(
+    mode: str = "all",
     include_patched_control: bool = True,
     skip_stage0: bool = False,
     skip_stage2: bool = False,
     seed: int = 42,
 ) -> None:
+    if mode == "olmo_and_ridge":
+        print(f"[modal_residual_pipeline] Launching OLMo3 repair + OLMo3 (DAPO/GURU) residual + SmolLM3 DAPO logit_sum_ridge (seed={seed})...", flush=True)
+        call = orchestrate_olmo_and_ridge.spawn(seed=seed)
+        print(f"[modal_residual_pipeline] Detached orchestrator spawned! call_id={call.object_id}", flush=True)
+        return
     print(
         f"[modal_residual_pipeline] Launching self-sufficient server-side pipeline "
         f"(include_patched_control={include_patched_control}, skip_stage0={skip_stage0}, skip_stage2={skip_stage2}, seed={seed})...",

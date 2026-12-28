@@ -692,4 +692,138 @@ class LogitSumLinearRidge:
             self.biases[j] = float(b_param.detach().item())
 
         self.fitted = True
-        return {"ridge/selected_lambda": self.lambdas[self.best_idx]}
+        w_sel = self.weights[self.best_idx].reshape(self.num_layers, self.hidden_size)
+        layer_norms = w_sel.norm(dim=-1)
+        b1 = max(1, self.num_layers // 3)
+        b2 = max(b1 + 1, (2 * self.num_layers) // 3)
+        return {
+            "ridge/selected_lambda": float(self.lambdas[self.best_idx]),
+            "ridge/bias_b0": float(self.biases[self.best_idx]),
+            "ridge/norm_early": float(layer_norms[:b1].mean().item()),
+            "ridge/norm_mid": float(layer_norms[b1:b2].mean().item()),
+            "ridge/norm_late": float(layer_norms[b2:].mean().item()),
+        }
+
+    def selected_layer_weights(self) -> tuple[torch.Tensor, float]:
+        """Return `(U_selected [L, d], bias)` on `self.device` for streaming per-token inference."""
+        u = self.weights[self.best_idx].reshape(self.num_layers, self.hidden_size).to(self.device)
+        return u, float(self.biases[self.best_idx])
+
+    def state_dict(self) -> dict[str, Any]:
+        return {
+            "mu": self.mu.cpu() if self.mu is not None else None,
+            "sigma": self.sigma.cpu() if self.sigma is not None else None,
+            "weights": [w.cpu() for w in self.weights],
+            "biases": list(self.biases),
+            "oos_bce_hist": [list(h) for h in self.oos_bce_hist],
+            "best_idx": int(self.best_idx),
+            "buffer": [(x.cpu(), y.cpu(), w.cpu()) for x, y, w in self.buffer],
+            "fitted": bool(self.fitted),
+        }
+
+    def load_state_dict(self, st: dict[str, Any]) -> None:
+        self.mu = st["mu"].to(self.device) if st.get("mu") is not None else None
+        self.sigma = st["sigma"].to(self.device) if st.get("sigma") is not None else None
+        self.weights = [w.to(self.device) for w in st["weights"]]
+        self.biases = [float(b) for b in st["biases"]]
+        self.oos_bce_hist = [list(h) for h in st["oos_bce_hist"]]
+        self.best_idx = int(st["best_idx"])
+        self.buffer = [(x.cpu(), y.cpu(), w.cpu()) for x, y, w in st["buffer"]]
+        self.fitted = bool(st["fitted"])
+
+
+class StreamingRidgeTap:
+    """Zero-cache streaming hook for online RL `logit_sum_ridge`.
+
+    Inside the existing no-grad old-logprob forward pass (`output_hidden_states=False`):
+      1. Applies parameter-free FP32 `RMSNorm_0` to every block `0..L-1`.
+      2. If `ridge.fitted`, streams exact full-sequence logit `Z(t) += x_std(t) @ u_l`
+         in 4096-token chunks (`< 30 MB` transient VRAM) so ALL tokens get exact baselines.
+      3. Captures `K=32` stratified pre-action tokens (`[L, K, d]` BF16, ~5 MB/trajectory)
+         for L-BFGS Ridge replay fitting after the batch finishes.
+    """
+
+    def __init__(
+        self,
+        model: nn.Module,
+        ridge: LogitSumLinearRidge,
+        rms_eps: float | None = None,
+        subsample_k: int = 32,
+        token_chunk: int = 4096,
+    ) -> None:
+        self.layers = get_transformer_layers(model)
+        self.num_layers = len(self.layers)
+        self.ridge = ridge
+        self.rms_eps = resolve_backbone_rms_eps(model) if rms_eps is None else float(rms_eps)
+        self.subsample_k = int(subsample_k)
+        self.token_chunk = int(token_chunk)
+        self._handles: list[Any] = []
+        self._u_sel: torch.Tensor | None = None
+        self._b_sel: float = 0.0
+        self._start: int = 0
+        self._length: int = 0
+        self._k_idx: torch.Tensor | None = None
+        self._z_acc: torch.Tensor | None = None
+        self._sub_layers: list[torch.Tensor] = []
+
+    def prepare(self, start: int, length: int) -> None:
+        self._start = int(start)
+        self._length = int(length)
+        self._k_idx = torch.tensor(stratified_token_indices(self._length, self.subsample_k), dtype=torch.long)
+        self._z_acc = None
+        self._sub_layers = []
+
+    def _make_hook(self, layer_idx: int):
+        inv_sqrt_l = 1.0 / math.sqrt(float(self.num_layers))
+
+        def _hook(_module: nn.Module, _inputs: Any, output: Any) -> None:
+            if self._length <= 0 or self._k_idx is None:
+                return
+            hidden = output[0] if isinstance(output, tuple) else output
+            h_slice = hidden[:, self._start : self._start + self._length, :].detach()  # [1, T, d]
+            x = rmsnorm_no_affine(h_slice, eps=self.rms_eps)  # [1, T, d] fp32
+
+            k_dev = self._k_idx.to(device=x.device)
+            self._sub_layers.append(x.index_select(dim=1, index=k_dev).to(dtype=torch.bfloat16).cpu())
+
+            if self._u_sel is not None and self.ridge.mu is not None and self.ridge.sigma is not None:
+                mu_l = self.ridge.mu[layer_idx].to(device=x.device, dtype=torch.float32)       # [1, d]
+                sig_l = self.ridge.sigma[layer_idx].to(device=x.device, dtype=torch.float32)   # [1, d]
+                u_l = self._u_sel[layer_idx].to(device=x.device, dtype=torch.float32)          # [d]
+                t_len = x.shape[1]
+                if self._z_acc is None:
+                    self._z_acc = torch.zeros((1, t_len), dtype=torch.float32, device=x.device)
+                for s in range(0, t_len, self.token_chunk):
+                    e = min(t_len, s + self.token_chunk)
+                    xc = ((x[:, s:e, :] - mu_l.unsqueeze(0)) / sig_l.unsqueeze(0)).clamp(-8.0, 8.0) * inv_sqrt_l
+                    self._z_acc[:, s:e].add_(torch.matmul(xc, u_l))
+
+        return _hook
+
+    def __enter__(self) -> "StreamingRidgeTap":
+        if self.ridge.fitted:
+            self._u_sel, self._b_sel = self.ridge.selected_layer_weights()
+        else:
+            self._u_sel, self._b_sel = None, 0.0
+        self._handles = [
+            self.layers[idx].register_forward_hook(self._make_hook(idx))
+            for idx in range(self.num_layers)
+        ]
+        return self
+
+    def __exit__(self, _exc_type, _exc, _tb) -> None:
+        for h in self._handles:
+            h.remove()
+        self._handles = []
+        self._z_acc = None
+        self._sub_layers = []
+
+    def pop_result(self) -> tuple[torch.Tensor | None, torch.Tensor]:
+        """Return `(baseline [1, T] fp32 on CPU or None if unfitted, sub_layers [L, K, d] bf16 on CPU)`."""
+        sub = torch.cat(self._sub_layers, dim=0)  # [L, K, d]
+        baseline: torch.Tensor | None = None
+        if self._z_acc is not None:
+            baseline = torch.sigmoid(self._z_acc + self._b_sel).clamp(0.02, 0.98).cpu()
+        self._z_acc = None
+        self._sub_layers = []
+        return baseline, sub

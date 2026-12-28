@@ -20,8 +20,10 @@ if str(REPO_ROOT) not in sys.path:
 
 from modal_exp.common import detect_repetition_loop
 from modal_exp.slurm.critic_heads import (
+    LogitSumLinearRidge,
     NEW_CRITIC_NAMES,
     StreamingLayerTap,
+    StreamingRidgeTap,
     build_new_critic,
     compute_rich_critic_diagnostics,
     critic_tap_mode,
@@ -402,9 +404,10 @@ def train_guru(args: argparse.Namespace) -> int:
     spec = get_model_spec(args.model)
     batch_size = args.batch_size
     mini_batch_size = args.mini_batch_size if args.mini_batch_size > 0 else batch_size
-    valid_critics = {"mean_mcpo", "final_head", "l19_mlp", "l19_v0", "prompt_v0", "poise_l19", "batch_loo", "dr_grpo"} | set(NEW_CRITIC_NAMES)
+    valid_critics = {"mean_mcpo", "final_head", "l19_mlp", "l19_v0", "prompt_v0", "poise_l19", "batch_loo", "dr_grpo", "logit_sum_ridge"} | set(NEW_CRITIC_NAMES)
     assert critic in valid_critics
     is_new_critic = critic in NEW_CRITIC_NAMES
+    is_ridge_critic = critic == "logit_sum_ridge"
     assert args.critic_reduction in {"seq_mean", "token_sum", "vosb_sum"}
     if critic == "poise_l19":
         assert batch_size % 2 == 0
@@ -501,9 +504,19 @@ def train_guru(args: argparse.Namespace) -> int:
     critic_net = None
     critic_layers: list[int] = []
     poise_bank = None
+    ridge_probe = None
     policy_optimizer = torch.optim.AdamW(trainable, lr=args.learning_rate, weight_decay=0.0)
     critic_optimizer = None
-    if is_new_critic:
+    if is_ridge_critic:
+        ridge_probe = LogitSumLinearRidge(
+            num_layers=num_layers,
+            hidden_size=hidden_size,
+            lambdas=(1e-3, 1e-2, 1e-1),
+            replay_steps=8,
+            lbfgs_iters=30,
+            device=device,
+        )
+    elif is_new_critic:
         critic_net, critic_optimizer = build_new_critic(
             critic,
             hidden_size=hidden_size,
@@ -557,6 +570,8 @@ def train_guru(args: argparse.Namespace) -> int:
                 critic_net.bias_calibrated = bool(st.get("critic_bias_calibrated", True))
         if poise_bank is not None and st.get("poise_state") is not None:
             poise_bank.load_state_dict(st["poise_state"])
+        if ridge_probe is not None and st.get("ridge_state") is not None:
+            ridge_probe.load_state_dict(st["ridge_state"])
         random.setstate(st["python_rng"])
         torch.set_rng_state(st["torch_rng"])
         torch.cuda.set_rng_state_all(st["cuda_rng"])
@@ -643,6 +658,7 @@ def train_guru(args: argparse.Namespace) -> int:
                 "critic_optimizer": critic_optimizer.state_dict() if critic_optimizer is not None else None,
                 "critic_bias_calibrated": bool(getattr(critic_net, "bias_calibrated", False)) if is_new_critic else False,
                 "poise_state": poise_bank.state_dict() if poise_bank is not None else None,
+                "ridge_state": ridge_probe.state_dict() if ridge_probe is not None else None,
                 "python_rng": random.getstate(),
                 "torch_rng": torch.get_rng_state(),
                 "cuda_rng": torch.cuda.get_rng_state_all(),
@@ -762,7 +778,14 @@ def train_guru(args: argparse.Namespace) -> int:
                 poise_p_vecs, poise_r_vecs, poise_scalars = [], [], []
 
                 from contextlib import nullcontext
-                tap_ctx = StreamingLayerTap(model, mode=critic_tap_mode(critic)) if is_new_critic else nullcontext()
+                if is_ridge_critic:
+                    tap_ctx = StreamingRidgeTap(model, ridge_probe, subsample_k=32)
+                elif is_new_critic:
+                    tap_ctx = StreamingLayerTap(model, mode=critic_tap_mode(critic))
+                else:
+                    tap_ctx = nullcontext()
+                ridge_sub_list: list[Any] = []
+                ridge_base_list: list[Any] = []
                 with torch.no_grad(), tap_ctx as tap:
                     for idx in range(len(batch_rows)):
                         p_ids = prompt_ids_list[idx]
@@ -801,7 +824,11 @@ def train_guru(args: argparse.Namespace) -> int:
                         z_final_cpu = None
                         z_depth_cpu = None
 
-                        if tap is not None:
+                        if is_ridge_critic and tap is not None:
+                            r_base, r_sub = tap.pop_result()
+                            ridge_base_list.append(r_base)
+                            ridge_sub_list.append(r_sub)
+                        elif tap is not None:
                             features_cpu = tap.pop_features()
                             if not (step == 1 and not critic_net.bias_calibrated):
                                 c_out = forward_new_critic(critic, critic_net, features_cpu, device)
@@ -885,6 +912,19 @@ def train_guru(args: argparse.Namespace) -> int:
                     extra_diag["dr_grpo/zero_group_frac"] = float(dr_zero_grp)
                     for ro, bval in zip(rollouts, dr_b):
                         ro["baseline"] = torch.full((1, ro["length"]), float(bval), dtype=torch.float32, device=device)
+                elif is_ridge_critic:
+                    if not ridge_probe.fitted or any(rb is None for rb in ridge_base_list):
+                        loo_b = compute_batch_loo_baselines(rewards_list)
+                        for ro, bval in zip(rollouts, loo_b):
+                            ro["baseline"] = torch.full((1, ro["length"]), float(bval), dtype=torch.float32, device=device)
+                    else:
+                        for ro, r_base in zip(rollouts, ridge_base_list):
+                            ro["baseline"] = r_base.to(device=device, dtype=torch.float32)
+                    k_min = min(s.shape[1] for s in ridge_sub_list)
+                    sub_stack = torch.stack([s[:, :k_min, :] for s in ridge_sub_list], dim=0)
+                    extra_diag.update(ridge_probe.observe_and_fit(sub_stack, rewards_list, [ro["length"] for ro in rollouts]))
+                    ridge_sub_list.clear()
+                    ridge_base_list.clear()
                 elif is_new_critic and step == 1 and not critic_net.bias_calibrated:
                     loo_b = compute_batch_loo_baselines(rewards_list)
                     for ro, bval in zip(rollouts, loo_b):
@@ -1124,7 +1164,7 @@ def main() -> None:
     p.add_argument(
         "--critic",
         required=True,
-        choices=["mean_mcpo", "final_head", "l19_mlp", "l19_v0", "prompt_v0", "poise_l19", "poise", "batch_loo", "dr_grpo"] + sorted(NEW_CRITIC_NAMES),
+        choices=["mean_mcpo", "final_head", "l19_mlp", "l19_v0", "prompt_v0", "poise_l19", "poise", "batch_loo", "dr_grpo", "logit_sum_ridge"] + sorted(NEW_CRITIC_NAMES),
     )
     p.add_argument("--token-budget", type=int, default=10_000_000)
     p.add_argument("--batch-size", type=int, default=32)
