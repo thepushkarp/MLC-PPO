@@ -153,19 +153,19 @@ def test_patched_mean_mcpo_and_diagnostics() -> None:
 
 def test_logit_sum_ridge_learns_separable_signal() -> None:
     torch.manual_seed(42)
-    ridge = LogitSumLinearRidge(num_layers=4, hidden_size=8, lambdas=(1e-2, 1e-1), replay_steps=4, lbfgs_iters=20, device="cpu")
-    true_w = torch.randn(4, 1, 8)
-    for step in range(5):
-        # Shared trajectory signal + per-token variation (mirrors real prefix rollouts)
-        latent = torch.randn(32, 4, 1, 8)
-        x = latent + 0.25 * torch.randn(32, 4, 6, 8)
+    ridge = LogitSumLinearRidge(num_layers=2, hidden_size=4, lambdas=(1e-3, 1e-2, 1e-1), replay_steps=4, lbfgs_iters=25, device="cpu")
+    true_w = torch.randn(2, 1, 4)
+    for step in range(4):
+        # Shared trajectory signal + small per-token variation (n/p = 16 per step)
+        latent = torch.randn(128, 2, 1, 4)
+        x = latent + 0.15 * torch.randn(128, 2, 4, 4)
         scores = (latent * true_w.unsqueeze(0)).sum(dim=(1, 2, 3))
         rewards = (scores > 0).float().tolist()
-        lengths = [100] * 32
-        if step == 4:
+        lengths = [100] * 128
+        if step == 3:
             preds = ridge.predict_selected(x).mean(dim=1)
             acc = ((preds > 0.5).float() == torch.tensor(rewards)).float().mean().item()
-            assert acc >= 0.80, f"Expected Ridge probe to learn separable signal, got acc={acc:.2f}"
+            assert acc >= 0.85, f"Expected Ridge probe to learn separable signal, got acc={acc:.2f}"
         ridge.observe_and_fit(x, rewards, lengths)
 
 
