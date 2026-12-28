@@ -643,6 +643,13 @@ def main(
     skip_stage2: bool = False,
     seed: int = 42,
 ) -> None:
+    if mode == "single_ridge":
+        print(f"[modal_residual_pipeline] Launching single SmolLM3-3B DAPO logit_sum_ridge run (seed={seed})...", flush=True)
+        call = run_rl_and_eval.spawn(
+            "run1b_smollm3_dapo_ridge", "smollm3_3b", "dapo", "logit_sum_ridge", 3e-4, 3e-5, 0.45, 32, seed
+        )
+        print(f"[modal_residual_pipeline] Detached single_ridge spawned! call_id={call.object_id}", flush=True)
+        return
     if mode == "olmo_and_ridge":
         print(f"[modal_residual_pipeline] Launching OLMo3 repair + OLMo3 (DAPO/GURU) residual + SmolLM3 DAPO logit_sum_ridge (seed={seed})...", flush=True)
         call = orchestrate_olmo_and_ridge.spawn(seed=seed)

@@ -180,7 +180,8 @@ def test_logit_sum_ridge_learns_separable_signal() -> None:
     assert sub_k.shape == (2, 4, 4)
     k_idx = [1, 3, 5, 7]
     ref_k = ridge.predict_selected(sub_k.unsqueeze(0))
-    assert torch.allclose(base_full[:, k_idx], ref_k, atol=1e-3), f"Mismatch: {base_full[:, k_idx]} vs {ref_k}"
+    # sub_k is stored in BF16 while streaming uses FP32, so allow ~1e-2 BF16 rounding tolerance
+    assert torch.allclose(base_full[:, k_idx], ref_k, atol=1e-2), f"Mismatch: {base_full[:, k_idx]} vs {ref_k}"
 
 
 def test_compile_all_scripts_and_notebook() -> None:
