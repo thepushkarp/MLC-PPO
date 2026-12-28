@@ -302,7 +302,7 @@ def run_stage0_offline(model_key: str = "smollm3_3b", num_steps: int = 24, seed:
     image=gpu_image,
     gpu="H100",
     cpu=12,
-    memory=131072,
+    memory=229376,
     timeout=36000,  # 10 hours max per single H100 run + eval
     volumes={"/vol": vol},
     secrets=[hf_secret],
