@@ -1,8 +1,33 @@
 # Agent Handoff & Execution Plan: Cross-Model `16k` Thinking-ON Suite (`SmolLM3-3B` + `OLMo-3-7B` × `GURU` + `DAPO-Math-17K`)
 
+> **ACTIVE STAGE-2 FOLLOW-UP (`mean_mcpo_patched`, branch `exp/residual-mcpo`):**
+> The core 24-run cross-model matrix below is **COMPLETE** (see `modal_exp/CROSS_MODEL_RESULTS.md`).
+> Stage 1 of our `mean_mcpo_patched` critic bug-fix follow-up (`SmolLM3-3B` DAPO = **45.61% / `+1.06 pp`**, `Qwen3-4B` DAPO = **57.77% / `+1.78 pp`, #1 5-OOD `@4` = 71.11%**) is also **COMPLETE** and archived on HF.
+> **Next task on B200:** Run the remaining **4 Stage-2 `mean_mcpo_patched` cells** (`olmo3_7b` DAPO & GURU, `smollm3_3b` GURU, `qwen3_4b` GURU) — full step-by-step Slurm commands are below and in [PATCHED_MCPO_B200_HANDOFF.md](PATCHED_MCPO_B200_HANDOFF.md).
+
+## Active Quick-Start Prompt — Stage-2 `mean_mcpo_patched` (B200 Slurm)
+
+```text
+Checkout branch `exp/residual-mcpo` (`git fetch origin && git checkout exp/residual-mcpo && git pull origin exp/residual-mcpo`) and execute the Stage-2 B200 Slurm runbook in `modal_exp/PATCHED_MCPO_B200_HANDOFF.md`:
+- Single critic ONLY: `mean_mcpo_patched` (`--critic mean_mcpo_patched --critic-mlp-lr 3e-4`). Do NOT run `residual_mcpo` or `logit_sum_ridge`.
+- Exact 4 remaining runs to complete the 6/6 matrix (existing B200 container `mlcppo-b200-vllm0171.sqsh` + existing `/scratch/pushkar/mlc-ppo` models/datasets work as-is — no container rebuild needed!):
+  1. `olmo3_7b` × `DAPO-Math-17K` (`train_dapo_local.py` -> `mature_eval` + `greedy4` @ `tok_1M / tok_5M / final`)
+  2. `olmo3_7b` × `GURU` (`train_guru_local.py` -> 7-bench `unified_16k`)
+  3. `smollm3_3b` × `GURU` (`train_guru_local.py` -> 7-bench `unified_16k`)
+  4. `qwen3_4b` × `GURU` (`train_guru_local.py` -> 7-bench `unified_16k`)
+- Locked Recipe: `10M` tokens, `critic_epochs=1`, `bs=32/mb=8`, `seed=42`, LoRA `r=32/alpha=64`, actor `lr=1e-5`, `--critic-mlp-lr 3e-4`, symmetric `clip=0.20`, `KL=0.0`, `ppo_epochs=2`, thinking ON, `16,384` cap ONLY, unbiased combinatorial `pass@k`.
+- Always submit via `swb backlog --requeue --signal=B:USR1@120 --time=06:00:00` using `modal_exp/slurm/run_gpu.sbatch`.
+- Run Phase 0 (unit test + 1-step `olmo3_7b` smoke gate) first, delete `runs/smoke_*`, then launch all 4 Stage-2 training jobs in parallel, followed by their full evals.
+- Verify `0` verifier errors across every `(checkpoint, benchmark)` pair, `generated_tokens >= 10.0M`, `sync_max < 0.005`, `bf16_sat == 0`, upload all 4 runs (excluding `**/train_state.pt`, `latest/**`, AND `**/README.md`) + evals to `thepushkarp/MLC-PPO-DAPO-GURU-checkpoints`, update `modal_exp/DAPO_RESULTS.md` and `modal_exp/CROSS_MODEL_RESULTS.md` (completing the full 6/6 row in Table 5 + Table 6!), commit & push to `exp/residual-mcpo` using git identity `thepushkarp <thepushkarp@gmail.com>`, and never touch upstream files outside `modal_exp/`.
+```
+
+---
+
+## Archive: Completed Core 24-Run Cross-Model Handoff (`exp/cross-model-16k`)
+
 This document is a **complete, self-contained Slurm B200 execution handoff** for replicating our locked `16k` thinking-ON `Qwen3-4B` protocol across **two independent non-Qwen model families** (`HuggingFaceTB/SmolLM3-3B` and `allenai/Olmo-3-7B-Instruct-DPO`) on **both** `GURU` and `DAPO-Math-17K` (`branch: exp/cross-model-16k`).
 
-## Quick-Start Prompt for the Executing Agent
+### Original Quick-Start Prompt (Completed)
 
 ```text
 Checkout branch `exp/cross-model-16k` (`git fetch origin && git checkout exp/cross-model-16k`) and execute the complete cross-model Slurm B200 runbook in `modal_exp/CROSS_MODEL_HANDOFF.md`:
